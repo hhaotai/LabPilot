@@ -1,0 +1,84 @@
+# 接到现有 Agent
+
+## 选一种入口
+
+| 场景 | 入口 | 写入的位置 |
+|---|---|---|
+| 想先看看结果 | 在源码目录运行 `python -m labpilot demo` | 默认使用临时目录，指定 `--save-to` 后保留文件 |
+| 希望 Codex 知道何时调用 | 直接在 Codex 中打开仓库，或给自己的项目安装 Skill | 项目内 `.agents/skills/labpilot/` |
+| 希望 Claude Code 也使用同一流程 | `install-skill --client claude` | 项目内 `.claude/skills/labpilot/` |
+| 希望两个客户端能随时只读查询同一实验 | 给每个客户端绑定同一份 `study.json` | Codex 用 `.codex/config.toml`，Claude Code 用 `.mcp.json` |
+
+Skill 提供研究流程。MCP 提供结构化工具。二者可以单独使用。所有写入研究记录、导出 Wiki 的操作都由明确的 CLI 命令完成。没有常驻 HTTP 服务。
+
+## 让其他项目也能用
+
+在本仓库创建或激活 Python 3.10+ 虚拟环境。只用 CLI 和 Skill 时，安装 `python -m pip install -e .` 即可。需要 MCP 时用以下命令。
+
+```bash
+python -m pip install -e ".[mcp]"
+labpilot install-skill /path/to/research-project
+cd /path/to/research-project
+labpilot init runs/a.csv runs/b.csv --metric resolved --expected 500
+```
+
+检查生成的 `study.json`。填入实际比较对象、研究问题、适用范围与[要核对的依赖](methods.md)。`500` 是示例值，未知时省略 `--expected`。命令假设两份文件中的分数列名为 `resolved`。
+
+```bash
+labpilot record study.json
+labpilot connect study.json
+```
+
+Claude Code 使用相同研究目录，执行 `labpilot install-skill . --client claude` 和 `labpilot connect study.json --client claude`。确保宿主能访问安装了 LabPilot 的解释器。对于安装后仍未刷新技能目录的客户端，新开项目会话。
+
+`connect` 仅生成本机项目配置，包含绝对路径。已有不同配置时它将保留旧文件，可用 `--preview` 取得待合并片段。注意自己的仓库忽略规则，避免提交本机路径。Codex 只会在已信任的项目中读取项目级配置。没有变更全局设置或审批策略。
+
+如果只想体验本仓库的演示，依次运行以下命令。`demo` 已经包含初始记录。
+
+```bash
+python -m labpilot demo --save-to artifacts/verified
+python -m labpilot connect artifacts/verified/study.json
+```
+
+在新会话中提出真实问题。
+
+> 用 $labpilot 接手这份研究，先复述当时问题和门槛，再告诉我按仓库等权时结论会怎样。打开关键样本的原始行。先不要重跑。
+
+> 验证集上数据和训练配置同时变了。检查已有实验表，哪个对照已经跑过？如果要补一次，固定什么？
+
+## MCP 接口
+
+`labpilot mcp study.json` 启动标准输入输出服务器。客户端负责启动和关闭进程。`--wiki` 绑定一份已有 Wiki，`--ledger` 可额外绑定一张**与当前问题相关**的验证实验表。两者也可以传给 `connect`。
+
+| 工具 | 返回 |
+|---|---|
+| `labpilot_history` | 研究 ID、最初版本及最近修订 |
+| `labpilot_recall` | 历史问题、判据、证据指纹和观测摘要，不要求当前评测日志存在 |
+| `labpilot_review` | 重读日志，比较变化，按需覆盖权重、门槛，或使用限定的投票重评 |
+| `labpilot_inspect` | 最多 20 条已记录的样本分数、ID、文件和行号。临时重评结果见 review |
+| `labpilot_controls` | 仅在绑定 ledger 时提供，返回可复用验证对照与缺失组合 |
+
+参数中没有路径选择器或执行命令的工具。研究声明只能引用同目录及其子目录下的文件。启动前检查研究目录和声明是否可信。MCP 会把问题、假设、样本 ID、分数、相对路径和摘要交给所连接的客户端。客户端的隐私策略仍然适用。不要在这些字段中放密钥或敏感信息。
+
+## ARIS
+
+用已有的 [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/tree/cc50a8d9471dc39dbda1c6487ffcb65deeda3e96) 保存团队可读的实验页、草稿结论和图关系。只指定你信任的本地代码与 Wiki 目录。**导出会执行该目录中的 `tools/research_wiki.py`**，不通过 MCP 暴露该操作。
+
+```bash
+labpilot aris study.json --aris-root /path/to/ARIS --wiki research-wiki
+labpilot review study.json --wiki research-wiki
+```
+
+导出按研究 ID 和修订指纹命名，默认使用首次记录。要选择其他版本，加 `--against latest` 或唯一指纹前缀。旧 Wiki 节点保留，每次只为选中的修订导出。
+
+- 实验页保存问题、判据结果、备选解释和反证条件。ARIS 的 verdict 描述这条数值判据是否达到。
+- 草稿结论页仅表述有范围限制的观测，绑定两个输入文件的 SHA-256。实验页通过 `supports` 边指向它。
+- `review --wiki` 回读匹配完整指纹的结论页和证据图。如结论撤回、被反驳、支持边缺失或出现争议，优先查明冲突。已有观测保持原样。不会从自由文本自动裁决科学争议。
+
+本地 `.labpilot` 记录是回放所需的机器可读依据。只有 ARIS 的摘要页，无法重建逐条原始观测。
+
+## 继续使用原生工具
+
+临时任务、非二元指标或没有合适日志时，直接让客户端读源码、分析图表或编写脚本。Skill 不接管终端、模型路由、审批和训练命令。
+
+[OpenAI Skills 文档](https://learn.chatgpt.com/docs/build-skills) · [OpenAI MCP 文档](https://learn.chatgpt.com/docs/extend/mcp) · [Claude Code Skills](https://code.claude.com/docs/en/skills) · [Claude Code MCP](https://code.claude.com/docs/en/mcp)

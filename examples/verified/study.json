@@ -1,0 +1,27 @@
+{
+  "id": "swe-verified",
+  "question": "在这批 SWE-bench Verified 任务上，记录 A 的解决率严格高于 B 吗？",
+  "hypothesis": "一种待检验的解释是 A 更擅长跨仓库迁移。",
+  "alternative": "领先可能集中在任务量较大的仓库。",
+  "falsifier": "如果按仓库等权时领先消失，就不能把按任务的领先直接外推到均匀仓库组合。",
+  "scope": "2026-02-17 两份公开提交，mini-SWE-agent 2.0.0，各一次尝试。事后选例，仅描述这批记录。",
+  "runs": [
+    {
+      "name": "GPT 5.2 (high)",
+      "path": "a.csv"
+    },
+    {
+      "name": "Claude 4.5 Sonnet (high)",
+      "path": "b.csv"
+    }
+  ],
+  "measure": {
+    "format": "csv",
+    "metric": "resolved",
+    "expected": 500
+  },
+  "rule": {
+    "weight": "micro",
+    "margin_pp": 0
+  }
+}

@@ -1,0 +1,58 @@
+subject,questions,collision_rows,exposed_rows,max_abs_shift_pp,possible_gain_row_ids,possible_loss_row_ids
+abstract_algebra,100,3,3,3.0000,16 87,40
+anatomy,135,0,0,0.0000,,
+astronomy,152,0,0,0.0000,,
+business_ethics,100,0,0,0.0000,,
+clinical_knowledge,265,2,1,0.3774,83,
+college_biology,144,0,0,0.0000,,
+college_chemistry,100,1,1,1.0000,,75
+college_computer_science,100,0,0,0.0000,,
+college_mathematics,100,3,0,0.0000,,
+college_medicine,173,0,0,0.0000,,
+college_physics,102,0,0,0.0000,,
+computer_security,100,0,0,0.0000,,
+conceptual_physics,235,1,0,0.0000,,
+econometrics,114,0,0,0.0000,,
+electrical_engineering,145,2,2,1.3793,8 19,
+elementary_mathematics,378,18,11,2.9101,25 28 36 197,7 26 123 203 234 294 346
+formal_logic,126,6,4,3.1746,58 72,85 86
+global_facts,100,2,2,2.0000,85,30
+high_school_biology,310,3,2,0.6452,32 300,
+high_school_chemistry,203,3,0,0.0000,,
+high_school_computer_science,100,2,2,2.0000,22 37,
+high_school_european_history,165,0,0,0.0000,,
+high_school_geography,198,0,0,0.0000,,
+high_school_government_and_politics,193,0,0,0.0000,,
+high_school_macroeconomics,390,4,4,1.0256,93 234,179 266
+high_school_mathematics,270,20,10,3.7037,40 95 199 203,20 59 64 88 92 216
+high_school_microeconomics,238,0,0,0.0000,,
+high_school_physics,151,2,2,1.3245,,56 103
+high_school_psychology,545,0,0,0.0000,,
+high_school_statistics,216,5,4,1.8519,56,20 95 196
+high_school_us_history,204,0,0,0.0000,,
+high_school_world_history,237,0,0,0.0000,,
+human_aging,223,0,0,0.0000,,
+human_sexuality,131,0,0,0.0000,,
+international_law,121,0,0,0.0000,,
+jurisprudence,108,0,0,0.0000,,
+logical_fallacies,163,0,0,0.0000,,
+machine_learning,112,0,0,0.0000,,
+management,103,0,0,0.0000,,
+marketing,234,0,0,0.0000,,
+medical_genetics,100,0,0,0.0000,,
+miscellaneous,783,4,2,0.2554,167 318,
+moral_disputes,346,0,0,0.0000,,
+moral_scenarios,895,0,0,0.0000,,
+nutrition,306,0,0,0.0000,,
+philosophy,311,0,0,0.0000,,
+prehistory,324,0,0,0.0000,,
+professional_accounting,282,1,1,0.3546,0,
+professional_law,1534,0,0,0.0000,,
+professional_medicine,272,0,0,0.0000,,
+professional_psychology,612,0,0,0.0000,,
+public_relations,110,0,0,0.0000,,
+security_studies,245,0,0,0.0000,,
+sociology,201,0,0,0.0000,,
+us_foreign_policy,100,0,0,0.0000,,
+virology,166,0,0,0.0000,,
+world_religions,171,0,0,0.0000,,

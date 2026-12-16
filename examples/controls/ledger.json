@@ -1,0 +1,65 @@
+{
+  "question": "验证分提高 4 分，还需要补哪次实验来判断新数据的作用？（构造示例）",
+  "focus": "data",
+  "metric": "accuracy_pp",
+  "base": "baseline",
+  "candidate": "joint",
+  "runs": [
+    {
+      "id": "baseline",
+      "score": 70,
+      "factors": {
+        "data": "v1",
+        "config": "old"
+      },
+      "conditions": {
+        "model": "fixed-checkpoint",
+        "seed": 17,
+        "protocol": "validation-v1",
+        "split": "validation"
+      }
+    },
+    {
+      "id": "joint",
+      "score": 74,
+      "factors": {
+        "data": "v2",
+        "config": "new"
+      },
+      "conditions": {
+        "model": "fixed-checkpoint",
+        "seed": 17,
+        "protocol": "validation-v1",
+        "split": "validation"
+      }
+    },
+    {
+      "id": "data-only",
+      "score": 75,
+      "factors": {
+        "data": "v2",
+        "config": "old"
+      },
+      "conditions": {
+        "model": "fixed-checkpoint",
+        "seed": 17,
+        "protocol": "validation-v1",
+        "split": "validation"
+      }
+    },
+    {
+      "id": "config-other-seed",
+      "score": 78,
+      "factors": {
+        "data": "v1",
+        "config": "new"
+      },
+      "conditions": {
+        "model": "fixed-checkpoint",
+        "seed": 35,
+        "protocol": "validation-v1",
+        "split": "validation"
+      }
+    }
+  ]
+}

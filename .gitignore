@@ -1,0 +1,27 @@
+# Keep experiments, third-party checkouts and credentials local.
+.venv/
+.venv*/
+.env
+.env.*
+.labpilot/
+.codex/config.toml
+.mcp.json
+artifacts/
+outputs/
+runs/
+*.pem
+*.key
+*.log
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

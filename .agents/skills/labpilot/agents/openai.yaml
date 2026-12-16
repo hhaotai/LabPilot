@@ -1,0 +1,4 @@
+interface:
+  display_name: "LabPilot"
+  short_description: "复核历史实验的证据、判据和下一步对照"
+  default_prompt: "用 $labpilot 接手上一次实验。核对原始证据，说明哪些结论仍能沿用，什么会改变下一步。"
