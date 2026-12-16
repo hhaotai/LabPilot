@@ -33,7 +33,12 @@ def parser() -> argparse.ArgumentParser:
         return c
 
     c = command("demo", "用现成记录演示两个会话，全程离线")
-    c.add_argument("case", nargs="?", choices=("verified", "votes"), default="verified")
+    c.add_argument(
+        "case",
+        nargs="?",
+        choices=("verified", "votes"),
+        help="源码目录默认 verified，独立安装包默认演示构造的 votes 对照",
+    )
     c.add_argument("--save-to", type=Path, help="保留新的独立研究目录，供后续会话使用")
 
     c = command("controls", "从验证集实验记录找已有对照，提出缺失的单因素组合")
@@ -60,6 +65,16 @@ def parser() -> argparse.ArgumentParser:
     c.add_argument("--expected", type=int)
     c.add_argument("--question", default="在声明的范围内，A 的得分率是否严格高于 B 的得分率？")
     c.add_argument("--scope", default="限两份输入文件可见样本。")
+    c.add_argument("--hypothesis", help="未证实的解释")
+    c.add_argument("--alternative", help="其他可能原因")
+    c.add_argument("--falsifier", help="什么观察会让你放弃原解释")
+    c.add_argument(
+        "--watch",
+        action="append",
+        default=[],
+        metavar="ROLE=PATH",
+        help="跟踪文件，例如 --watch scorer=eval/score.py。可以重复指定",
+    )
     c.add_argument("--weight", choices=("micro", "macro"), default="micro")
     c.add_argument("--margin-pp", type=float, default=0)
 
@@ -130,6 +145,19 @@ def initialize(args: argparse.Namespace) -> None:
         "measure": measure,
         "rule": {"weight": args.weight, "margin_pp": args.margin_pp},
     }
+    for key in ("hypothesis", "alternative", "falsifier"):
+        if value := getattr(args, key):
+            spec[key] = value
+    for item in args.watch:
+        role, sep, filename = item.partition("=")
+        if not sep or not filename:
+            raise ValueError("--watch 需要 ROLE=PATH")
+        source = Path(filename).resolve(strict=True)
+        if not source.is_file() or not source.is_relative_to(root):
+            raise ValueError("--watch 只能跟踪研究目录内的文件")
+        spec.setdefault("watch", []).append(
+            {"role": role, "path": source.relative_to(root).as_posix()}
+        )
     validate(spec)
     with args.out.open("x", encoding="utf-8") as stream:
         json.dump(spec, stream, ensure_ascii=False, indent=2)
@@ -237,6 +265,8 @@ def dispatch(args: argparse.Namespace) -> int:
                 for key in ("scope", "hypothesis", "alternative", "falsifier"):
                     if result["study"].get(key):
                         print(result["study"][key])
+                if result.get("decision"):
+                    print("当时建议", result["decision"]["next"]["action"])
             return 0
         if cmd == "inspect":
             if not 1 <= args.limit <= 10000:

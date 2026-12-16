@@ -43,6 +43,12 @@ labpilot init old/samples.jsonl new/samples.jsonl --format lm-eval --metric exac
 
 ## 3. 给变更声明作用范围
 
+在研究目录下，初始化时可直接指定已存在的文件。以下只是格式示意。所有路径都以运行命令的目录为起点，写入声明时会换算成相对路径。
+
+```bash
+labpilot init runs/a.csv runs/b.csv --metric resolved --watch scorer=eval/score.py --watch data=splits/validation.ids --hypothesis "新策略减少了无效输出" --alternative "评分器比之前宽松" --falsifier "用原评分规则重评后，差距消失"
+```
+
 将以下字段加入研究声明后再保存初始记录。相关文件必须存在。JSON Pointer 用于选取 JSON 中的有效配置。不要仅凭参数默认值推断历史运行的真实分支。
 
 ```json

@@ -49,16 +49,28 @@ python -m labpilot review artifacts/verified/study.json --weight macro --brief a
 
 ## 让它接手自己的实验
 
-最简单的输入是两份 CSV，都有唯一的 `id`、可选的 `group` 和一个高分更优的 0/1 指标。也可以直接读 lm-eval 的 `samples_*.jsonl`。详见[输入示例](docs/methods.md)。
+已有研究项目时，在该项目的 Python 环境中直接安装固定版本即可。安装包不含榜单数据，默认演示采用构造的投票对照。
 
 ```bash
-python -m pip install -e .
+python -m pip install "labpilot-research[mcp] @ git+https://github.com/hhaotai/LabPilot.git@v0.1.0"
+labpilot install-skill .
+labpilot demo
+```
+
+最简单的输入是两份 CSV，都有唯一的 `id`、可选的 `group` 和一个高分更优的 0/1 指标。也可以直接读 lm-eval 的 `samples_*.jsonl`。详见[输入示例](docs/methods.md)。下面以两个各有 500 项的运行文件为例。
+
+```bash
 labpilot init runs/a.csv runs/b.csv --metric resolved --expected 500
+```
+
+先把 `study.json` 中的问题、对象和适用范围改成研究的真实约定。数据、提示词、训练代码和评分器可以用 `watch` 声明。然后保存初始观测，尝试按组等权复核。
+
+```bash
 labpilot record study.json
 labpilot review study.json --weight macro --json
 ```
 
-先把 `study.json` 中的问题、对象和适用范围改成研究的真实约定，再保存。数据、提示词、训练代码和评分器可以用 `watch` 声明。LabPilot 会比较两次记录，指出受影响的观察、缺失的证据与最小可区分的下一步。原始主张默认保留。另存修订需要说明原因。
+LabPilot 会比较两次记录，指出受影响的观测、缺失的证据和最值得先做的检查。原始主张默认保留。另存修订需要说明原因。
 
 | 研究工作 | 分工 |
 |---|---|

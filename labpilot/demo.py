@@ -11,18 +11,15 @@ from .memory import save
 from .study import Study
 from .votes import write_demo
 
+VERIFIED = Path(__file__).resolve().parents[1] / "examples" / "verified"
+
 
 def _run(case: str, root: Path) -> dict:
     if case == "votes":
         manifest = write_demo(root)
     else:
-        source = Path(__file__).resolve().parents[1] / "examples" / "verified"
-        if not (source / "a.csv").is_file():
-            raise ValueError(
-                "Verified 数据单独授权，未放进 wheel。请在 Git 克隆中运行 python -m labpilot demo，或用 demo votes"
-            )
         for name in ("a.csv", "b.csv", "study.json", "README.md", "LICENSE.txt"):
-            shutil.copyfile(source / name, root / name)
+            shutil.copyfile(VERIFIED / name, root / name)
         manifest = root / "study.json"
     save(Study.open(manifest), "演示初始观测，假设为事后构造")
     # A separate read uses only the files left by the first session.
@@ -31,7 +28,12 @@ def _run(case: str, root: Path) -> dict:
     return review(Study.open(manifest), weight="macro")
 
 
-def demo(case: str, destination: Path | None = None) -> dict:
+def demo(case: str | None = None, destination: Path | None = None) -> dict:
+    available = (VERIFIED / "a.csv").is_file() and (VERIFIED / "study.json").is_file()
+    if case is None:
+        case = "verified" if available else "votes"
+    if case == "verified" and not available:
+        raise ValueError("Verified 数据单独授权。请在源码仓库运行 python -m labpilot demo verified")
     if destination:
         destination.mkdir(parents=True, exist_ok=False)
         return _run(case, destination)
