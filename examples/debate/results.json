@@ -1,0 +1,264 @@
+{
+  "dataset": "https://huggingface.co/datasets/XINLI1997/DebateLedger",
+  "revision": "6ec187b1f2cddfd6e129b444a2e6ea9c17385f4f",
+  "license": "CC BY 4.0",
+  "authors": [
+    "Xin Li",
+    "Mengbing Liu",
+    "Chau Yuen"
+  ],
+  "off": {
+    "schema": "labpilot.debate/1",
+    "protocol": {
+      "model_name": "qwen3-8b",
+      "benchmark": "mmlu_pro",
+      "enable_thinking": "off",
+      "backend": "local_vllm",
+      "vllm_dtype": "auto",
+      "pre_reg_sha": "256ad21",
+      "agent_ids": [
+        "1",
+        "2",
+        "3"
+      ],
+      "temperatures": [
+        0.5,
+        0.7,
+        1.0
+      ],
+      "vllm_seed": 42,
+      "n_rounds": 3
+    },
+    "expected": 200,
+    "sources": {
+      "peer": {
+        "file": "debate_traces_vllm_q8b_thinkOFF_peer_r3_mt8192_n200.jsonl",
+        "sha256": "294e0dc4645f712f235c4ef78d0872cc7245aa13db5b4c917d2874a656b882fe",
+        "n": 200,
+        "vote_changes": 0,
+        "score_changes": 0
+      },
+      "self": {
+        "file": "debate_traces_vllm_q8b_thinkOFF_self_r3_mt8192_n200.jsonl",
+        "sha256": "c12b2542385a47bad543351c916399c344a2ca3cdd72302792ae42647fc9bdcf",
+        "n": 200,
+        "vote_changes": 10,
+        "score_changes": 3
+      }
+    },
+    "question_set_sha256": "e9dfd399aafb42398b22971f62d87b6a7831d822a47830617191563a308058df",
+    "endpoints": {
+      "logged": {
+        "all": {
+          "n": 200,
+          "peer_correct": 134,
+          "self_correct": 127,
+          "peer_only": 14,
+          "self_only": 7,
+          "both": 120,
+          "neither": 59,
+          "gap_pp": 3.5
+        },
+        "aligned": {
+          "n": 107,
+          "peer_correct": 84,
+          "self_correct": 84,
+          "peer_only": 0,
+          "self_only": 0,
+          "both": 84,
+          "neither": 23,
+          "gap_pp": 0.0
+        },
+        "different": {
+          "n": 92,
+          "peer_correct": 50,
+          "self_correct": 42,
+          "peer_only": 14,
+          "self_only": 6,
+          "both": 36,
+          "neither": 36,
+          "gap_pp": 8.695652173913043
+        },
+        "unknown": {
+          "n": 1,
+          "peer_correct": 0,
+          "self_correct": 1,
+          "peer_only": 0,
+          "self_only": 1,
+          "both": 0,
+          "neither": 0,
+          "gap_pp": -100.0
+        }
+      },
+      "r3_alpha": {
+        "all": {
+          "n": 200,
+          "peer_correct": 134,
+          "self_correct": 126,
+          "peer_only": 14,
+          "self_only": 6,
+          "both": 120,
+          "neither": 60,
+          "gap_pp": 4.0
+        },
+        "aligned": {
+          "n": 107,
+          "peer_correct": 84,
+          "self_correct": 84,
+          "peer_only": 0,
+          "self_only": 0,
+          "both": 84,
+          "neither": 23,
+          "gap_pp": 0.0
+        },
+        "different": {
+          "n": 92,
+          "peer_correct": 50,
+          "self_correct": 41,
+          "peer_only": 14,
+          "self_only": 5,
+          "both": 36,
+          "neither": 37,
+          "gap_pp": 9.782608695652174
+        },
+        "unknown": {
+          "n": 1,
+          "peer_correct": 0,
+          "self_correct": 1,
+          "peer_only": 0,
+          "self_only": 1,
+          "both": 0,
+          "neither": 0,
+          "gap_pp": -100.0
+        }
+      }
+    }
+  },
+  "on": {
+    "schema": "labpilot.debate/1",
+    "protocol": {
+      "model_name": "qwen3-8b",
+      "benchmark": "mmlu_pro",
+      "enable_thinking": "on",
+      "backend": "local_vllm",
+      "vllm_dtype": "auto",
+      "pre_reg_sha": "256ad21",
+      "agent_ids": [
+        "1",
+        "2",
+        "3"
+      ],
+      "temperatures": [
+        0.5,
+        0.7,
+        1.0
+      ],
+      "vllm_seed": 42,
+      "n_rounds": 3
+    },
+    "expected": 200,
+    "sources": {
+      "peer": {
+        "file": "debate_traces_vllm_q8b_thinkON_peer_r3_mt8192_n200.jsonl",
+        "sha256": "96e47394babbfc473d995a92f67219d63179a4ede71b52c374dee0f88afcb11a",
+        "n": 200,
+        "vote_changes": 0,
+        "score_changes": 0
+      },
+      "self": {
+        "file": "debate_traces_vllm_q8b_thinkON_self_r3_mt8192_n200.jsonl",
+        "sha256": "9f07d55101ab724b09bd67243370a22193e33457010f846864ebc2fffcfedf90",
+        "n": 200,
+        "vote_changes": 4,
+        "score_changes": 1
+      }
+    },
+    "question_set_sha256": "e9dfd399aafb42398b22971f62d87b6a7831d822a47830617191563a308058df",
+    "endpoints": {
+      "logged": {
+        "all": {
+          "n": 200,
+          "peer_correct": 131,
+          "self_correct": 139,
+          "peer_only": 7,
+          "self_only": 15,
+          "both": 124,
+          "neither": 54,
+          "gap_pp": -4.0
+        },
+        "aligned": {
+          "n": 124,
+          "peer_correct": 103,
+          "self_correct": 102,
+          "peer_only": 2,
+          "self_only": 1,
+          "both": 101,
+          "neither": 20,
+          "gap_pp": 0.8064516129032258
+        },
+        "different": {
+          "n": 76,
+          "peer_correct": 28,
+          "self_correct": 37,
+          "peer_only": 5,
+          "self_only": 14,
+          "both": 23,
+          "neither": 34,
+          "gap_pp": -11.842105263157896
+        },
+        "unknown": {
+          "n": 0,
+          "peer_correct": 0,
+          "self_correct": 0,
+          "peer_only": 0,
+          "self_only": 0,
+          "both": 0,
+          "neither": 0,
+          "gap_pp": null
+        }
+      },
+      "r3_alpha": {
+        "all": {
+          "n": 200,
+          "peer_correct": 131,
+          "self_correct": 140,
+          "peer_only": 7,
+          "self_only": 16,
+          "both": 124,
+          "neither": 53,
+          "gap_pp": -4.5
+        },
+        "aligned": {
+          "n": 124,
+          "peer_correct": 103,
+          "self_correct": 102,
+          "peer_only": 2,
+          "self_only": 1,
+          "both": 101,
+          "neither": 20,
+          "gap_pp": 0.8064516129032258
+        },
+        "different": {
+          "n": 76,
+          "peer_correct": 28,
+          "self_correct": 38,
+          "peer_only": 5,
+          "self_only": 15,
+          "both": 23,
+          "neither": 33,
+          "gap_pp": -13.157894736842104
+        },
+        "unknown": {
+          "n": 0,
+          "peer_correct": 0,
+          "self_correct": 0,
+          "peer_only": 0,
+          "self_only": 0,
+          "both": 0,
+          "neither": 0,
+          "gap_pp": null
+        }
+      }
+    }
+  }
+}

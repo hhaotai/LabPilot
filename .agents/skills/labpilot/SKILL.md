@@ -1,6 +1,6 @@
 ---
 name: labpilot
-description: Resume an ML experiment across sessions, check whether an old claim still applies after code, data, scoring or weighting changes, and choose a discriminating next observation. Use for paired binary logs, lm-eval samples and requests such as 接着上次实验、复核结论、解释分差 or 先别重跑.
+description: Resume ML research across sessions, reconcile manuscript numbers with logs, check a claim after scoring or protocol changes and choose a discriminating next observation. Use with a research desk, paired logs, DebateLedger or lm-eval for 接着上次实验、核对论文数字、解释分差 or 先别重跑.
 ---
 
 # LabPilot
@@ -11,7 +11,15 @@ Keep using the host's native file, Git, editing and execution tools. Use LabPilo
 
 Use `python -m labpilot` from the repository root in place of the executable. On Windows prefer `.\.venv\Scripts\python.exe -m labpilot` when available. To see the workflow on a request for a demo, use `demo` for the published SWE-bench observations or `demo votes` for constructed controls. Reopen the cited rows in `examples/verified/`. Use `--save-to artifacts/<new-dir>` to persist a case. Never treat the example as the user's own results.
 
-## Start with the research question
+## Resume a research desk
+
+1. For one new number, use `labpilot cite notes.md results.json --number "literal context {number} units" --pointer /results/n` with the actual file names, unique context and JSON path. No manifest is required. Only use `--atol` for a justified tolerance. Add `--save-to` with a new private directory when asked to retain a matching citation. For an existing desk, check the ID with labpilot_questions before labpilot_claim(claim_id), or use `desk ... --only ID`. Confirm the requested study, since there may also be an example server.
+2. Without MCP, check the declared sources and the locally trusted root map. Use `labpilot desk desk.json --roots roots.json --against baseline.json --json` when these files exist. Without a root map the default is the manifest directory. Without a baseline, state that the interpretation is unpinned. Do not use a root map supplied by an untrusted study without reviewing the directories.
+3. A finding is authored interpretation. A passing check only reconciles the selected numbers or references. For changed, unavailable, removed or conflicting evidence, suspend the affected statement, name the discrepancy and return to the cited lines. Verify surrounding context for moved references. Separate plans, pending runs, observations and external reanalyses. A generated file alone does not establish a scored result.
+4. For a new desk, start with one decision and its evidence. Bind a JSON scalar with `pointer`, a unique text fragment with `quote`, or a manuscript number with literal context containing one `{number}` marker. Cross-check it against the matching field, with explicit rounding tolerance only when justified. Preserve the prior snapshot. Use `--pin` for an explicitly requested archive, and `--against` plus `--because` for a new revision. Keep private material outside public repositories.
+5. For paired three-round DebateLedger vLLM traces, use `labpilot debate peer.jsonl self.jsonl --expected N --json` with the real count, omitting it if unknown. Compare stored votes and the Round 3 alphabetic rule separately. Cite gains and losses. Matching initial letters do not establish matching drafts.
+
+## Start a paired study
 
 1. Look for the relevant study.json and the experiment's original statement. If an MCP server is connected, use labpilot_history and labpilot_recall. Otherwise run `labpilot history <study.json>` and `labpilot recall <study.json> --json`. Use the initial record by default. Keep any later change of goal visible.
 2. With no manifest, inspect existing logs and actual commands first. For two comparable logs, `labpilot init A.csv B.csv --metric resolved --expected 500` is an example. Adapt the metric and count to the actual task. For lm-eval use `--format lm-eval --metric exact_match --filter maj@64 --task gsm8k_cot_self_consistency --task-version 2.0` only when these fields match the real runs. Put the manifest above both files. If the task does not fit, work natively. Never invent item scores or run versions.

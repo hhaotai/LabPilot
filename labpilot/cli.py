@@ -9,7 +9,13 @@ import sys
 from pathlib import Path
 
 from . import __version__
+from .cite import add_command as add_cite
+from .cite import dispatch_cite
+from .debate_view import add_command as add_debate
+from .debate_view import dispatch_debate
 from .demo import demo
+from .desk_view import add_command as add_desk
+from .desk_view import dispatch_desk
 from .engine import review, summarize
 from .evidence import collect, sample_refs
 from .memory import details, history, load_record, save
@@ -23,6 +29,9 @@ def parser() -> argparse.ArgumentParser:
     )
     p.add_argument("--version", action="version", version=f"LabPilot {__version__}")
     sub = p.add_subparsers(dest="command", required=True)
+    add_cite(sub)
+    add_desk(sub)
+    add_debate(sub)
 
     def command(name, help_text, *, study=False, json_output=True):
         c = sub.add_parser(name, help=help_text, description=help_text)
@@ -171,6 +180,12 @@ def dump(value: object) -> None:
 
 def dispatch(args: argparse.Namespace) -> int:
     cmd = args.command
+    if cmd == "cite":
+        return dispatch_cite(args)
+    if cmd == "desk":
+        return dispatch_desk(args)
+    if cmd == "debate":
+        return dispatch_debate(args)
     if cmd == "mmlu-impact":
         from .impact import impact, render_impact
 

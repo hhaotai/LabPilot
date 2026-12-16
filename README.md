@@ -2,7 +2,26 @@
 
 **让 Codex 接手上周的实验，知道今天还能相信哪一句话。**
 
-[English](docs/english.md)　·　[接入 Codex / Claude Code](docs/clients.md)　·　[数据与判定方法](docs/methods.md)　·　[复用与架构](docs/architecture.md)
+[English](docs/english.md)　·　[核对自己的论文](docs/desk.md)　·　[接入 Codex / Claude Code](docs/clients.md)　·　[数据与判定方法](docs/methods.md)　·　[复用与架构](docs/architecture.md)
+
+把一条研究判断连回实验日志、结果 JSON 和文稿中的原句。下次打开项目时，Agent 可以查到原来的数字、哪些依据变了，以及哪些结论需要先暂停引用。日常读代码、看差异和改文稿仍由 Codex 或 Claude Code 完成。
+
+## 从一句写错的论文结果开始
+
+> 三个 Agent 的初始选项完全相同，到底有 121 题，还是 124 题？
+
+在 [DebateLedger 的公开轨迹](examples/debate/README.md)中，开启思考时有 **124** 题的三个初始选项逐位一致。其中 101 题两边都对，20 题两边都错。把这两类相加得到 121，恰好漏掉最有研究价值的 3 题。两题只有讨论组答对，一题只有自行修订组答对。
+
+在仓库目录运行以下命令，核对[文稿第 7 行](examples/debate/notes.md#L7)和[复算第 232 行](examples/debate/results.json#L232)。第一条直接查一个数字，第二条按已保存的研究问题复核分母和胜负数。只用 Python 3.10+ 标准库。
+
+```bash
+python -m labpilot cite examples/debate/notes.md examples/debate/results.json --number "共有 {number} 题起始选项逐槽相同" --pointer /on/endpoints/r3_alpha/aligned/n
+python -m labpilot desk examples/debate/desk.json --only starting-point
+```
+
+改动文稿副本中的分母，LabPilot 会显示两处冲突的值和行号，暂缓引用受影响的解读。另一条关于分差方向的判断仍可单独核对。[从四份原始 JSONL 复算，定位得益、损失和破平票的题目](examples/debate/README.md#从公开记录复算)
+
+## 如果数据没变，结论还会变吗？
 
 > 上周 A 比 B 多解决了 7 个问题。现在我们更关注不同仓库的表现，报告里还能写“A 更好”吗？先别重跑。
 
@@ -52,12 +71,14 @@ python -m labpilot review artifacts/verified/study.json --weight macro --brief a
 已有研究项目时，在该项目的 Python 环境中直接安装固定版本即可。安装包不含榜单数据，默认演示采用构造的投票对照。
 
 ```bash
-python -m pip install "labpilot-research[mcp] @ git+https://github.com/hhaotai/LabPilot.git@v0.1.0"
+python -m pip install "labpilot-research[mcp] @ git+https://github.com/hhaotai/LabPilot.git@v0.2.0"
 labpilot install-skill .
 labpilot demo
 ```
 
-最简单的输入是两份 CSV，都有唯一的 `id`、可选的 `group` 和一个高分更优的 0/1 指标。也可以直接读 lm-eval 的 `samples_*.jsonl`。详见[输入示例](docs/methods.md)。下面以两个各有 500 项的运行文件为例。
+**手上已有论文、台账和运行汇总**，用 [desk](docs/desk.md) 绑定原句和字段。在项目外单独保存声明和快照，源项目可以保持只读。Agent 按问题查询，每次重读该问题的证据。
+
+**手上有两份逐项评测**，可以用两份 CSV，都有唯一的 `id`、可选的 `group` 和一个高分更优的 0/1 指标。也可以直接读 lm-eval 的 `samples_*.jsonl`。详见[输入示例](docs/methods.md)。下面以两个各有 500 项的运行文件为例。
 
 ```bash
 labpilot init runs/a.csv runs/b.csv --metric resolved --expected 500
@@ -81,6 +102,6 @@ LabPilot 会比较两次记录，指出受影响的观测、缺失的证据和�
 
 ## 当前边界
 
-这一版支持**两次逐项二元评测的严格分差判据**，另有一个两因素验证实验规划器。它不能自动发现所有依赖，不能从汇总曲线恢复丢失的回答，也不会把一次配对结果解释为因果效应。没有启动训练、接入付费推理或完成原生 Agent 的对照评测。项目没有宣称提升了多少成功率。
+研究判断和需要核对的依据由研究者或 Agent 明确写入。程序能发现已声明字段、数字、来源和规则的变化，无法自动发现所有依赖或验证解释是否正确。二元评测、两因素对照和三轮讨论各有适用条件。这里提供可复查的研究案例，尚无原生 Agent 成功率提升的对照结果。
 
 代码按 [MIT](LICENSE) 发布。SWE-bench 示例 CSV 单独遵循 [CC BY-NC 4.0](examples/verified/LICENSE.txt)，不包含在 Python wheel 内。其他来源见 [THIRD_PARTY.md](THIRD_PARTY.md)。

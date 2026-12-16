@@ -8,6 +8,7 @@
 | 希望 Codex 知道何时调用 | 直接在 Codex 中打开仓库，或给自己的项目安装 Skill | 项目内 `.agents/skills/labpilot/` |
 | 希望 Claude Code 也使用同一流程 | `install-skill --client claude` | 项目内 `.claude/skills/labpilot/` |
 | 希望两个客户端能随时只读查询同一实验 | 给每个客户端绑定同一份 `study.json` | Codex 用 `.codex/config.toml`，Claude Code 用 `.mcp.json` |
+| 希望从论文里的数字查到多份已有项目材料 | 在独立目录使用[研究交接声明](desk.md)与 `labpilot desk desk.json --connect codex` | 默认仅写入声明所在目录的客户端配置。研究项目可保持只读 |
 
 Skill 提供研究流程。MCP 提供结构化工具。二者可以单独使用。所有写入研究记录、导出 Wiki 的操作都由明确的 CLI 命令完成。没有常驻 HTTP 服务。
 
@@ -47,6 +48,8 @@ python -m labpilot connect artifacts/verified/study.json
 > 验证集上数据和训练配置同时变了。检查已有实验表，哪个对照已经跑过？如果要补一次，固定什么？
 
 ## MCP 接口
+
+`labpilot desk desk.json --roots roots.json --against baseline.json --mcp` 提供跨文件研究交接。只绑定一份研究声明和允许的目录。先用 `labpilot_questions` 查找问题，然后通过 `labpilot_claim` 只复核其中一项。可与单次评测服务并用，两者使用不同的服务名。[绑定与权限](desk.md#接到-codex-和-claude-code)
 
 `labpilot mcp study.json` 启动标准输入输出服务器。客户端负责启动和关闭进程。`--wiki` 绑定一份已有 Wiki，`--ledger` 可额外绑定一张**与当前问题相关**的验证实验表。两者也可以传给 `connect`。
 

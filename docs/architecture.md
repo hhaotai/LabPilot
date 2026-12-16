@@ -9,6 +9,12 @@ flowchart TD
     Skill --> CLI["本地 CLI"]
     MCP --> Engine["复核引擎"]
     CLI --> Engine
+    Paper["论文原句、实验台账、结果 JSON"] --> Desk["字段定位、数字对账、快照比较"]
+    Trace["DebateLedger 原始轨迹"] --> Votes["逐题配对、第三轮计票、起始选项分层"]
+    Votes --> Desk
+    Desk --> Brief
+    MCP --> Desk
+    CLI --> Desk
     Logs["lm-eval / CSV / JSONL"] --> Parse["配对、覆盖率、指纹"]
     Files["代码、数据、运行配置"] --> Parse
     Parse --> Engine
@@ -26,6 +32,7 @@ flowchart TD
 
 | 项目 | 用到了什么 | 当前状态 |
 |---|---|---|
+| [DebateLedger](../examples/debate/README.md) | 三轮多智能体记录、初始槽位、末轮投票与公布的字母序破平规则 | 直接读取四份开放 JSONL，独立重算两种计票方式，逐题定位起始选项、纠正和回退 |
 | [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/cc50a8d9471dc39dbda1c6487ffcb65deeda3e96/tools/research_wiki.py#L1586-L1659) | 实验页、结论页、支持关系、撤回和反驳状态 | 通过上游 CLI 导出。读取绑定的结论页和图关系，保留原来源指纹 |
 | [EleutherAI lm-eval](https://github.com/EleutherAI/lm-evaluation-harness/blob/9da15d3c8b63e9558c30623c84eded26d27d6fb2/lm_eval/evaluator.py#L636-L667) | 逐题日志、目标与提示词指纹、实际回答、过滤器和指标 | 直接读 JSONL。额外支持限定的 GSM8K 投票重评，使用构造对照演示 |
 | [MMLU collision census](https://github.com/elisaul77/lmeval-mcq-collision-census/tree/fdc60cea27d70f09cec93d6aa59d1965bc64d0e8) | 受影响题号、学科规模和旧版文件指纹 | 计算两模型分差上界、先查顺序和有条件的停止点 |
@@ -40,6 +47,7 @@ flowchart TD
 2. [差异分析](../labpilot/changes.py) 将观测和汇总方式分开改变。旧、新材料与旧、新规则组合为四个结果。文件变动、所选字段变动和分支适用性分别报告。
 3. [判定和界限](../labpilot/analysis.py) 计算不完整配对的保守区间、线性混合权重临界点、逐组留一和改变判定所需的最少单侧分数翻转次数。[特定评分案例](../labpilot/impact.py) 进一步利用变化方向限制，给出有条件的停止点。
 4. [下一步](../labpilot/planning.py) 按已有证据建议补材料、复核评分、比较真实输入或寻找训练中间量。策略是透明规则。最终解释与执行由宿主 Agent 和研究者决定。
+5. [研究交接](../labpilot/desk.py) 将一项主张与若干[实际文件中的位置](../labpilot/sources.py)绑定。对比完整文件、选中字段、原文上下文和目录绑定，只有引用受影响的问题才暂停沿用。[讨论日志适配器](../labpilot/debate.py) 复用逐行指纹、配对和四格计数，保留原始投票与另一种评分口径。
 
 ## RD-Agent
 

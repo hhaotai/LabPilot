@@ -6,6 +6,12 @@
 .labpilot/
 .codex/config.toml
 .mcp.json
+/baseline.json
+/handoff.md
+/roots.json
+/desk.json
+/review.md
+*.local.json
 artifacts/
 outputs/
 runs/

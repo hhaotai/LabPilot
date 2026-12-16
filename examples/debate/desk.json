@@ -1,0 +1,128 @@
+{
+  "id": "debateledger-notes",
+  "title": "同伴讨论与自行修订 · 论文数字核对",
+  "sources": {
+    "off-gap-text": {
+      "label": "关闭思考分差（文稿）",
+      "path": "notes.md",
+      "number": "关闭思考时，讨论减自修为 {number} 个百分点"
+    },
+    "off-gap-data": {
+      "label": "关闭思考分差（复算）",
+      "path": "results.json",
+      "pointer": "/off/endpoints/r3_alpha/all/gap_pp"
+    },
+    "on-gap-text": {
+      "label": "开启思考分差（文稿）",
+      "path": "notes.md",
+      "number": "开启思考时，讨论减自修为 {number} 个百分点"
+    },
+    "on-gap-data": {
+      "label": "开启思考分差（复算）",
+      "path": "results.json",
+      "pointer": "/on/endpoints/r3_alpha/all/gap_pp"
+    },
+    "off-set": {
+      "label": "关闭思考题号指纹",
+      "path": "results.json",
+      "pointer": "/off/question_set_sha256"
+    },
+    "on-set": {
+      "label": "开启思考题号指纹",
+      "path": "results.json",
+      "pointer": "/on/question_set_sha256"
+    },
+    "same-text": {
+      "label": "初始选项相同（文稿）",
+      "path": "notes.md",
+      "number": "开启思考时，共有 {number} 题起始选项逐槽相同"
+    },
+    "same-data": {
+      "label": "初始选项相同（复算）",
+      "path": "results.json",
+      "pointer": "/on/endpoints/r3_alpha/aligned/n"
+    },
+    "gain-text": {
+      "label": "仅讨论对（文稿）",
+      "path": "notes.md",
+      "number": "其中仅讨论答对 {number} 题"
+    },
+    "gain-data": {
+      "label": "仅讨论对（复算）",
+      "path": "results.json",
+      "pointer": "/on/endpoints/r3_alpha/aligned/peer_only"
+    },
+    "loss-text": {
+      "label": "仅自修对（文稿）",
+      "path": "notes.md",
+      "number": "仅自修答对 {number} 题"
+    },
+    "loss-data": {
+      "label": "仅自修对（复算）",
+      "path": "results.json",
+      "pointer": "/on/endpoints/r3_alpha/aligned/self_only"
+    }
+  },
+  "claims": [
+    {
+      "id": "direction",
+      "kind": "replication",
+      "question": "讨论相对自修的分差，在两种模式下同向吗？",
+      "finding": "按第三轮字母破平复算，关闭思考时讨论领先，开启时自修领先。两种设置使用同一批题号。",
+      "limit": "这是两组已发布日志的描述性比较，不能把两个模式拼作独立样本，也没有识别思考开关的因果效应。",
+      "next": "先分清日志的原始判分和另行复算的判分，逐题核对改变正误的平票。",
+      "refs": [
+        "off-gap-text",
+        "off-gap-data",
+        "on-gap-text",
+        "on-gap-data",
+        "off-set",
+        "on-set"
+      ],
+      "checks": [
+        {
+          "left": "off-gap-text",
+          "right": "off-gap-data"
+        },
+        {
+          "left": "on-gap-text",
+          "right": "on-gap-data"
+        },
+        {
+          "left": "off-set",
+          "right": "on-set"
+        }
+      ]
+    },
+    {
+      "id": "starting-point",
+      "kind": "replication",
+      "question": "两组起始选项相同的题，该用哪个分母？",
+      "finding": "分母要包括最终正误不同的题。双方都对、都错和两种单边答对的题都应保留。",
+      "limit": "初始选项相同不能证明完整初稿相同。事后筛选这一层无法判定讨论的净因果作用。",
+      "next": "先查找两臂完整初稿的逐槽摘要，再决定是否具备只改变消息来源的对照。",
+      "refs": [
+        "same-text",
+        "same-data",
+        "gain-text",
+        "gain-data",
+        "loss-text",
+        "loss-data"
+      ],
+      "checks": [
+        {
+          "left": "same-text",
+          "right": "same-data"
+        },
+        {
+          "left": "gain-text",
+          "right": "gain-data"
+        },
+        {
+          "left": "loss-text",
+          "right": "loss-data"
+        }
+      ]
+    }
+  ]
+}

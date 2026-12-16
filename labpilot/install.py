@@ -20,6 +20,29 @@ def connection(
     ledger: Path | None = None,
     preview: bool = False,
 ) -> str:
+    args = ["mcp", study.path.as_posix()]
+    for flag, value in (("--wiki", wiki), ("--ledger", ledger)):
+        if value:
+            args.extend([flag, value.resolve(strict=True).as_posix()])
+    return _configure(project, client, "labpilot", args, preview)
+
+
+def desk_connection(
+    project: Path,
+    client: str,
+    manifest: Path,
+    roots: Path | None,
+    against: Path | None,
+    preview: bool = False,
+) -> str:
+    args = ["desk", manifest.resolve(strict=True).as_posix(), "--mcp"]
+    for flag, value in (("--roots", roots), ("--against", against)):
+        if value:
+            args.extend([flag, value.resolve(strict=True).as_posix()])
+    return _configure(project, client, "labpilot_research", args, preview)
+
+
+def _configure(project: Path, client: str, name: str, arguments: list[str], preview: bool) -> str:
     """Generate only new project settings, without merging arbitrary TOML/JSON."""
     root = project.resolve(strict=True)
     if not root.is_dir():
@@ -30,14 +53,11 @@ def connection(
     # system Python. An explicit working directory also supports source checkouts.
     exe = Path(sys.executable).absolute().as_posix()
     src = Path(__file__).resolve().parent.parent
-    args = ["-B", "-X", "utf8", "-m", "labpilot", "mcp", study.path.as_posix()]
-    for flag, value in (("--wiki", wiki), ("--ledger", ledger)):
-        if value:
-            args.extend([flag, value.resolve(strict=True).as_posix()])
+    args = ["-B", "-X", "utf8", "-m", "labpilot", *arguments]
     if client == "codex":
         path = root / ".codex" / "config.toml"
         config = (
-            "[mcp_servers.labpilot]\n"
+            f"[mcp_servers.{name}]\n"
             f"command = {json.dumps(exe, ensure_ascii=False)}\n"
             f"args = {json.dumps(args, ensure_ascii=False)}\n"
             f"cwd = {json.dumps(src.as_posix(), ensure_ascii=False)}\n"
@@ -49,7 +69,7 @@ def connection(
         # resolved from its own interpreter, independent of that working tree.
         config = (
             json.dumps(
-                {"mcpServers": {"labpilot": {"command": exe, "args": ["-I", *args]}}},
+                {"mcpServers": {name: {"command": exe, "args": ["-I", *args]}}},
                 indent=2,
                 ensure_ascii=False,
             )

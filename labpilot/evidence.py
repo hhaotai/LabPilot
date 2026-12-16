@@ -114,7 +114,8 @@ def _rows(lines: Iterator[str], fmt: str) -> Iterator[tuple[int, dict]]:
                     raise ValueError(f"第 {number} 行 JSON 无效") from exc
 
 
-def read_run(path: Path, measure: dict) -> dict:
+def read_run(path: Path, measure: dict, *, adapter=_read_item) -> dict:
+    """Hash each input once and preserve physical row numbers for all adapters."""
     if not path.is_file():
         raise ValueError(f"缺少逐项记录 {path.name}")
     sha = hashlib.sha256()
@@ -129,7 +130,7 @@ def read_run(path: Path, measure: dict) -> dict:
 
     for number, row in _rows(lines(), measure["format"]):
         try:
-            item = _read_item(row, number, measure)
+            item = adapter(row, number, measure)
         except (TypeError, ValueError) as exc:
             raise ValueError(f"{path.name}:{number} · {exc}") from exc
         if item is None:
