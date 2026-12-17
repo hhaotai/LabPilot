@@ -1,0 +1,14 @@
+{
+  "revision": "deb1fdaac785bbbd1bcc72e38b91a0aadbfb5bf09be58c44dd9b4497705efa09",
+  "body": {
+    "schema": "labpilot.inquiry/1",
+    "type": "conclusion",
+    "number": 9,
+    "at": "2026-12-17T07:58:03+00:00",
+    "parent": "78a8fb8714d257fafc1637b7ecc2eddc983f1790f3c12cedd1603d5045330cd7",
+    "statement": "保留一次标题和完整摘要。1,000 个查询中，截短摘要净少 35 条，只保留标题净少 64 条，三倍标题净多 6 条。三种变体都没达到复查门槛。",
+    "limit": "这是已用过的 SCIDOCS 英文标题查询和单列 BM25 检索。截短结果同时符合两份预测，不能分出评审高下。",
+    "reopen": "若新方法在预先约定的同口径配对比较中净增超过 10/1,000，再拿独立语料复核。",
+    "next": null
+  }
+}

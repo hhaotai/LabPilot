@@ -1,0 +1,12 @@
+{
+  "commit_hash": "a11ce00",
+  "agent_id": "lab",
+  "title": "Constructed example 0",
+  "score": 0.71,
+  "status": "baseline",
+  "parent_hash": null,
+  "timestamp": "2026-01-01T00:00:00Z",
+  "metadata": {
+    "budget_class": "real"
+  }
+}

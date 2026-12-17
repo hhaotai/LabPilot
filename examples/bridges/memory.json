@@ -1,0 +1,32 @@
+{
+  "results": [
+    {
+      "observation_id": "O-0000000000000003",
+      "path": "/memories/observations/projects/demo/O-0000000000000003.md",
+      "memory_type": "procedural",
+      "scope": "project",
+      "summary": "Check the current data split.",
+      "matches": [],
+      "related_observations": [
+        {
+          "observation_id": "O-0000000000000001",
+          "path": "/memories/observations/projects/demo/O-0000000000000001.md",
+          "memory_type": "procedural",
+          "scope": "project",
+          "summary": "Reuse the earlier split.",
+          "relation": "supersedes",
+          "reason": "The split definition changed."
+        },
+        {
+          "observation_id": "O-0000000000000002",
+          "path": "/memories/observations/projects/demo/O-0000000000000002.md",
+          "memory_type": "procedural",
+          "scope": "project",
+          "summary": "A matching filename proves the split is identical.",
+          "relation": "contradicts",
+          "reason": "The same name may contain a new set of examples."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "global_step": 300,
+  "log_history": [
+    {
+      "step": 100,
+      "eval_loss": 0.61
+    },
+    {
+      "step": 200,
+      "eval_loss": 0.48
+    },
+    {
+      "step": 300,
+      "eval_loss": 0.52
+    }
+  ]
+}

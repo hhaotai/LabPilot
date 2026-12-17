@@ -49,7 +49,7 @@ def _summary(result: dict) -> str:
 
 def write_handoff(study: Study, result: dict, out: Path) -> None:
     """Write once. All links are relative and only point at the declared sources."""
-    target = out.absolute()
+    target = out.parent.resolve() / out.name
     if target.suffix.lower() != ".md":
         raise ValueError("交接单请使用 .md 后缀")
     spec, plan = result["study"], result["plan"]

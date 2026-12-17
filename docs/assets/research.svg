@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="232" viewBox="0 0 1120 232" role="img" aria-labelledby="title desc">
+<title id="title">LabPilot · Research decisions for coding agents</title>
+<desc id="desc">A question leads to competing predictions. A comparison rules out one path. New evidence can reopen the question.</desc>
+<defs>
+  <linearGradient id="night" x1="0" y1="0" x2="1" y2=".6">
+    <stop stop-color="#091928"/><stop offset=".7" stop-color="#103044"/><stop offset="1" stop-color="#0D3439"/>
+  </linearGradient>
+  <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#9fd8d4" opacity=".16"/></pattern>
+  <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".35" stop-color="white" stop-opacity="1"/></linearGradient>
+  <mask id="m"><rect x="330" y="0" width="790" height="232" fill="url(#fade)"/></mask>
+</defs>
+<rect width="1120" height="232" rx="20" fill="url(#night)"/>
+<rect x="330" width="790" height="232" rx="20" fill="url(#grid)" mask="url(#m)"/>
+<g transform="translate(49 54)" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M22 6H51M28 6V29L6 66Q2 75 13 75H60Q70 75 66 66L53 43M45 6V25" fill="none" stroke="#F1F8FA" stroke-width="5.5"/>
+  <path d="M22 56L35 45L43 49L65 25" fill="none" stroke="#63EAD0" stroke-width="4.5"/>
+  <circle cx="65" cy="25" r="6.5" fill="#63EAD0"/><circle cx="22" cy="56" r="4" fill="#63EAD0"/>
+</g>
+<g font-family="Inter, Segoe UI, Arial, sans-serif">
+  <text x="139" y="125" font-size="80" font-weight="700" letter-spacing="-3.6" fill="#F6FAFF">LabPilot</text>
+  <text x="52" y="174" font-size="22" fill="#BED5DF">From research questions to decisions</text>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M520 112H550C605 112 580 71 643 71H718C785 71 742 112 820 112H998" stroke="#69E7D0" stroke-width="3.4"/>
+    <path d="M550 112C605 112 580 153 643 153H718C778 153 756 121 800 121" stroke="#E79D83" stroke-width="2.5" stroke-dasharray="6 6"/>
+    <path d="M1009 98C1009 29 969 27 919 27H586C539 27 519 45 519 82" stroke="#739CAA" stroke-width="1.6" stroke-dasharray="5 7"/>
+    <path d="M512 76L519 84L526 76" stroke="#A8C5D2" stroke-width="2"/>
+    <circle cx="519" cy="112" r="16" stroke="#CCFDF5" fill="#143A48" stroke-width="2.5"/>
+    <circle cx="519" cy="112" r="5" fill="#73F9DF"/>
+    <circle cx="672" cy="71" r="13" fill="#0D3240" stroke="#73F9DF" stroke-width="2.5"/>
+    <circle cx="672" cy="153" r="13" fill="#183544" stroke="#FFAA87" stroke-width="2.5"/>
+    <path d="M667 148L677 158M677 148L667 158" stroke="#FFAA87" stroke-width="2.5"/>
+    <path d="M826 90L848 112L826 134L804 112Z" fill="#173F4D" stroke="#B2F6EB" stroke-width="2.5"/>
+    <path d="M819 112H833M826 105V119" stroke="#B2F6EB" stroke-width="2"/>
+    <circle cx="1009" cy="112" r="26" stroke="#65EAD0" stroke-opacity=".25" stroke-width="2"/>
+    <circle cx="1009" cy="112" r="17" fill="#65EAD0"/>
+    <path d="M1001 112L1007 118L1018 106" stroke="#12344B" stroke-width="3.5"/>
+    <path d="M949 106L956 112L949 118" stroke="#65EAD0" stroke-width="2.8"/>
+  </g>
+  <g font-size="19" font-weight="550" text-anchor="middle" fill="#E6F4F8">
+    <text x="519" y="200">Question</text>
+    <text x="672" y="200">Rivals</text>
+    <text x="826" y="200">Experiment</text>
+    <text x="1009" y="200">Decision</text>
+  </g>
+  <text x="672" y="119" fill="#BCD3DB" font-size="15" text-anchor="middle" letter-spacing="1">VS</text>
+</g>
+</svg>

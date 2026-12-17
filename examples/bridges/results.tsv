@@ -1,0 +1,5 @@
+commit	val_bpb	memory_gb	status	description
+a11ce00	1.023000	10.0	keep	Original setting
+b12ce01	0.000000	0.0	crash	Out of memory
+c13ce02	0.994000	17.0	discard	Exceeded memory target
+d14ce03	1.011000	10.2	keep	Smaller batch

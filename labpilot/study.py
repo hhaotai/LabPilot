@@ -45,10 +45,11 @@ def parse_json(text: str) -> Any:
     return json.loads(text, object_pairs_hook=_object, parse_constant=_invalid_number)
 
 
-def label(value: Any, key: str, limit: int = 512) -> str:
+def label(value: Any, key: str, limit: int = 512, *, allow_tab: bool = False) -> str:
     if not isinstance(value, str) or not value.strip() or len(value) > limit:
         raise ValueError(f"{key} 需要非空字符串，长度上限为 {limit}")
-    if any(not ch.isprintable() for ch in value):
+    allowed_space = ("\u3000", "\u00a0", "\t") if allow_tab else ("\u3000", "\u00a0")
+    if any(not ch.isprintable() and ch not in allowed_space for ch in value):
         raise ValueError(f"{key} 含控制字符或不可见字符")
     return value
 

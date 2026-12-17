@@ -1,0 +1,12 @@
+{
+  "commit_hash": "ae55001",
+  "agent_id": "north",
+  "title": "Constructed example 1",
+  "score": 0.75,
+  "status": "improved",
+  "parent_hash": "a11ce00",
+  "timestamp": "2026-01-01T00:01:00Z",
+  "metadata": {
+    "budget_class": "real"
+  }
+}

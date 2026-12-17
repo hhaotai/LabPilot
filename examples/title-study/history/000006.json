@@ -1,0 +1,60 @@
+{
+  "revision": "16cb843d8ef77ee7d42aeb51dafd06cf5e568ca3a1666b2b45f58729ec77c07f",
+  "body": {
+    "schema": "labpilot.inquiry/1",
+    "type": "observation",
+    "number": 6,
+    "at": "2026-12-17T07:56:26+00:00",
+    "parent": "fee7ecb13976c87f79814f4f16f962d4c85838c6aad8e8fa016fb7b2ec4769de",
+    "experiment": "short",
+    "outcome": "loss",
+    "evidence": {
+      "source": {
+        "label": "short",
+        "path": "paired.csv",
+        "candidate": "short",
+        "reference": "original",
+        "expected": 1000
+      },
+      "line": 9,
+      "file_sha256": "9cb5e04e446cb6e45f8ed63867b781b9b352ea457589ddd69456ee305c661e18",
+      "signature": "637662c1d4b398ac0038a661f6163380e5d09cb6ff5c62812c71c3a645552058",
+      "value": -35,
+      "paired": {
+        "n": 1000,
+        "candidate": 448,
+        "reference": 483,
+        "gains": 55,
+        "losses": 90,
+        "net_pp": -3.5,
+        "mcnemar_p": 0.004581353958249225,
+        "examples": {
+          "loss": {
+            "id": "b47402a9a68f23b548ae6e0349700ea651b7a373",
+            "line": 9,
+            "candidate": 0,
+            "reference": 1
+          },
+          "gain": {
+            "id": "2cd7c3ed5a06c461b259694376820dcfcfbe94a9",
+            "line": 25,
+            "candidate": 1,
+            "reference": 0
+          }
+        }
+      }
+    },
+    "parents": {},
+    "method": "rule",
+    "why": "根据已保存的读数规则判定",
+    "before": [
+      "focused",
+      "coverage",
+      "balance"
+    ],
+    "after": [
+      "coverage"
+    ],
+    "next": "title"
+  }
+}

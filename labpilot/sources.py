@@ -158,7 +158,7 @@ def validate_source(selector: dict) -> None:
         if selector[key] is not True:
             raise ValueError(f"{key} 应为 true")
     else:
-        label(selector[key], key, 600)
+        label(selector[key], key, 600, allow_tab=key in ("quote", "number"))
         if key == "number" and (
             selector[key].count("{number}") != 1
             or not selector[key].replace("{number}", "").strip()

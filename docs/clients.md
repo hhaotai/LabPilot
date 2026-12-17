@@ -6,41 +6,41 @@
 
 | 客户端 | 下载 | 解压到项目根目录后应看到 | 在新会话输入 |
 |---|---|---|---|
-| Codex | [Codex ZIP](https://github.com/hhaotai/LabPilot/releases/download/v0.3.0/labpilot-codex-0.3.0.zip) | `.agents/skills/labpilot/SKILL.md` | `用 $labpilot 复核内置练习稿，给出改写和证据行号。` |
-| Claude Code | [Claude Code ZIP](https://github.com/hhaotai/LabPilot/releases/download/v0.3.0/labpilot-claude-0.3.0.zip) | `.claude/skills/labpilot/SKILL.md` | `/labpilot 复核内置练习稿，给出改写和证据行号。` |
+| Codex | [Codex ZIP](https://github.com/hhaotai/LabPilot/releases/download/v0.4.0/labpilot-codex-0.4.0.zip) | `.agents/skills/labpilot/SKILL.md` | `用 $labpilot 帮我判断检索带来的提升是否只因为输入变长。先别训练。` |
+| Claude Code | [Claude Code ZIP](https://github.com/hhaotai/LabPilot/releases/download/v0.4.0/labpilot-claude-0.4.0.zip) | `.claude/skills/labpilot/SKILL.md` | `/labpilot 我加了长期记忆，先帮我设计一个能推翻直觉的对照。` |
 
 如果解压工具多套了一层文件夹，把里面的隐藏目录移到项目根目录。已有同名 Skill 时先比较版本，保留自己的改动。只在信任的项目使用。解压不会注册全局服务、修改现有 MCP 配置或启动训练。移除时只需删除自己安装的 `skills/labpilot` 子目录，已保存的研究资料独立保留。
 
 没有看到技能？从项目根目录运行对应命令。Windows 可以把 `python` 换成实际的解释器路径。
 
 ```bash
-python -I -X utf8 .agents/skills/labpilot/scripts/run.py demo rounds
+python -I -X utf8 .agents/skills/labpilot/scripts/run.py --help
 ```
 
-Claude Code 把路径开头的 `.agents` 换成 `.claude`。首段应显示[练习稿](../examples/rounds/draft.md)第 5、7 行的两处批注。以下示例里的 `labpilot` 均可用上面的 Python 启动方式替代。只读 MCP 需要额外安装依赖。
+Claude Code 把路径开头的 `.agents` 换成 `.claude`。上面命令的 `--help` 可以换成 `demo panel` 回看两位评审的实际合作，或用 `demo rounds` 核对[多轮讨论练习稿](../examples/rounds/draft.md)。以下示例里的 `labpilot` 均可用上面的 Python 启动方式替代。只读 MCP 需要额外安装依赖。
 
 ## 让 Agent 代装
 
 把下面这段话发给已打开项目的 Codex 或 Claude Code。
 
 ```text
-请在当前项目安装 https://github.com/hhaotai/LabPilot 的 v0.3.0 项目级 Skill。
+请在当前项目安装 https://github.com/hhaotai/LabPilot 的 v0.4.0 项目级 Skill。
 选用与你匹配的发布包，保留已有文件，不改全局设置。
-直接用包内脚本复核内置练习稿，给出改写与证据行号。先不读我的实验。
+用包内脚本查看可用命令，确认安装成功。接下来直接讨论我的课题，先不要运行实验。
 ```
 
-已有 [uv](https://docs.astral.sh/uv/) 和 Git 时，也能从研究项目根目录选择一条命令。首次安装需要联网，后续分析可以离线。命令会保留内容不同的同名文件。
+已有 [uv](https://docs.astral.sh/uv/) 和 Git 时，也能从研究项目根目录选择一条命令。首次安装需要联网，后续分析可以离线。命令默认保留内容不同的同名文件；升级已有 Skill 时追加 `--upgrade`（仅更新 LabPilot 托管文件，不改动你自建的文件）。
 
 **Codex**
 
 ```bash
-uvx --from git+https://github.com/hhaotai/LabPilot@v0.3.0 labpilot install-skill --portable
+uvx --from git+https://github.com/hhaotai/LabPilot@v0.4.0 labpilot install-skill --portable
 ```
 
 **Claude Code**
 
 ```bash
-uvx --from git+https://github.com/hhaotai/LabPilot@v0.3.0 labpilot install-skill --portable --client claude
+uvx --from git+https://github.com/hhaotai/LabPilot@v0.4.0 labpilot install-skill --portable --client claude
 ```
 
 ## 换成自己的数据
@@ -55,12 +55,35 @@ uvx --from git+https://github.com/hhaotai/LabPilot@v0.3.0 labpilot install-skill
 
 [单个文稿数字](desk.md#只核对一个数字) · [三轮日志格式](../examples/rounds/README.md#使用自己的记录) · [评分与配对条件](methods.md)
 
-## 需要跨会话查询时接入 MCP
+## 让两个会话接手同一个研究问题
 
-在已激活的虚拟环境里安装可选的 MCP 支持。以下示例用一个新目录承载研究快照，不修改项目根目录的客户端设置。
+如果你正在使用 [研究流程](research.md)（`ask` / `plan` / `next` / `observe` / `conclude`），并且希望另一个 Codex 或 Claude Code 会话以**只读方式**随时查看当前研究状态、预演不同结果，可为已锁定方案的研究目录生成 MCP 配置：
 
 ```bash
-python -m pip install "labpilot-research[mcp] @ git+https://github.com/hhaotai/LabPilot.git@v0.3.0"
+python -m pip install "labpilot-research[mcp] @ git+https://github.com/hhaotai/LabPilot.git@v0.4.0"
+labpilot demo research --save-to artifacts/studies/search
+labpilot next artifacts/studies/search --connect codex --project .
+```
+
+Claude Code 将 `--connect codex` 改为 `--connect claude`；如果项目根目录已有 `.codex/config.toml` 或 `.mcp.json`，追加 `--preview` 查看待合并片段，LabPilot 不会覆盖已有配置。
+
+该服务注册名为 `labpilot_inquiry`，仅暴露两个只读工具（不接受任意路径，也不执行写入）：
+
+| 工具 | 返回 |
+|---|---|
+| `labpilot_inquiry` | 重新核对已绑定证据，返回问题、竞争解释、双方预测和分歧、门槛状态、最近 8 条记录与下一步建议 |
+| `labpilot_what_if(experiment, outcome)` | 预演已就绪实验或替换一项实测结果，列出需撤回的后续观察。配对表还会计算最少相差多少个评分。全程不写回 |
+
+独立评审阶段只给对方[对应的任务包](research.md#双人评审)。本服务会显示原方案及其预测，适合主持者接手和结果复核。
+
+如果该目录之后通过 `plan --lock --because` 修订了方案版本，服务会提示重新连接，避免旧会话误读已变更的方案。
+
+## 需要跨会话查询时接入 MCP
+
+在已激活的虚拟环境里安装可选的 MCP 支持。以下示例用一个新目录承载跨文件研究交接快照（`desk`），不修改项目根目录的客户端设置。
+
+```bash
+python -m pip install "labpilot-research[mcp] @ git+https://github.com/hhaotai/LabPilot.git@v0.4.0"
 labpilot demo rounds --save-to artifacts/rounds
 labpilot install-skill artifacts/rounds
 labpilot desk artifacts/rounds/desk.json --roots artifacts/rounds/roots.json --against artifacts/rounds/baseline.json --connect codex

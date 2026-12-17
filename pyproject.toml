@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "labpilot-research"
-version = "0.3.0"
-description = "Trace research claims to logged evidence, replay decisions and identify counterexamples."
+version = "0.4.0"
+description = "Design discriminating ML experiments, challenge predictions and carry evidence across agent sessions."
 readme = "README.md"
 requires-python = ">=3.10"
-license = "MIT AND CC-BY-4.0"
+license = "MIT AND CC-BY-4.0 AND CC-BY-SA-4.0"
 license-files = ["LICENSE", "LICENSES/EleutherAI-MIT.txt"]
 authors = [{ name = "hhaotai" }]
 dependencies = []
@@ -24,19 +24,26 @@ labpilot = "labpilot.cli:main"
 
 [tool.setuptools]
 packages = [
-    "labpilot", "labpilot.skill", "labpilot.skill.agents", "labpilot.skill.scripts",
-    "labpilot.rounds_example", "labpilot.rounds_example.data",
+    "labpilot", "labpilot.skill", "labpilot.skill.agents", "labpilot.skill.scripts", "labpilot.skill.references",
+    "labpilot.rounds_example", "labpilot.rounds_example.data", "labpilot.scidocs_example",
+    "labpilot.panel_example", "labpilot.panel_example.history",
 ]
 
 [tool.setuptools.package-dir]
 "labpilot.skill" = ".agents/skills/labpilot"
 "labpilot.rounds_example" = "examples/rounds"
+"labpilot.scidocs_example" = "examples/scidocs"
+"labpilot.panel_example" = "examples/title-study"
 
 [tool.setuptools.package-data]
 "labpilot.skill" = ["*.md"]
 "labpilot.skill.agents" = ["*.yaml"]
+"labpilot.skill.references" = ["*.md"]
 "labpilot.rounds_example" = ["protocol.json", "sources.json", "NOTICE.md", "draft.md"]
 "labpilot.rounds_example.data" = ["receipt.json", "mmlu-pro.csv", "qwen32.csv", "gsm8k.csv"]
+"labpilot.scidocs_example" = ["plan.json", "result.json", "PROTOCOL.md", "NOTICE.md"]
+"labpilot.panel_example" = ["plan.json", "paired.csv", "PROTOCOL.md", "NOTICE.md"]
+"labpilot.panel_example.history" = ["*.json"]
 
 [tool.ruff]
 line-length = 100

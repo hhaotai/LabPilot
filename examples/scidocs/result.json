@@ -1,0 +1,77 @@
+{
+  "first": {
+    "n": 500,
+    "added_three": 498,
+    "hits": {
+      "original": 244,
+      "feedback": 229,
+      "placebo": 222
+    },
+    "vs_original": {
+      "gains": 20,
+      "losses": 35,
+      "net": -15,
+      "first_gain": "fe5cc6e84dc223580c0e1729614cfaa8320c5728",
+      "first_loss": "ca464085b3da330f2ea895543a78c446a3af1bb6"
+    },
+    "vs_placebo": {
+      "gains": 35,
+      "losses": 28,
+      "net": 7,
+      "first_gain": "16a8e0646724f730eb52216f9bc1284ddb630fd6",
+      "first_loss": "2cd7c3ed5a06c461b259694376820dcfcfbe94a9"
+    },
+    "smaller_net": -15,
+    "paired_sha256": "4f1ec57d12f2c0522c40e72d4a7cea61fe569b260d6011d737bd9a6d72cb3e0f"
+  },
+  "second": {
+    "n": 500,
+    "added_three": 500,
+    "hits": {
+      "original": 239,
+      "feedback": 223,
+      "placebo": 203
+    },
+    "vs_original": {
+      "gains": 17,
+      "losses": 33,
+      "net": -16,
+      "first_gain": "13c47ed140cc36191678a48b3115939cd0aa8314",
+      "first_loss": "23a7c8d9f142184d28e56b0751e172fef6539275"
+    },
+    "vs_placebo": {
+      "gains": 34,
+      "losses": 14,
+      "net": 20,
+      "first_gain": "f754cab548f2c209ea7d932084ef768b92b27614",
+      "first_loss": "9c7bdd21ccc7a0e395af63cc584dfd780d43e51b"
+    },
+    "smaller_net": -16,
+    "paired_sha256": "c45ccc7b41ad3547838bddc4907934bb94e076a44d7a847abc101700c456486e"
+  },
+  "all": {
+    "n": 1000,
+    "added_three": 998,
+    "hits": {
+      "original": 483,
+      "feedback": 452,
+      "placebo": 425
+    },
+    "vs_original": {
+      "gains": 37,
+      "losses": 68,
+      "net": -31,
+      "first_gain": "fe5cc6e84dc223580c0e1729614cfaa8320c5728",
+      "first_loss": "ca464085b3da330f2ea895543a78c446a3af1bb6"
+    },
+    "vs_placebo": {
+      "gains": 69,
+      "losses": 42,
+      "net": 27,
+      "first_gain": "16a8e0646724f730eb52216f9bc1284ddb630fd6",
+      "first_loss": "2cd7c3ed5a06c461b259694376820dcfcfbe94a9"
+    },
+    "smaller_net": -31,
+    "paired_sha256": "0756298a21ebdc7b3343cb00e78706ed0b0872ca5fb6c1e1d6db4c78d6b369a8"
+  }
+}

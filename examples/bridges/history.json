@@ -1,0 +1,27 @@
+{
+  "rows": [
+    {
+      "_step": 1,
+      "train/global_step": 100,
+      "eval/loss": 0.61
+    },
+    {
+      "_step": 3,
+      "train/global_step": 300,
+      "eval/loss": 0.53
+    }
+  ],
+  "run_id": "demo",
+  "x_axis": "_step",
+  "total_steps": 3,
+  "sampled_points": 2,
+  "sampled": true,
+  "exact": false,
+  "truncated": false,
+  "source_truncated": false,
+  "coverage": {
+    "first_x": 1,
+    "last_x": 3
+  },
+  "non_finite_counts": {}
+}

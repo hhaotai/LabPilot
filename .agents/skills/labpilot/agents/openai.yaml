@@ -1,4 +1,4 @@
 interface:
   display_name: "LabPilot"
-  short_description: "把论文数字查回实验记录，找出反例和需要重新核对的结论"
-  default_prompt: "用 $labpilot 复核上次的实验结论，指出关键反例、证据行号和还缺的对照。"
+  short_description: "从一个科研想法出发，查前人工作、设计对照，遇到反例时修正判断"
+  default_prompt: "用 $labpilot 帮我把研究想法变成可证伪的问题，找最强竞争解释，设计一项会改变判断的对照。先不训练。"

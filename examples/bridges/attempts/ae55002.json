@@ -1,0 +1,12 @@
+{
+  "commit_hash": "ae55002",
+  "agent_id": "south",
+  "title": "Constructed example 2",
+  "score": 0.67,
+  "status": "regressed",
+  "parent_hash": "a11ce00",
+  "timestamp": "2026-01-01T00:02:00Z",
+  "metadata": {
+    "budget_class": "real"
+  }
+}

@@ -97,7 +97,7 @@ def text_report(result: dict) -> str:
 def handoff(desk: Desk, result: dict, target: Path) -> None:
     if target.suffix.lower() != ".md":
         raise ValueError("交接单请使用 .md 后缀")
-    target = target.absolute()
+    target = target.parent.resolve() / target.name
     lines = [f"# {escape(result['title'])}", "", "核对时间　" + result["checked_at"], ""]
     lines += ["**" + _summary(result) + "**", ""]
     if result.get("against"):

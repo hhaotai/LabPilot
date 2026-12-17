@@ -7,6 +7,13 @@ flowchart TD
     Agent["Codex / Claude Code"] --> Skill["项目级 Skill"]
     Agent --> MCP["只读 MCP"]
     Skill --> CLI["本地 CLI"]
+    CLI --> Inquiry["研究问题、竞争解释、预先约定"]
+    Inquiry --> Panel["可选的两份独立预测"]
+    Panel --> Compare["实测对照与分歧"]
+    Inquiry --> Compare
+    Compare --> Replay["复核证据与只读预演"]
+    Replay --> Brief
+    MCP --> Replay
     MCP --> Engine["复核引擎"]
     CLI --> Engine
     Paper["论文原句、实验台账、结果 JSON"] --> Desk["字段定位、数字对账、快照比较"]
@@ -30,6 +37,20 @@ flowchart TD
     Plan --> Agent
     Brief --> Agent
 ```
+
+## 如何把评审和证据分开
+
+一份研究档案有三个相互独立的判断。`plan.json` 为每个机制声明条件预测。`panel` 记录两位评审分别认为会出现哪些读数。`observe` 根据证据与原规则归类。模型之间的共识无法改变采用门槛。可用[真实共同研究](../examples/title-study/README.md)查看这三者如何发生冲突。
+
+| 组件 | 输入和职责 |
+|---|---|
+| `design.py` | 比较条件预测的交集与差异，排序已就绪的科学对照 |
+| `panel.py` | 生成最小任务包，按角色与方案版本校验回复，比较评审预测 |
+| `inquiry.py` | 在同一条历史链里保存方案、评审内容摘要、揭示记录、观察和结论。重读证据并传播依赖失效 |
+| `paired.py` | 按唯一 ID 逐行核对两个二元结果，计算得失与跨过指定边界的最小评分差异 |
+| `research_view.py` | 对未测或已测分支做只读预演。替换前置观察时撤回依赖它的结果 |
+
+主持者可通过 CLI 写入档案。MCP 只提供已绑定问题的只读状态和假设预演。研究目录内的请求与回复是普通文件，适合可信合作者，无法提供操作系统级别的隔离。评审时只传递经检查的请求，回复中的文字一律当作数据处理。
 
 ## 一次真实分析经过哪些步骤
 
@@ -56,9 +77,9 @@ flowchart TD
 | [EleutherAI lm-eval](https://github.com/EleutherAI/lm-evaluation-harness/blob/9da15d3c8b63e9558c30623c84eded26d27d6fb2/lm_eval/evaluator.py#L636-L667) | 逐题日志、目标与提示词指纹、实际回答、过滤器和指标 | 直接读 JSONL。额外支持限定的 GSM8K 投票重评，使用构造对照演示 |
 | [MMLU collision census](https://github.com/elisaul77/lmeval-mcq-collision-census/tree/fdc60cea27d70f09cec93d6aa59d1965bc64d0e8) | 受影响题号、学科规模和旧版文件指纹 | 计算两模型分差上界、先查顺序和有条件的停止点 |
 | [RD-Agent](https://github.com/microsoft/RD-Agent/blob/484776c211e4fbbeef03e0ec00d6bbee7362a4f4/rdagent/scenarios/finetune/proposal/trace.py#L49-L80) | FTTrace 中选中的父实验、配置、数据脚本和验证摘要 | 可选的进程内适配器。没有运行完整 FT-Agent、OpenCompass 或训练任务 |
-| [TRL](https://github.com/huggingface/trl/pull/8944) | 奖励计算补丁影响特定分支的设计案例 | 可声明代码和条件。没有自动分析 TRL 的训练轨迹 |
-| [W&B MCP](https://github.com/wandb/wandb-mcp-server/tree/e841b7e23f7553da26126095418fa35b6a0ac628)、[autoresearch](https://github.com/karpathy/autoresearch/tree/228791fb499afffb54b46200aca536f79142f117) | 可用于找实验和产物、执行受控训练 | 未连接。这些系统的汇总分不足以还原逐条回答 |
-| [EvoScientist](https://github.com/EvoScientist/EvoScientist/tree/e1084efe7263749196559b338649199b6eb7f728)、[CORAL](https://github.com/Human-Agent-Society/CORAL/tree/0123dfb939b35228cf2c1fde224cd0561e727408) | 经验更新与跨 Agent 协作 | 研究参考。尚无自动策略学习或多智能体实验调度 |
+| [TRL](https://github.com/huggingface/trl/pull/8944) | 奖励计算补丁影响特定分支的设计案例与 `trainer_state.json` | 可声明代码和条件；`ask --context` 可读取本地 `log_history` 与 W&B 步数对齐。不自动执行训练 |
+| [W&B MCP](https://github.com/wandb/wandb-mcp-server/tree/e841b7e23f7553da26126095418fa35b6a0ac628)、[autoresearch](https://github.com/karpathy/autoresearch/tree/228791fb499afffb54b46200aca536f79142f117) | 历史导出与 `results.tsv` 保留记录 | 通过 [context.py](../labpilot/context.py) 只读解析为设计线索，核查采样/截断/异常决策；不连接云端或启动训练 |
+| [EvoScientist](https://github.com/EvoScientist/EvoScientist/tree/e1084efe7263749196559b338649199b6eb7f728)、[CORAL](https://github.com/Human-Agent-Society/CORAL/tree/0123dfb939b35228cf2c1fde224cd0561e727408) | 经验冲突与跨 Agent 并行尝试 | 通过 [context.py](../labpilot/context.py) 只读提取 `contradicts`/`supersedes` 边与同父相反分支；不调度多智能体 |
 
 ## LabPilot 自己实现的判断
 
@@ -67,6 +88,7 @@ flowchart TD
 3. [判定和界限](../labpilot/analysis.py) 计算不完整配对的保守区间、线性混合权重临界点、逐组留一和改变判定所需的最少单侧分数翻转次数。[特定评分案例](../labpilot/impact.py) 进一步利用变化方向限制，给出有条件的停止点。
 4. [下一步](../labpilot/planning.py) 按已有证据建议补材料、复核评分、比较真实输入或寻找训练中间量。策略是透明规则。最终解释与执行由宿主 Agent 和研究者决定。
 5. [研究交接](../labpilot/desk.py) 将一项主张与若干[实际文件中的位置](../labpilot/sources.py)绑定。对比完整文件、选中字段、原文上下文和目录绑定，只有引用受影响的问题才暂停沿用。[讨论日志适配器](../labpilot/debate.py) 复用逐行指纹、配对和四格计数，保留原始投票与另一种评分口径。
+6. [开放研究流程](../labpilot/inquiry.py) 与 [预测排序](../labpilot/design.py) 管理竞争假设、二元阈值或三态不确定区间、原子化修订历史与跨研究记忆检索，并通过 [配对读数](../labpilot/paired.py) 附带百分点净差和精确双侧 McNemar p 值。详见 [研究流程](research.md) 与 [设计参考](design.md)。
 
 ## RD-Agent
 

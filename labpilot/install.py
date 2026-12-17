@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import os
+import secrets
 import sys
 from importlib.metadata import distribution
 from importlib.util import find_spec
@@ -102,11 +104,21 @@ def skill_files(client: str, *, portable: bool) -> dict[str, bytes]:
     if not (src / "SKILL.md").is_file():
         src = package.parent / ".agents" / "skills" / "labpilot"
     files = {"SKILL.md": (src / "SKILL.md").read_bytes()}
+    ref_dir = src / "references"
+    if not ref_dir.is_dir():
+        raise ValueError("缺少技能参考文档目录 references/")
+    for ref in sorted(ref_dir.glob("*.md")):
+        if ref.is_symlink() or ref.resolve().parent != ref_dir.resolve():
+            raise ValueError("不打包指向其他位置的参考文档")
+        files["references/" + ref.name] = ref.read_bytes()
+    if "references/research.md" not in files:
+        raise ValueError("缺少 references/research.md")
     if client == "codex":
         files["agents/openai.yaml"] = (src / "agents/openai.yaml").read_bytes()
     if not portable:
         return files
 
+    from . import research_demo
     from .rounds_study import example_root
 
     files["scripts/run.py"] = (src / "scripts" / "run.py").read_bytes()
@@ -114,6 +126,14 @@ def skill_files(client: str, *, portable: bool) -> dict[str, bytes]:
         if module.is_symlink() or module.resolve().parent != package:
             raise ValueError("不打包指向其他位置的模块")
         files["scripts/labpilot/" + module.name] = module.read_bytes()
+    for name in research_demo.FILES:
+        files["scripts/labpilot/scidocs_example/" + name] = (
+            research_demo.example_root() / name
+        ).read_bytes()
+    for name in research_demo.PANEL_FILES:
+        files["scripts/labpilot/panel_example/" + name] = (
+            research_demo.panel_root() / name
+        ).read_bytes()
     data = example_root()
     for name in (
         "NOTICE.md",
@@ -138,7 +158,7 @@ def skill_files(client: str, *, portable: bool) -> dict[str, bytes]:
     return files
 
 
-def install(project: Path, client: str, *, portable: bool = False) -> str:
+def install(project: Path, client: str, *, portable: bool = False, upgrade: bool = False) -> str:
     root = project.resolve(strict=True)
     if not root.is_dir():
         raise ValueError("请指定已有项目目录")
@@ -150,19 +170,32 @@ def install(project: Path, client: str, *, portable: bool = False) -> str:
         dest = target / name
         if dest.resolve() != dest or dest.is_symlink():
             raise ValueError("拒绝覆盖链接")
-        if dest.exists() and dest.read_bytes() != files[name]:
-            raise ValueError(f"目标已有不同内容，已保留 {dest}")
-    for name in files:
+        if dest.exists() and dest.read_bytes() != files[name] and not upgrade:
+            raise ValueError(f"目标已有不同内容，已保留 {dest}（如需升级请加 --upgrade）")
+    created = updated = 0
+    for name, body in files.items():
         dest = target / name
         if not dest.exists():
             dest.parent.mkdir(parents=True, exist_ok=True)
             with dest.open("xb") as output:
-                output.write(files[name])
+                output.write(body)
+            created += 1
+        elif upgrade and dest.read_bytes() != body:
+            pending = dest.with_name(f".{dest.name}.{os.getpid()}.{secrets.token_hex(4)}.tmp")
+            try:
+                with pending.open("xb") as output:
+                    output.write(body)
+                os.replace(pending, dest)
+            except BaseException:
+                pending.unlink(missing_ok=True)
+                raise
+            updated += 1
+    note = f"（新增 {created} 个，更新 {updated} 个文件）" if upgrade else ""
     if portable:
         use = "用 $labpilot" if client == "codex" else "/labpilot"
         return (
-            f"已安装到 {target}。只需 Python 3.10+，无需配置 MCP。\n"
-            f"在该项目新会话试试  {use} 回放公开样例，三票一致就停会让哪个模型少答对？给出两个相反的例子。\n"
-            f"也可在项目根目录运行  python -I -X utf8 {skill_path(client).as_posix()}/scripts/run.py demo rounds"
+            f"已安装到 {target}{note}。只需 Python 3.10+，无需配置 MCP。\n"
+            f"在该项目新会话试试  {use} 我有一项改动，帮我找出最能推翻它的对照。先不训练。\n"
+            f"检查本机入口  python -I -X utf8 {skill_path(client).as_posix()}/scripts/run.py --help"
         )
-    return f"已就绪 {target}。新会话中使用技能，确保 labpilot 在项目环境可用，或连接只读 MCP。"
+    return f"已就绪 {target}{note}。新会话中使用技能，确保 labpilot 在项目环境可用，或连接只读 MCP。"

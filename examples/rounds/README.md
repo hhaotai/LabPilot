@@ -1,5 +1,7 @@
 # 多智能体讨论到第几轮才值得？
 
+[![同一道题上，第三轮让 Qwen3-4B 从错变对，也让 Phi-4-mini 从对变错。](../../docs/assets/labpilot.svg)](REPORT.md#证据回查)
+
 [研究报告](REPORT.md)　·　[分析约定](protocol.json)　·　[原始文件指纹](sources.json)　·　[核对凭据](data/receipt.json)　·　[数据许可](NOTICE.md)
 
 ## 两个层面的问题

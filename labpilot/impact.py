@@ -81,6 +81,8 @@ def impact(
             ]:
                 raise ValueError("复核表需要 subject,row,a_old,a_new,b_old,b_new,reference 七列")
             for row in reader:
+                if None in row or None in row.values():
+                    raise ValueError(f"复核表第 {reader.line_num} 行列数与表头不符")
                 label(row["reference"], "reference")
                 key = row["subject"], int(row["row"])
                 if key not in pending:

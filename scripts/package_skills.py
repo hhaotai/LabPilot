@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT))
 
 from labpilot import __version__
 from labpilot.install import skill_files, skill_path
+from labpilot.research_demo import demo, panel_demo
 from labpilot.rounds_study import public_study
 
 
@@ -33,6 +34,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=ROOT / "dist")
     args = parser.parse_args()
+    demo()
+    panel_demo()
     public_study()
     args.out.mkdir(parents=True, exist_ok=True)
     for client in ("codex", "claude"):

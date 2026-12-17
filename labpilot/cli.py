@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import argparse
 import csv
+import decimal
 import json
+import sqlite3
 import sys
 from pathlib import Path
 
@@ -20,6 +22,7 @@ from .engine import review, summarize
 from .evidence import collect, sample_refs
 from .memory import details, history, load_record, save
 from .render import ref_text, render
+from .research_view import add_research, dispatch_research
 from .rounds_view import add_command as add_rounds
 from .rounds_view import dispatch_rounds
 from .study import Study, validate
@@ -31,6 +34,7 @@ def parser() -> argparse.ArgumentParser:
     )
     p.add_argument("--version", action="version", version=f"LabPilot {__version__}")
     sub = p.add_subparsers(dest="command", required=True)
+    add_research(sub)
     add_cite(sub)
     add_desk(sub)
     add_debate(sub)
@@ -48,8 +52,8 @@ def parser() -> argparse.ArgumentParser:
     c.add_argument(
         "case",
         nargs="?",
-        choices=("verified", "votes", "rounds"),
-        help="rounds 复算多轮讨论，verified 比较编程评测，votes 演示构造的投票对照",
+        choices=("research", "panel", "verified", "votes", "rounds"),
+        help="research 研究决策，panel 双方预测与证据，rounds 多轮讨论，verified 编程评测，votes 投票对照",
     )
     c.add_argument("--save-to", type=Path, help="保留新的独立研究目录，供后续会话使用")
 
@@ -117,6 +121,11 @@ def parser() -> argparse.ArgumentParser:
         "--portable",
         action="store_true",
         help="一并复制标准库版 CLI 与公开样例，之后无需 pip 或 MCP",
+    )
+    c.add_argument(
+        "--upgrade",
+        action="store_true",
+        help="更新技能目录内已存在的 LabPilot 托管文件（不改动其他自建文件）",
     )
     c = command(
         "connect", "为当前项目生成只读 MCP 配置，保留已有设置", study=True, json_output=False
@@ -188,6 +197,8 @@ def dump(value: object) -> None:
 
 def dispatch(args: argparse.Namespace) -> int:
     cmd = args.command
+    if getattr(args, "research", False) or (cmd == "demo" and args.case in ("research", "panel")):
+        return dispatch_research(args)
     if cmd == "rounds" or (cmd == "demo" and args.case == "rounds"):
         return dispatch_rounds(args)
     if cmd == "cite":
@@ -227,7 +238,7 @@ def dispatch(args: argparse.Namespace) -> int:
     if cmd == "install-skill":
         from .install import install
 
-        print(install(args.project, args.client, portable=args.portable))
+        print(install(args.project, args.client, portable=args.portable, upgrade=args.upgrade))
         return 0
     if cmd == "connect":
         from .install import connection
@@ -332,6 +343,15 @@ def main() -> int:
     args = parser().parse_args()
     try:
         return dispatch(args)
-    except (TypeError, ValueError, OSError, RuntimeError, csv.Error) as exc:
+    except (
+        TypeError,
+        ValueError,
+        OSError,
+        RuntimeError,
+        OverflowError,
+        csv.Error,
+        sqlite3.Error,
+        decimal.InvalidOperation,
+    ) as exc:
         print(f"LabPilot · {exc}", file=sys.stderr)
         return 2
