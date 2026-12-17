@@ -1,0 +1,103 @@
+{
+  "question": "科研助手读完首篇论文再扩展检索词，能找回更多实际引用的论文吗？",
+  "decision": "仅当首篇扩词在两半查询中都严格超过原查询和等词数错配对照，才考虑把它设为默认候选。否则保留原查询。",
+  "scope": "BEIR SCIDOCS，英文标题查引用，固定 BM25 和 Hit@10。评价检索命中，不评价论文是否支持某条论断。",
+  "origin": "先写方案后复算的探索性二次分析。两半共享同一文献库，均来自公开测试集。",
+  "prior_work": [
+    {
+      "source": "https://nlp.stanford.edu/IR-book/html/htmledition/pseudo-relevance-feedback-1.html",
+      "finding": "伪相关反馈把初检结果当作相关材料，可能改善召回，也可能带偏主题。",
+      "gap": "需要区分首篇提供的信息与单纯增加查询词的效果。"
+    },
+    {
+      "source": "https://openreview.net/forum?id=wCu6T5xFjeJ",
+      "finding": "BEIR 提供统一的检索任务和公开相关性标注。",
+      "gap": "这里研究具体的扩词规则，不复现其检索排行榜。"
+    },
+    {
+      "source": "https://aclanthology.org/2020.acl-main.207/",
+      "finding": "SciDocs 将论文引用关系用于文献检索评估。",
+      "gap": "引用只能作为检索目标，不能决定论据是否可靠。"
+    }
+  ],
+  "hypotheses": {
+    "repeat": "前半同时胜过两个对照，后半也重复双胜。",
+    "fragile": "前半同时胜出，后半至少一个比较没有胜出。",
+    "length": "前半胜过原查询，却未胜过错配扩词。",
+    "relative": "前半胜过错配扩词，却未胜过原查询。",
+    "neither": "前半没有胜过任一对照。"
+  },
+  "experiments": {
+    "original": {
+      "action": "在前 500 个查询上逐题对比首篇扩词与原查询的 Hit@10。",
+      "mode": "analyze",
+      "outcomes": {
+        "win": "新增命中多于丢失命中",
+        "other": "净变化为零或负"
+      },
+      "predicts": {
+        "repeat": "win",
+        "fragile": "win",
+        "length": "win",
+        "relative": "other",
+        "neither": "other"
+      },
+      "read": {
+        "path": "result.json",
+        "pointer": "/first/vs_original/net",
+        "threshold": 0,
+        "above": "win",
+        "otherwise": "other"
+      }
+    },
+    "placebo": {
+      "action": "保持逐题新增词数不变，改用下一条查询的首篇取词，比较同一批前半查询。",
+      "mode": "analyze",
+      "outcomes": {
+        "win": "首篇扩词严格超过错配",
+        "other": "没有严格超过错配"
+      },
+      "predicts": {
+        "repeat": "win",
+        "fragile": "win",
+        "length": "other",
+        "relative": "win",
+        "neither": "other"
+      },
+      "read": {
+        "path": "result.json",
+        "pointer": "/first/vs_placebo/net",
+        "threshold": 0,
+        "above": "win",
+        "otherwise": "other"
+      }
+    },
+    "second": {
+      "action": "不改扩词规则，换后 500 个查询，分别比较原查询和错配扩词，取两个净增的较小值。",
+      "mode": "analyze",
+      "requires": [
+        "original",
+        "placebo"
+      ],
+      "required": true,
+      "outcomes": {
+        "both": "两个净增都大于零",
+        "other": "至少一个净增小于或等于零"
+      },
+      "predicts": {
+        "repeat": "both",
+        "fragile": "other",
+        "length": "*",
+        "relative": "*",
+        "neither": "*"
+      },
+      "read": {
+        "path": "result.json",
+        "pointer": "/second/smaller_net",
+        "threshold": 0,
+        "above": "both",
+        "otherwise": "other"
+      }
+    }
+  }
+}
