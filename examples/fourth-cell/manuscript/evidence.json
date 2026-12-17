@@ -1,0 +1,420 @@
+{
+  "schema": "labpilot.manuscript/1",
+  "title": "摘要长度会改变重复标题的检索收益吗？",
+  "protocol": "9bc328e31ab33df206513eb04670d57ce1b366b0f4529737377296634f3f9a43",
+  "revision": "6207156e7b7d9a6ce8873ac9067f5bc153f36498a129a54d43c521a568970ff9",
+  "author": {
+    "text": "## 摘要\n\n在论文索引中重复标题可以改变标题词的频率。摘要变短时，这个做法还有多大用处？我们在 BEIR SCIDOCS 已有的三组配对记录上补测第四组。标题出现三次相对一次，完整摘要下多命中 {{full.value}} 条，摘要只保留前 36 词时多命中 {{truncated.value}} 条。两者相差 {{contrast.value}} 条，落在预设的探索性容忍区间内。单看短摘要上的改善，会高估这一结果对后续研究的意义。\n\n## 动机\n\n研究者可能希望同时压缩索引、保留关键检索词。若重复标题能补回截短摘要所损失的检索线索，它在短摘要上的增益应更大。另一种可能是摘要变短后标题词已经占据较大比重，继续重复的边际价值反而下降。要分开两种预测，需要比较同一改动在不同摘要长度下的净变化。\n\n## 方法\n\n旧表已提供单次标题配完整摘要 {{ref:3}}、三次标题配完整摘要 {{ref:4}}、单次标题配短摘要 {{ref:5}}。新增索引将同一标题连续放置三次，再接摘要开头至多 36 个分词。先检索全部查询，再连接相关性标签。\n\n在完整摘要（full）与短摘要（truncated）两种条件下，分别将三次标题作为候选，一次标题作为参照。用短摘要的净变化减去完整摘要的净变化，得到交互差 D（contrast）。\n\n## 结果\n\n短摘要条件下，命中数由 {{truncated.reference}} 上升到 {{truncated.candidate}}。其中 {{truncated.gains}} 个查询从未命中变成命中，另有 {{truncated.losses}} 个查询丢失命中。按查询 ID 的 SHA-256 排序后，前后两半的 D 分别为 {{contrast:/halves/0}} 和 {{contrast:/halves/1}} 条，方向并不一致。\n\n## 讨论\n\n同一份表回答了两个不同的问题。短摘要上多命中 {{truncated.value}} 条，说明这组查询中存在局部改善。扣掉完整摘要上已有的 {{full.value}} 条净增，才得到需要判断的 {{contrast.value}} 条交互差。即使重复标题，短摘要的命中总数仍低于原始索引的 {{full.reference}} 条。仅凭这一组比较，没有理由截掉摘要以换取标题权重。\n\n## 局限\n\n两个分半共享候选语料，不能视作独立复现。重复文本会同时改变词频和长度归一化，现有结果不能分离两者的贡献。\n",
+    "sha256": "c07783f8914bf7f7165161cdbcca7bbbc9da1a76808ef3c61d441c2c6b2a10c5",
+    "path": "prose.md"
+  },
+  "paragraphs": [
+    {
+      "section": "摘要",
+      "text": "在论文索引中重复标题可以改变标题词的频率。摘要变短时，这个做法还有多大用处？我们在 BEIR SCIDOCS 已有的三组配对记录上补测第四组。标题出现三次相对一次，完整摘要下多命中 6 条，摘要只保留前 36 词时多命中 11 条。两者相差 5 条，落在预设的探索性容忍区间内。单看短摘要上的改善，会高估这一结果对后续研究的意义。",
+      "source": "在论文索引中重复标题可以改变标题词的频率。摘要变短时，这个做法还有多大用处？我们在 BEIR SCIDOCS 已有的三组配对记录上补测第四组。标题出现三次相对一次，完整摘要下多命中 {{full.value}} 条，摘要只保留前 36 词时多命中 {{truncated.value}} 条。两者相差 {{contrast.value}} 条，落在预设的探索性容忍区间内。单看短摘要上的改善，会高估这一结果对后续研究的意义。",
+      "bindings": [
+        {
+          "experiment": "full",
+          "field": "value",
+          "token": "full.value",
+          "rendered": "6"
+        },
+        {
+          "experiment": "truncated",
+          "field": "value",
+          "token": "truncated.value",
+          "rendered": "11"
+        },
+        {
+          "experiment": "contrast",
+          "field": "value",
+          "token": "contrast.value",
+          "rendered": "5"
+        }
+      ]
+    },
+    {
+      "section": "动机",
+      "text": "研究者可能希望同时压缩索引、保留关键检索词。若重复标题能补回截短摘要所损失的检索线索，它在短摘要上的增益应更大。另一种可能是摘要变短后标题词已经占据较大比重，继续重复的边际价值反而下降。要分开两种预测，需要比较同一改动在不同摘要长度下的净变化。",
+      "source": "研究者可能希望同时压缩索引、保留关键检索词。若重复标题能补回截短摘要所损失的检索线索，它在短摘要上的增益应更大。另一种可能是摘要变短后标题词已经占据较大比重，继续重复的边际价值反而下降。要分开两种预测，需要比较同一改动在不同摘要长度下的净变化。",
+      "bindings": []
+    },
+    {
+      "section": "方法",
+      "text": "旧表已提供单次标题配完整摘要 [3]、三次标题配完整摘要 [4]、单次标题配短摘要 [5]。新增索引将同一标题连续放置三次，再接摘要开头至多 36 个分词。先检索全部查询，再连接相关性标签。",
+      "source": "旧表已提供单次标题配完整摘要 {{ref:3}}、三次标题配完整摘要 {{ref:4}}、单次标题配短摘要 {{ref:5}}。新增索引将同一标题连续放置三次，再接摘要开头至多 36 个分词。先检索全部查询，再连接相关性标签。",
+      "bindings": [
+        {
+          "reference": 3,
+          "token": "ref:3",
+          "rendered": "[3]"
+        },
+        {
+          "reference": 4,
+          "token": "ref:4",
+          "rendered": "[4]"
+        },
+        {
+          "reference": 5,
+          "token": "ref:5",
+          "rendered": "[5]"
+        }
+      ]
+    },
+    {
+      "section": "方法",
+      "text": "在完整摘要（full）与短摘要（truncated）两种条件下，分别将三次标题作为候选，一次标题作为参照。用短摘要的净变化减去完整摘要的净变化，得到交互差 D（contrast）。",
+      "source": "在完整摘要（full）与短摘要（truncated）两种条件下，分别将三次标题作为候选，一次标题作为参照。用短摘要的净变化减去完整摘要的净变化，得到交互差 D（contrast）。",
+      "bindings": []
+    },
+    {
+      "section": "结果",
+      "text": "短摘要条件下，命中数由 448 上升到 459。其中 36 个查询从未命中变成命中，另有 25 个查询丢失命中。按查询 ID 的 SHA-256 排序后，前后两半的 D 分别为 6 和 -1 条，方向并不一致。",
+      "source": "短摘要条件下，命中数由 {{truncated.reference}} 上升到 {{truncated.candidate}}。其中 {{truncated.gains}} 个查询从未命中变成命中，另有 {{truncated.losses}} 个查询丢失命中。按查询 ID 的 SHA-256 排序后，前后两半的 D 分别为 {{contrast:/halves/0}} 和 {{contrast:/halves/1}} 条，方向并不一致。",
+      "bindings": [
+        {
+          "experiment": "truncated",
+          "field": "reference",
+          "token": "truncated.reference",
+          "rendered": "448"
+        },
+        {
+          "experiment": "truncated",
+          "field": "candidate",
+          "token": "truncated.candidate",
+          "rendered": "459"
+        },
+        {
+          "experiment": "truncated",
+          "field": "gains",
+          "token": "truncated.gains",
+          "rendered": "36"
+        },
+        {
+          "experiment": "truncated",
+          "field": "losses",
+          "token": "truncated.losses",
+          "rendered": "25"
+        },
+        {
+          "experiment": "contrast",
+          "pointer": "/halves/0",
+          "line": 13,
+          "signature": "f3ee1d7fbf0132797a8a5f29da9afc9e1be5481bc8905d03f4189ae07a89ee2c",
+          "token": "contrast:/halves/0",
+          "rendered": "6"
+        },
+        {
+          "experiment": "contrast",
+          "pointer": "/halves/1",
+          "line": 14,
+          "signature": "e28cbb2c2b6c04442a261a735515ffabd98840690621c1df00eb1d2219b15355",
+          "token": "contrast:/halves/1",
+          "rendered": "-1"
+        }
+      ]
+    },
+    {
+      "section": "讨论",
+      "text": "同一份表回答了两个不同的问题。短摘要上多命中 11 条，说明这组查询中存在局部改善。扣掉完整摘要上已有的 6 条净增，才得到需要判断的 5 条交互差。即使重复标题，短摘要的命中总数仍低于原始索引的 483 条。仅凭这一组比较，没有理由截掉摘要以换取标题权重。",
+      "source": "同一份表回答了两个不同的问题。短摘要上多命中 {{truncated.value}} 条，说明这组查询中存在局部改善。扣掉完整摘要上已有的 {{full.value}} 条净增，才得到需要判断的 {{contrast.value}} 条交互差。即使重复标题，短摘要的命中总数仍低于原始索引的 {{full.reference}} 条。仅凭这一组比较，没有理由截掉摘要以换取标题权重。",
+      "bindings": [
+        {
+          "experiment": "truncated",
+          "field": "value",
+          "token": "truncated.value",
+          "rendered": "11"
+        },
+        {
+          "experiment": "full",
+          "field": "value",
+          "token": "full.value",
+          "rendered": "6"
+        },
+        {
+          "experiment": "contrast",
+          "field": "value",
+          "token": "contrast.value",
+          "rendered": "5"
+        },
+        {
+          "experiment": "full",
+          "field": "reference",
+          "token": "full.reference",
+          "rendered": "483"
+        }
+      ]
+    },
+    {
+      "section": "局限",
+      "text": "两个分半共享候选语料，不能视作独立复现。重复文本会同时改变词频和长度归一化，现有结果不能分离两者的贡献。",
+      "source": "两个分半共享候选语料，不能视作独立复现。重复文本会同时改变词频和长度归一化，现有结果不能分离两者的贡献。",
+      "bindings": []
+    }
+  ],
+  "sections": [
+    {
+      "heading": "摘要",
+      "depends_on": [
+        "full",
+        "truncated",
+        "contrast"
+      ],
+      "markdown_line": 5
+    },
+    {
+      "heading": "研究问题与已有工作",
+      "depends_on": [],
+      "markdown_line": 9
+    },
+    {
+      "heading": "实验设计",
+      "depends_on": [],
+      "markdown_line": 19
+    },
+    {
+      "heading": "实验结果",
+      "depends_on": [
+        "full",
+        "truncated",
+        "contrast"
+      ],
+      "markdown_line": 31
+    },
+    {
+      "heading": "竞争解释与反证",
+      "depends_on": [
+        "full",
+        "truncated",
+        "contrast"
+      ],
+      "markdown_line": 44
+    },
+    {
+      "heading": "讨论与局限",
+      "depends_on": [
+        "full",
+        "truncated",
+        "contrast"
+      ],
+      "markdown_line": 52
+    },
+    {
+      "heading": "结论",
+      "depends_on": [
+        "full",
+        "truncated",
+        "contrast"
+      ],
+      "markdown_line": 60
+    },
+    {
+      "heading": "参考文献与数据来源",
+      "depends_on": [],
+      "markdown_line": 66
+    }
+  ],
+  "facts": {
+    "full": {
+      "id": "full",
+      "outcome": "gain",
+      "why": "根据已保存的读数规则判定",
+      "source": {
+        "label": "full",
+        "path": "cells.csv",
+        "candidate": "boost",
+        "reference": "original",
+        "expected": 1000
+      },
+      "value": 6,
+      "line": 28,
+      "method": "rule",
+      "revision": "aa822b2f2653df27b8939f631681036be4d7b3e999d43dcb8d09273b36dbee7a",
+      "file_sha256": "a235966e4013c76111e5637453d6ee6d7f53efa756ef04a851bf449ce5b25cda",
+      "paired": {
+        "n": 1000,
+        "candidate": 489,
+        "reference": 483,
+        "gains": 23,
+        "losses": 17,
+        "net_pp": 0.6,
+        "mcnemar_p": 0.42959050784338615,
+        "examples": {
+          "gain": {
+            "id": "8ff6581f94c366e34c6f2d55806f7781194c33c8",
+            "line": 28,
+            "candidate": 1,
+            "reference": 0
+          },
+          "loss": {
+            "id": "16a8e0646724f730eb52216f9bc1284ddb630fd6",
+            "line": 37,
+            "candidate": 0,
+            "reference": 1
+          }
+        }
+      },
+      "state": "stable"
+    },
+    "truncated": {
+      "id": "truncated",
+      "outcome": "gain",
+      "why": "根据已保存的读数规则判定",
+      "source": {
+        "label": "truncated",
+        "path": "cells.csv",
+        "candidate": "short_boost",
+        "reference": "short",
+        "expected": 1000
+      },
+      "value": 11,
+      "line": 3,
+      "method": "rule",
+      "revision": "73447f1ce60a19826f5d3d4d1195022dc14d6ec4cc5d91b148ee915075c6647f",
+      "file_sha256": "a235966e4013c76111e5637453d6ee6d7f53efa756ef04a851bf449ce5b25cda",
+      "paired": {
+        "n": 1000,
+        "candidate": 459,
+        "reference": 448,
+        "gains": 36,
+        "losses": 25,
+        "net_pp": 1.1,
+        "mcnemar_p": 0.20003136851310316,
+        "examples": {
+          "loss": {
+            "id": "706bfa16c853850fdd58f191e4e5befaa6952a00",
+            "line": 3,
+            "candidate": 0,
+            "reference": 1
+          },
+          "gain": {
+            "id": "521402f4cad16d19c6a7dd43be87569471172602",
+            "line": 19,
+            "candidate": 1,
+            "reference": 0
+          }
+        }
+      },
+      "state": "stable"
+    },
+    "contrast": {
+      "id": "contrast",
+      "outcome": "flat",
+      "why": "根据已保存的读数规则判定",
+      "source": {
+        "label": "contrast",
+        "path": "runs/3ae55fd483c05a51/result.json",
+        "pointer": "/delta"
+      },
+      "value": 5,
+      "line": 11,
+      "method": "rule",
+      "revision": "1b994d6f78cf9cec67237aa4fb99256bf35dcb64cc2402f6f9763c4b8559d0b9",
+      "run": {
+        "id": "3ae55fd483c05a51",
+        "path": "runs/3ae55fd483c05a51/result.json",
+        "receipt": "runs/3ae55fd483c05a51/receipt.json",
+        "receipt_sha256": "8783a1383bb90c95fe95e8a24467bb745cc013cfc2ed6e34fd0bcba169a3720e",
+        "output_sha256": "6e5c42e1f8730e55e38f249a00c94ad549d41a273660b1e953ec0db539044194",
+        "protocol": "9bc328e31ab33df206513eb04670d57ce1b366b0f4529737377296634f3f9a43",
+        "files": [
+          {
+            "name": "effect.py",
+            "sha256": "a19138a7073a771d0af29e938a9deffeeedc08ed197f13371c308fed4e53a911",
+            "original": "effect.py",
+            "copy": "runs/3ae55fd483c05a51/experiment.py"
+          },
+          {
+            "name": "cells.csv",
+            "sha256": "a235966e4013c76111e5637453d6ee6d7f53efa756ef04a851bf449ce5b25cda",
+            "original": "cells.csv",
+            "copy": "runs/3ae55fd483c05a51/input-01.csv"
+          }
+        ]
+      },
+      "file_sha256": "6e5c42e1f8730e55e38f249a00c94ad549d41a273660b1e953ec0db539044194",
+      "state": "stable"
+    }
+  },
+  "conclusion": {
+    "statement": "重复标题在短摘要下看似更有用，但两种摘要条件下的净增只相差 5 条，未越过 10 条的复查门槛。现阶段保留一次标题和完整摘要。",
+    "limit": "旧研究已使用这批查询。结果受英语分词、引文标注和单列 BM25 限制。未越过门槛无法证明两个效应等价。",
+    "reopen": "在预先留出的独立语料上，若同口径交互差的绝对值超过 1 个百分点，再复核标题权重与摘要长度。"
+  },
+  "prior_work": [
+    {
+      "source": "https://aclanthology.org/2020.acl-main.207/",
+      "title": "SPECTER: Document-level Representation Learning using Citation-informed Transformers",
+      "locator": "ACL Anthology，Abstract，介绍 SciDocs 的句子",
+      "finding": "Cohan 等提出 SciDocs，覆盖引用预测、文档分类和推荐等七项文档级任务。",
+      "gap": "这里只研究其中的引文检索设置，不能推断其他任务的表现。",
+      "authors": [
+        "Arman Cohan",
+        "Sergey Feldman",
+        "Iz Beltagy",
+        "Doug Downey",
+        "Daniel Weld"
+      ],
+      "year": 2020,
+      "doi": "10.18653/v1/2020.acl-main.207"
+    },
+    {
+      "source": "https://arxiv.org/abs/2104.08663v4",
+      "title": "BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
+      "locator": "arXiv v4，Abstract，数据集范围和 BM25 结论",
+      "finding": "Thakur 等在 BEIR 的 18 个数据集上比较检索系统，报告 BM25 是稳健的基线。",
+      "gap": "这一汇总结果无法直接回答单个语料上标题重复与摘要长度如何共同影响排名。",
+      "authors": [
+        "Nandan Thakur",
+        "Nils Reimers",
+        "Andreas Rücklé",
+        "Abhishek Srivastava",
+        "Iryna Gurevych"
+      ],
+      "year": 2021,
+      "doi": "10.48550/arXiv.2104.08663"
+    },
+    {
+      "source": "https://github.com/hhaotai/LabPilot/blob/95f973ff4ed8542884113e7e4827ace80b665c0b/examples/title-study/paired.csv",
+      "locator": "paired.csv 的 original 列，全部 1000 条查询",
+      "finding": "标题出现一次、摘要取完整时命中 483 条查询。",
+      "gap": "该列本身无法估计两因素的交互差。",
+      "stratum": "BEIR SCIDOCS 的相同查询、BM25 与 Hit@10 口径",
+      "factors": {
+        "标题出现次数": "一次",
+        "摘要范围": "完整"
+      }
+    },
+    {
+      "source": "https://github.com/hhaotai/LabPilot/blob/95f973ff4ed8542884113e7e4827ace80b665c0b/examples/title-study/paired.csv",
+      "locator": "paired.csv 的 boost 列，全部 1000 条查询",
+      "finding": "标题出现三次、摘要取完整时命中 489 条查询。",
+      "gap": "该列本身无法估计两因素的交互差。",
+      "stratum": "BEIR SCIDOCS 的相同查询、BM25 与 Hit@10 口径",
+      "factors": {
+        "标题出现次数": "三次",
+        "摘要范围": "完整"
+      }
+    },
+    {
+      "source": "https://github.com/hhaotai/LabPilot/blob/95f973ff4ed8542884113e7e4827ace80b665c0b/examples/title-study/paired.csv",
+      "locator": "paired.csv 的 short 列，全部 1000 条查询",
+      "finding": "标题出现一次、摘要取前 36 词时命中 448 条查询。",
+      "gap": "该列本身无法估计两因素的交互差。",
+      "stratum": "BEIR SCIDOCS 的相同查询、BM25 与 Hit@10 口径",
+      "factors": {
+        "标题出现次数": "一次",
+        "摘要范围": "前 36 词"
+      }
+    }
+  ],
+  "warnings": [
+    "书目信息不全的材料只列为来源，不补造 BibTeX。"
+  ],
+  "files": {
+    "paper.md": "1fcfbcdb6462b11a566ae909e715fdb588d656e3be4edd898af060c386aab236",
+    "paper.tex": "b297bb1875f2c4ea33aacade72981377d824f251a15c7c3b9236b3e221cff1d2",
+    "references.bib": "40db14dd606a151eb8200eaca8a6d0fb5fa70bf7f0b43465405af4a5361aa698"
+  }
+}

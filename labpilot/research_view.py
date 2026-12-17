@@ -46,10 +46,18 @@ def add_research(sub):
     p.add_argument("--blind", type=Path, help="仅导出无成绩、无预期结论的设计审阅请求")
     p.add_argument("--diff", action="store_true", help="对比当前 plan.json 草稿与最近一次锁定方案")
 
-    p = command("panel", "为两个独立评审创建本地任务，收取预测并对照证据")
+    p = command("panel", "为 2 至 8 位评审创建独立任务，按每对预测核对证据")
     group = p.add_mutually_exclusive_group()
-    group.add_argument("--queue", nargs=2, metavar=("HOST", "PEER"), help="仅在研究目录生成请求")
+    group.add_argument("--queue", nargs="+", metavar="NAME", help="在研究目录生成独立请求")
     group.add_argument("--collect", action="store_true", help="固定已到回复，齐备后一起揭示")
+    group.add_argument("--close", metavar="REASON", help="结束未完成的评审，保留已固定的摘要")
+    p.add_argument(
+        "--worker",
+        action="append",
+        metavar="NAME=SCRIPT.py",
+        help="显式授权并行运行的本地评审适配器，可重复",
+    )
+    p.add_argument("--timeout", type=int, default=60, help="每个适配器最长运行秒数")
     p.add_argument(
         "--wait", type=int, metavar="SECONDS", help="与 --collect 合用，限时等待当前方案的答复"
     )
@@ -70,6 +78,9 @@ def add_research(sub):
     p.add_argument("--outcome", help="定性判断对应的结果 ID")
     p.add_argument("--source", help="研究目录内的相对路径")
     p.add_argument("--quote", help="唯一出现的原文片段")
+    p.add_argument(
+        "--run", dest="run_id", help="绑定当前方案成功运行的编号，要求 read.path 为 @run"
+    )
     p.add_argument("--because", help="解释原文或修正旧记录的理由")
 
     p = command("conclude", "记录有适用边界和重开条件的阶段判断")
@@ -265,10 +276,14 @@ def render(view: dict) -> str:
         if key in view["suspended"]:
             extra = f"  {fact['value']} → {fact['current']}" if "current" in fact else ""
             lines.append(f"  {key}  暂停引用  {fact['state']}  {location}{extra}")
+            if fact.get("reason"):
+                lines.append("    " + fact["reason"])
             continue
         value = fact["value"]
         outcome = plan["experiments"][key]["outcomes"][fact["outcome"]]
         lines.append(f"  {key}  {outcome}  ·  {method} {value}  ·  {location}")
+        if run := fact.get("run"):
+            lines.append(f"    运行收据  {run['receipt']}  ·  {run['receipt_sha256'][:12]}")
         if pairs := fact.get("paired"):
             extra_stat = ""
             if "net_pp" in pairs and "mcnemar_p" in pairs:
@@ -441,7 +456,11 @@ def write_brief(view: dict, target: Path, folder: Path | None = None):
         elif event["type"] == "commit":
             detail = escape(event["reviewer"] + "  " + event["digest"][:12])
         elif event["type"] == "reveal":
-            detail = "校验两份预测并同时揭示"
+            detail = "校验全部预测并同时揭示"
+        elif event["type"] == "run":
+            detail = escape(f"{event['experiment']} · {event['run_id']} · {event['status']}")
+        elif event["type"] == "close_panel":
+            detail = "结束未完成的评审"
         else:
             detail = escape(event["statement"])
         lines.append(
@@ -454,7 +473,31 @@ def write_brief(view: dict, target: Path, folder: Path | None = None):
 def dispatch_research(args) -> int:
     cmd = args.command
     if cmd == "demo":
-        from .research_demo import demo, panel_demo, report
+        from .research_demo import demo, panel_demo, paper_demo, report
+
+        if args.case == "paper":
+            result = paper_demo(args.save_to)
+            facts = result["facts"]
+            lines = [
+                "从已归档的公开证据重新生成并核对初稿。本次未运行实验或联系模型。",
+                result["plan"]["question"],
+                result["conclusion"]["statement"],
+                (
+                    f"完整摘要 {facts['full']['value']:+d}，截短摘要 {facts['truncated']['value']:+d}，"
+                    f"两种净变化相差 {facts['contrast']['value']:+d}。初稿与证据一致。"
+                ),
+            ]
+            if args.save_to:
+                lines.append(f"查看初稿  {args.save_to / result['manuscript']}")
+                lines.append(
+                    f'复核命令  labpilot paper "{args.save_to / "study"}" --check "{args.save_to / "manuscript"}"'
+                )
+            else:
+                lines.append("使用 --save-to 新目录 保留可点击的稿件和研究记录。")
+            print(
+                json.dumps(result, ensure_ascii=False, indent=2) if args.json else "\n".join(lines)
+            )
+            return 0
 
         if args.case == "panel":
             result = panel_demo(args.save_to)
@@ -484,13 +527,26 @@ def dispatch_research(args) -> int:
         result = audit(args.table, args.candidate, args.reference, args.expected, args.margin_pp)
         text = render_audit(result)
     elif cmd == "panel":
-        if args.wait is not None:
+        if args.close is not None:
+            if args.worker or args.wait is not None:
+                raise ValueError("--close 不能与 --worker 或 --wait 同用")
+            result = inquiry.close_panel(args.folder, args.close)
+        elif args.worker:
+            from .reviewers import run_workers
+            from .workflow_view import named_values
+
+            if args.wait is not None or args.collect:
+                raise ValueError("--worker 自动收取答复，不能和 --wait 或 --collect 同用")
+            result = run_workers(args.folder, named_values(args.worker), args.queue, args.timeout)
+        elif args.wait is not None:
             if not args.collect or not 1 <= args.wait <= 3600:
                 raise ValueError("--wait 需要 --collect 和 1 至 3600 秒的等待时间")
             result = inquiry.await_panel(args.folder, args.wait)
         else:
             result = inquiry.review_panel(args.folder, args.queue, collect=args.collect)
         text = "\n".join(panel.describe(result, details=True))
+        for key, info in result.get("workers", {}).items():
+            text += f"\n{key}  {info['status']}  {info.get('diagnostic', '')}"
     else:
         folder = args.folder.resolve(strict=True)
         if cmd == "plan":
@@ -518,6 +574,7 @@ def dispatch_research(args) -> int:
                 source=args.source,
                 quote=args.quote,
                 why=args.because,
+                run_id=args.run_id,
             )
         elif cmd == "conclude":
             inquiry.conclude(folder, args.statement, args.limit, args.reopen)
@@ -559,4 +616,5 @@ def dispatch_research(args) -> int:
             if args.brief:
                 write_brief(result, args.brief, folder)
     print(json.dumps(result, ensure_ascii=False, allow_nan=False, indent=2) if args.json else text)
-    return 2 if result.get("suspended") else 0
+    failed = any(r["status"] != "success" for r in result.get("workers", {}).values())
+    return 2 if failed or result.get("suspended") else 0

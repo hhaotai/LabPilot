@@ -1,4 +1,4 @@
-"""LabPilot CLI. All operations except explicit setup/export/record are read-only."""
+"""LabPilot CLI. Network lookups and local execution require explicit commands."""
 
 from __future__ import annotations
 
@@ -26,6 +26,7 @@ from .research_view import add_research, dispatch_research
 from .rounds_view import add_command as add_rounds
 from .rounds_view import dispatch_rounds
 from .study import Study, validate
+from .workflow_view import add_workflow, dispatch_workflow
 
 
 def parser() -> argparse.ArgumentParser:
@@ -35,6 +36,7 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--version", action="version", version=f"LabPilot {__version__}")
     sub = p.add_subparsers(dest="command", required=True)
     add_research(sub)
+    add_workflow(sub)
     add_cite(sub)
     add_desk(sub)
     add_debate(sub)
@@ -48,12 +50,12 @@ def parser() -> argparse.ArgumentParser:
             c.add_argument("--json", action="store_true", help="输出机器可读报告")
         return c
 
-    c = command("demo", "用现成记录演示两个会话，全程离线")
+    c = command("demo", "用现成记录演示科研流程，全程离线")
     c.add_argument(
         "case",
         nargs="?",
-        choices=("research", "panel", "verified", "votes", "rounds"),
-        help="research 研究决策，panel 双方预测与证据，rounds 多轮讨论，verified 编程评测，votes 投票对照",
+        choices=("research", "panel", "paper", "verified", "votes", "rounds"),
+        help="paper 论文与证据，research 研究决策，panel 独立预测，rounds 多轮讨论，verified 编程评测，votes 投票对照",
     )
     c.add_argument("--save-to", type=Path, help="保留新的独立研究目录，供后续会话使用")
 
@@ -197,7 +199,11 @@ def dump(value: object) -> None:
 
 def dispatch(args: argparse.Namespace) -> int:
     cmd = args.command
-    if getattr(args, "research", False) or (cmd == "demo" and args.case in ("research", "panel")):
+    if getattr(args, "workflow", False):
+        return dispatch_workflow(args)
+    if getattr(args, "research", False) or (
+        cmd == "demo" and args.case in ("research", "panel", "paper")
+    ):
         return dispatch_research(args)
     if cmd == "rounds" or (cmd == "demo" and args.case == "rounds"):
         return dispatch_rounds(args)

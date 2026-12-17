@@ -10,6 +10,7 @@ import re
 from itertools import combinations
 from math import isfinite
 
+from .catalog import check_reference
 from .study import fields, label
 
 MODES = ("read", "analyze", "run")
@@ -111,9 +112,7 @@ def validate_plan(plan: dict) -> None:
     if not isinstance(papers, list) or len(papers) > 64:
         raise ValueError("prior_work 应为至多 64 条已读材料")
     for paper in papers:
-        fields(paper, {"source", "finding", "gap"}, "prior_work")
-        for key in ("source", "finding", "gap"):
-            label(paper.get(key), key, 1600)
+        check_reference(paper)
 
     hyps, tests = plan.get("hypotheses"), plan.get("experiments")
     _map(hyps, "hypotheses", 2, 20)

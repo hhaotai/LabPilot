@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "labpilot-research"
-version = "0.4.0"
-description = "Design discriminating ML experiments, challenge predictions and carry evidence across agent sessions."
+version = "0.5.0"
+description = "Turn ML research questions into testable predictions, traceable experiments and evidence-linked manuscripts."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT AND CC-BY-4.0 AND CC-BY-SA-4.0"
@@ -27,6 +27,7 @@ packages = [
     "labpilot", "labpilot.skill", "labpilot.skill.agents", "labpilot.skill.scripts", "labpilot.skill.references",
     "labpilot.rounds_example", "labpilot.rounds_example.data", "labpilot.scidocs_example",
     "labpilot.panel_example", "labpilot.panel_example.history",
+    "labpilot.paper_example", "labpilot.paper_example.study", "labpilot.paper_example.study.history",
 ]
 
 [tool.setuptools.package-dir]
@@ -34,6 +35,7 @@ packages = [
 "labpilot.rounds_example" = "examples/rounds"
 "labpilot.scidocs_example" = "examples/scidocs"
 "labpilot.panel_example" = "examples/title-study"
+"labpilot.paper_example" = "examples/fourth-cell"
 
 [tool.setuptools.package-data]
 "labpilot.skill" = ["*.md"]
@@ -44,6 +46,9 @@ packages = [
 "labpilot.scidocs_example" = ["plan.json", "result.json", "PROTOCOL.md", "NOTICE.md"]
 "labpilot.panel_example" = ["plan.json", "paired.csv", "PROTOCOL.md", "NOTICE.md"]
 "labpilot.panel_example.history" = ["*.json"]
+"labpilot.paper_example" = ["NOTICE.md", "notes.jsonl"]
+"labpilot.paper_example.study" = ["plan.json", "discovery.json", "cells.csv", "prose.md", "runs/3ae55fd483c05a51/*"]
+"labpilot.paper_example.study.history" = ["*.json"]
 
 [tool.ruff]
 line-length = 100

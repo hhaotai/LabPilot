@@ -1,0 +1,14 @@
+{
+  "revision": "ef2f51f1bbd34964a17c6cbda96b1e72897b90ce9259e896a0e727c92ed6026f",
+  "body": {
+    "schema": "labpilot.inquiry/1",
+    "type": "run",
+    "number": 4,
+    "at": "2026-12-17T11:56:08+00:00",
+    "parent": "73447f1ce60a19826f5d3d4d1195022dc14d6ec4cc5d91b148ee915075c6647f",
+    "experiment": "contrast",
+    "run_id": "3ae55fd483c05a51",
+    "receipt_sha256": "8783a1383bb90c95fe95e8a24467bb745cc013cfc2ed6e34fd0bcba169a3720e",
+    "status": "success"
+  }
+}

@@ -7,29 +7,60 @@
 **It has to know what evidence would change our mind.**
 
 LabPilot is a local, zero-dependency project skill for **Codex** and **Claude Code**.<br>
-Turn an idea into competing explanations, literature-grounded controls, and a revisable decision that survives across sessions.
+Turn an idea into testable predictions, run a trusted analysis, and trace numbers in a paper draft back to the data.
 
 <p>
-  <a href="https://github.com/hhaotai/LabPilot/releases/download/v0.4.0/labpilot-codex-0.4.0.zip"><img src="assets/codex.svg" width="142" alt="Download the Codex skill"></a>&nbsp;&nbsp;
-  <a href="https://github.com/hhaotai/LabPilot/releases/download/v0.4.0/labpilot-claude-0.4.0.zip"><img src="assets/claude.svg" width="178" alt="Download the Claude Code skill"></a>
+  <a href="https://github.com/hhaotai/LabPilot/releases/download/v0.5.0/labpilot-codex-0.5.0.zip"><img src="assets/codex.svg" width="142" alt="Download the Codex skill"></a>&nbsp;&nbsp;
+  <a href="https://github.com/hhaotai/LabPilot/releases/download/v0.5.0/labpilot-claude-0.5.0.zip"><img src="assets/claude.svg" width="178" alt="Download the Claude Code skill"></a>
 </p>
 
 <p>
   <a href="../README.md">中文</a> ·
-  <a href="research.md">Idea to Experiment</a> ·
-  <a href="../examples/scidocs/README.md">Case Study</a> ·
+  <a href="workflow.md">Research workflow</a> ·
+  <a href="../examples/fourth-cell/manuscript/paper.md">Evidence-linked draft</a> ·
   <a href="clients.md">Install &amp; MCP</a> ·
   <a href="design.md">Design &amp; Bridges</a> ·
   <a href="architecture.md">Architecture</a>
 </p>
 
-`v0.4.0` · `Python 3.10+` · `Stdlib only` · `Optional read-only MCP` · `MIT / CC BY 4.0 / CC BY-SA 4.0`
+`v0.5.0` · `Python 3.10+` · `Stdlib only` · `Optional read-only MCP` · `MIT / CC BY 4.0 / CC BY-SA 4.0`
 
 </div>
 
 ---
 
 ## Quick start
+
+Install the project skill and ask about your own work. You can start at any stage. For example, “Use $labpilot to find the closest baseline for my agent memory idea. Check what control would falsify my explanation. Show me the plan before running anything.” In Claude Code, use `/labpilot`.
+
+### What the project covers
+
+| Stage | What LabPilot delivers | What the researcher and host decide |
+|---|---|---|
+| Topic selection | `discover` and `ask` turn explicit alternatives into questions, failure cases and editable designs | Set the target population, baseline and useful difference |
+| Literature | `papers` searches Crossref or arXiv on request. `note` records findings and source locations. Local BM25 works offline | Read the originals and verify citations |
+| Novelty | Identify the missing corner of a matched two-factor comparison in selected notes | Confirm comparability and search beyond the notes |
+| Design | Freeze predictions, controls and gates, then rank discriminating experiments | Decide if the protocol is feasible and scientifically appropriate |
+| Execution | `run` records an explicitly chosen Python script, input snapshots, outputs, timeouts and failures | Review code and approve resources, cloud jobs or training |
+| Analysis | Paired gains and losses, exact McNemar tests, sensitivity and counterfactuals | Check statistical assumptions and causal interpretation |
+| Memory | Recover scoped conclusions, track revisions and suspend dependent claims | Judge transfer to a new setting |
+| Multi-agent research | Compare 2–8 forecasts pairwise. Optional local adapters can run concurrently | Provide real reviewers or trusted adapters and manage access |
+| Manuscript | `paper` creates Markdown, LaTeX, BibTeX and a section-level evidence index. `--check` detects drift | Verify argument, source meaning, final typesetting and submission |
+
+### One missing experiment, one changed decision
+
+Repeating a title three times added **11** retrieval hits with truncated abstracts. The same change added **6** with full abstracts. The interaction was just **5** hits, below the [threshold set before scoring the fourth cell](https://github.com/hhaotai/LabPilot/commit/6319da574f22b472e6f4a3046aaaaf415773e4c7). The other three cells had already been seen, making this an exploratory follow-up on the same 1,000 queries.
+
+[Read the linked draft](../examples/fourth-cell/manuscript/paper.md) · [Inspect the run receipt](../examples/fourth-cell/study/runs/3ae55fd483c05a51/receipt.json) · [Trace the study](../examples/fourth-cell/README.md)
+
+With the installed skill, ask to replay the bundled manuscript into a new directory. `demo paper --save-to artifacts/example` regenerates the draft without running the archived experiment. From a source checkout, verify the original or reproduce it in a fresh directory. The second command runs the published Python analysis offline.
+
+```bash
+python -X utf8 -m labpilot paper examples/fourth-cell/study --check examples/fourth-cell/manuscript
+python -X utf8 scripts/reproduce_paper.py --out artifacts/fourth
+```
+
+### Installation options
 
 Unzip into a trusted project root so you see `.agents/skills/labpilot/SKILL.md` (Codex) or `.claude/skills/labpilot/SKILL.md` (Claude Code), then open a fresh session. No extra API key, MCP server, or GPU is needed.
 
@@ -52,13 +83,13 @@ How sensitive is that decision to individual scores? No reruns.
 
 ```bash
 # Codex (add --upgrade to update an existing install without touching your own files)
-uvx --from git+https://github.com/hhaotai/LabPilot@v0.4.0 labpilot install-skill --portable
+uvx --from git+https://github.com/hhaotai/LabPilot@v0.5.0 labpilot install-skill --portable
 
 # Claude Code
-uvx --from git+https://github.com/hhaotai/LabPilot@v0.4.0 labpilot install-skill --portable --client claude
+uvx --from git+https://github.com/hhaotai/LabPilot@v0.5.0 labpilot install-skill --portable --client claude
 
 # Or run from a local checkout
-git clone --depth 1 --branch v0.4.0 https://github.com/hhaotai/LabPilot.git
+git clone --depth 1 --branch v0.5.0 https://github.com/hhaotai/LabPilot.git
 cd LabPilot
 python -X utf8 -m labpilot demo research --save-to artifacts/studies/search
 python -X utf8 -m labpilot next artifacts/studies/search
@@ -109,4 +140,4 @@ The replay is offline. For a new study, the host passes a [scoped request](../.a
 - **Multi-round debates (`rounds` / `debate`)**: Replay `demo rounds` (8,224 public DebateLedger debates) offline to audit stopping rules, subgroup reversals, and delete-one-question jackknife intervals ([examples/rounds/REPORT.md](../examples/rounds/REPORT.md)).
 
 > [!NOTE]
-> **Language & honesty note.** CLI text output and several extended guides are currently in Chinese, while the JSON output, MCP tool names, skill instructions, and SVG charts use English keys and labels. Core commands use only the Python standard library and never launch training, contact remote APIs, or overwrite existing files without `--upgrade`. No independent controlled benchmark yet demonstrates that LabPilot raises generic agent task success rates. See [THIRD_PARTY.md](../THIRD_PARTY.md) for licensing.
+> CLI prose and generated headings are currently in Chinese. The host can write in your language. Local analysis uses the standard library. `papers` sends only the explicit query or DOI to the selected public service. `run` and `panel --worker` launch trusted code with normal user privileges and no sandbox. MCP remains read-only. No independent controlled benchmark has demonstrated an improvement in general agent task success. See [THIRD_PARTY.md](../THIRD_PARTY.md) for licensing.

@@ -24,6 +24,10 @@ jobs:
         run: ruff check labpilot scripts tests
       - name: Run unit tests
         run: python -B -X utf8 -m unittest discover -s tests -v
+      - name: Recheck the published manuscript and reproduce it from paired scores
+        run: |
+          python -B -X utf8 -m labpilot paper examples/fourth-cell/study --check examples/fourth-cell/manuscript
+          python -B -X utf8 scripts/reproduce_paper.py --out artifacts/reproduction
       - name: Build wheel and portable skills
         run: |
           python -m build --wheel --outdir dist-ci

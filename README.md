@@ -1,6 +1,6 @@
 <div align="center">
 
-[![LabPilot · 从研究问题、竞争解释和对照实验走到可修订的决定](docs/assets/research.svg)](docs/research.md)
+[![LabPilot · 从研究问题到有证据的论文初稿](docs/assets/research.svg)](docs/workflow.md)
 
 ### 假如未来每个机器学习研究者都有一个非常强的 Codex，<br>它还缺什么能力，才能成为一个真正优秀的科研助手？
 
@@ -8,29 +8,31 @@
 
 <p>
   LabPilot 是装进 <strong>Codex / Claude Code</strong> 的轻量级本地科研助手。<br>
-  一起查论文、设计对照、核对实验结果。下次打开项目，接着讨论哪条证据改变了决定。
+  从一句想法出发，查前人工作、找缺失对照、跑分析、写出能点回原始证据的论文初稿。<br>
+  实验脚本或数据改了，下一次对话会告诉你哪些判断和段落需要重看。
 </p>
 
 <p>
-  <a href="https://github.com/hhaotai/LabPilot/releases/download/v0.4.0/labpilot-codex-0.4.0.zip"><img src="docs/assets/codex.svg" width="146" alt="下载 Codex 项目级 Skill"></a>&nbsp;&nbsp;
-  <a href="https://github.com/hhaotai/LabPilot/releases/download/v0.4.0/labpilot-claude-0.4.0.zip"><img src="docs/assets/claude.svg" width="182" alt="下载 Claude Code 项目级 Skill"></a>
+  <a href="https://github.com/hhaotai/LabPilot/releases/download/v0.5.0/labpilot-codex-0.5.0.zip"><img src="docs/assets/codex.svg" width="146" alt="下载 Codex 项目级 Skill"></a>&nbsp;&nbsp;
+  <a href="https://github.com/hhaotai/LabPilot/releases/download/v0.5.0/labpilot-claude-0.5.0.zip"><img src="docs/assets/claude.svg" width="182" alt="下载 Claude Code 项目级 Skill"></a>
 </p>
 
 <p>
   <a href="docs/english.md">English</a> ·
   <a href="#30-秒上手">快速开始</a> ·
-  <a href="docs/research.md">从想法到实验</a> ·
+  <a href="#九个科研阶段能做到哪一步">九阶段能力表</a> ·
+  <a href="examples/fourth-cell/manuscript/paper.md">可点击的论文初稿</a> ·
   <a href="examples/title-study/README.md">Codex × Gemini 实录</a> ·
   <a href="docs/clients.md">安装与 MCP</a> ·
   <a href="docs/design.md">设计参考</a>
 </p>
 
 <p>
-  <code>v0.4.0</code> ·
+  <code>v0.5.0</code> ·
   <code>Python 3.10+</code> ·
   <code>零外部依赖</code> ·
   <code>Codex &amp; Claude Code</code> ·
-  <code>本地分析</code> ·
+  <code>默认离线</code> ·
   <code>MIT / CC BY / CC BY-SA</code>
 </p>
 
@@ -41,29 +43,30 @@
 <table>
 <thead>
 <tr>
-<th width="34%">该先做哪个对照？</th>
-<th width="33%">两个助手意见不同怎么办？</th>
-<th width="33%">结果变了还算数吗？</th>
+<th width="34%">别人已经做过什么？</th>
+<th width="33%">下一个实验做什么？</th>
+<th width="33%">这句话还站得住吗？</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td valign="top">先列出竞争解释。优先挑能区分它们的实验，保留“暂时分不清”的结果。</td>
-<td valign="top">把各自的预测先存下来，再找出什么结果会让哪一方改口。两边都错时重开问题。</td>
-<td valign="top">回到原始行核对得失。预演评分变化会影响哪些判断，隔天接手时只重查受影响的证据。</td>
+<td valign="top">把检索线索和已核读的发现分开。已有三个可比组合时，指出缺了哪一个对照。</td>
+<td valign="top">把竞争解释写成预测，优先做能区分它们的实验。多位评审可以先独立登记。</td>
+<td valign="top">从论文中的数字点回原表或运行结果。脚本被改动后，重查受影响的判断，保留独立证据。</td>
 </tr>
 </tbody>
 </table>
 
 <p align="center">
-  <a href="docs/research.md#怎么选下一项实验">看预测怎样排序</a> ·
-  <a href="docs/research.md#双人评审">一起做独立评审</a> ·
-  <a href="docs/clients.md#让两个会话接手同一个研究问题">接入只读 MCP 跨会话接手</a>
+  <a href="examples/fourth-cell/README.md">完整研究实录</a> ·
+  <a href="examples/fourth-cell/manuscript/paper.pdf">两页 PDF</a> ·
+  <a href="docs/workflow.md">接入自己的研究</a> ·
+  <a href="docs/clients.md#让两个会话接手同一个研究问题">跨会话 MCP</a>
 </p>
 
 ## 30 秒上手
 
-**本地分析无需额外 API Key、MCP 配置或 GPU。** 你继续使用原来的 Codex 或 Claude Code 账户。LabPilot 不改全局设置，不主动上传研究材料。
+**本地分析无需额外 API Key、MCP 配置或 GPU。** 你继续使用原来的 Codex 或 Claude Code 账户。直接聊自己的课题，无需先跑样例或手写配置。
 
 1. 点击上方按钮下载对应 ZIP，解压到**项目根目录**（Codex 对应 `.agents/skills/labpilot/`，Claude Code 对应 `.claude/skills/labpilot/`）。
 2. 新开会话，直接聊自己的问题。Claude Code 把 `$labpilot` 换成 `/labpilot`。
@@ -74,6 +77,8 @@
 先查前人工作，设计一个能推翻直觉的对照。
 先不训练。
 ```
+
+接着可以说「用我们项目里的记录，找还缺哪组对照。先把运行计划给我看。」等结果出来，再说「写成论文初稿，保留失败的解释。下次重跑后，告诉我哪几段得改。」
 
 已经有结果了？把下面的文件名和列名换成你自己的。每行需要唯一的 `id` 和两列 0/1 分数。
 
@@ -90,11 +95,11 @@
 
   ```bash
   # Codex
-  uvx --from git+https://github.com/hhaotai/LabPilot@v0.4.0 \
+  uvx --from git+https://github.com/hhaotai/LabPilot@v0.5.0 \
     labpilot install-skill --portable
 
   # Claude Code
-  uvx --from git+https://github.com/hhaotai/LabPilot@v0.4.0 \
+  uvx --from git+https://github.com/hhaotai/LabPilot@v0.5.0 \
     labpilot install-skill --portable --client claude
   ```
 
@@ -102,6 +107,42 @@
 - **卸载**：直接删除项目内的 `.agents/skills/labpilot`（或 `.claude/skills/labpilot`），已保存的研究记录会完整保留。
 
 </details>
+
+## 九个科研阶段能做到哪一步
+
+**LabPilot 负责可复查的研究记录和计算，Codex 或 Claude Code 负责理解课题、读论文、写代码和组织论证。** 每一步都可以单独使用。下表描述当前公开版本的实际能力。
+
+| 科研阶段 | 现在能交付什么 | 仍需研究者或宿主参与 |
+|---|---|---|
+| 研究选题 | [`discover` 与 `ask`](docs/workflow.md#研究选题) 从方向、候选方法和基线提出可证伪问题、反例与方案草稿 | 把模糊想法具体化，选择值得投入的问题 |
+| 文献调研 | [`papers` 与 `note`](docs/workflow.md#文献调研) 检索 Crossref、arXiv，解析 DOI，本地 BM25 排序，保存原文位置、发现与缺口 | 精读原文、查漏和核实引文。检索命中只算线索 |
+| 创新点挖掘 | [缺失对照](docs/workflow.md#创新点挖掘) 在可比笔记中找 2×2 组合的第四格，提出竞争解释和最小补测 | 确认条件可比，查明其他团队是否已经回答 |
+| 实验设计 | [`plan` 与 `next`](docs/research.md#怎么选下一项实验) 固定预测、消融、分支和门槛，按区分能力排序，支持反事实预演 | 确定指标、效应大小、抽样与可行性 |
+| 实验执行 | [`run`](docs/workflow.md#实验执行) 按授权运行本地 Python 脚本，保存输入、输出、超时、失败原因与可回读收据 | 编写并审阅脚本，授权资源。训练集群和云任务由宿主管理 |
+| 实验分析 | [`pair`、`observe`](docs/research.md#先看自己的结果表) 核对逐项得失、精确 McNemar 检验、门槛敏感度及解释与实测的冲突 | 选择统计模型，判断独立性和因果关系 |
+| 科研记忆 | [`conclude` 与 `ask --memory`](docs/workflow.md#科研记忆) 跨会话检索旧判断，追踪修订，证据失效时暂停相关推论 | 判断旧条件是否适用，决定何时重开问题 |
+| 多智能体科研 | [`panel`](docs/workflow.md#多智能体科研) 组织 2–8 位评审独立预测，可并行运行本地适配器，逐对分析分歧和共同错误 | 提供真实会话或可信适配器，控制访问与费用 |
+| 论文写作 | [`paper` 与 `paper --check`](docs/workflow.md#论文写作) 生成 Markdown、LaTeX、BibTeX、证据索引，回查读数和受影响段落 | 补充论证、复核语义和引用、编译排版与决定投稿 |
+
+## 从缺失的一组实验到论文初稿
+
+> **研究者**　摘要截短后，重复标题让检索多命中 11 条。可以说摘要越短，重复标题就越有用吗？
+>
+> **LabPilot 与宿主**　还要扣掉完整摘要下已经多命中的 6 条。两者只差 **5 条**，没有越过[补测前公开的 10 条门槛](https://github.com/hhaotai/LabPilot/commit/6319da574f22b472e6f4a3046aaaaf415773e4c7)。
+
+这是一次真实的探索性补测。我们复用旧研究的三个组合，工具从[已有笔记](examples/fourth-cell/notes.jsonl)中找到缺失的第四组。宿主重建新索引，LabPilot 对齐 1,000 条查询、运行差值分析、生成带来源的论文。点击正文中的 [11 条](examples/fourth-cell/study/history/000003.json) 和 [5 条](examples/fourth-cell/study/runs/3ae55fd483c05a51/result.json#L11) 可以分别核对两种判断。
+
+**如果明天分析脚本变了呢？** `paper --check` 会标出需要复核的摘要、结果、竞争解释、讨论和结论。两项直接来自 CSV 的配对统计仍然可用。
+
+[可点击的论文初稿](examples/fourth-cell/manuscript/paper.md) · [PDF](examples/fourth-cell/manuscript/paper.pdf) · [执行收据](examples/fourth-cell/study/runs/3ae55fd483c05a51/receipt.json) · [从原始语料重建](examples/fourth-cell/README.md)
+
+**已安装 Skill** 可以直接说「用 $labpilot 回放内置论文案例，把可点击的初稿保存在一个新目录里。」宿主通过 `demo paper --save-to` 回读归档，不执行实验代码。
+
+在源码仓库根目录离线复算，下面的命令会执行仓库里的公开分析脚本，在新目录生成独立的实验记录和初稿。
+
+```bash
+python -X utf8 scripts/reproduce_paper.py --out artifacts/fourth
+```
 
 ## 两个助手都觉得可能，为什么还要推翻原来的解释？
 
@@ -113,7 +154,7 @@
 
 [查看双方预测、等长对照和逐条结果](examples/title-study/README.md) · [如何连接两位评审](docs/research.md#双人评审)
 
-一个人也能用。邀请第二位评审时，由你授权的宿主会话传递任务。LabPilot 在本地校验和收取回复，不自动登录或唤起 Gemini。
+一个人也能用。邀请评审时，可由你授权的会话传递任务，或显式指定本地适配器。LabPilot 不自动登录 Gemini。
 
 ## 如果是你，会先跑哪组实验？
 
@@ -159,7 +200,7 @@
 | 共 1,000 条 | **483** | 452 | 425 |
 
 ```bash
-git clone --depth 1 --branch v0.4.0 https://github.com/hhaotai/LabPilot.git
+git clone --depth 1 --branch v0.5.0 https://github.com/hhaotai/LabPilot.git
 cd LabPilot
 python -X utf8 -m labpilot demo research --save-to artifacts/studies/search
 python -X utf8 -m labpilot next artifacts/studies/search
@@ -196,17 +237,12 @@ python -X utf8 -m labpilot ask "论文检索如何改进？" --memory artifacts/
 | 评分规则变了，哪些旧回答值得先查？ | [复用回答与条件影响上界](docs/methods.md) |
 | 论文写完后重跑了实验，哪句话需要改？ | [跨文件数字对账与选择性复核](docs/desk.md) |
 
-## 它做什么，不做什么
+## 权限和验证范围
 
-| LabPilot 负责 | 始终留给宿主 Agent 与你 |
-|---|---|
-| 保存竞争解释、预测、门槛与只追加 SHA-256 历史 | 检索与精读论文、提出新机制、编写代码 |
-| 比较配对证据（含 `net_pp` 与精确 McNemar p 值）并定位行号 | 决定并执行训练、评测与 GPU / API 消费 |
-| 用 `plan --diff` / `next --if` 核对修订并预演分支 | 连接 W&B 云端、调度多 Agent 或发送外部消息 |
-| 用 `--upgrade` 安全升级托管文件，默认不覆盖已有文件 | 做出最终的科学因果判断与发表决策 |
+普通分析默认离线。`papers` 只将指定检索词或 DOI 发送给选定的文献服务。`run` 和 `panel --worker` 会启动明确指定的本地脚本，拥有当前用户权限。请先审阅代码，保护输入和日志。只读 MCP 不提供命令执行入口。详见 [权限与数据范围](docs/workflow.md#权限与数据范围)。
 
 > [!NOTE]
-> **诚实说明**：目前尚无独立盲测对照证明安装 LabPilot 能提升通用 Agent 的任务成功率。它提供的是一种可追溯、低成本的实验纪律与证据核对层；本地 `history/` 记录哈希链，不构成第三方时间戳认证。
+> 公开案例展示哪些决定可以复算、哪些证据可以追溯。目前尚无独立盲测证明安装 LabPilot 能提升通用 Agent 的任务成功率。本地 `history/` 的哈希链无法提供第三方时间戳认证。
 
 ## 参考与接入的开源项目
 

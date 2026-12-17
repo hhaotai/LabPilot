@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT))
 
 from labpilot import __version__
 from labpilot.install import skill_files, skill_path
-from labpilot.research_demo import demo, panel_demo
+from labpilot.research_demo import demo, panel_demo, paper_demo
 from labpilot.rounds_study import public_study
 
 
@@ -36,6 +36,7 @@ def main() -> None:
     args = parser.parse_args()
     demo()
     panel_demo()
+    paper_demo()
     public_study()
     args.out.mkdir(parents=True, exist_ok=True)
     for client in ("codex", "claude"):

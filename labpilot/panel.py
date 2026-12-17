@@ -1,12 +1,25 @@
-"""A two-person, project-local inbox. Replies are data, never commands or evidence."""
+"""A project-local independent review panel. Replies are data, never commands or evidence."""
 
 from __future__ import annotations
 
 import re
+from itertools import combinations
 from pathlib import Path
 
 from .design import prediction, separation
 from .study import fields, fingerprint, label, parse_json
+
+
+def check_names(names: list[str]) -> None:
+    if (
+        not isinstance(names, list)
+        or not 2 <= len(names) <= 8
+        or any(
+            not isinstance(n, str) or not re.fullmatch(r"[a-z][a-z0-9_-]{0,31}", n) for n in names
+        )
+        or len(set(names)) != len(names)
+    ):
+        raise ValueError("需要 2 到 8 个不同的评审标识符，格式如 codex 或 peer-1")
 
 
 def request(plan: dict, protocol: str, reviewer: str) -> dict:
@@ -106,8 +119,7 @@ def inspect(view: dict, events: list[dict]) -> dict | None:
     if not queue:
         return None
     names = queue["reviewers"]
-    if not isinstance(names, list) or len(names) != 2 or len(set(names)) != 2:
-        raise ValueError("需要两个不同的评审标识符")
+    check_names(names)
     packets = {n: request(view["plan"], view["protocol"], n) for n in names}
     commits = {e["reviewer"]: e["digest"] for e in events if e["type"] == "commit"}
     result = {
@@ -118,8 +130,13 @@ def inspect(view: dict, events: list[dict]) -> dict | None:
         "state": "closed" if view["facts"] else "waiting",
         "previous_observations": queue["previous_observations"],
     }
+    closed = next((e for e in events if e["type"] == "close_panel"), None)
+    if closed:
+        result.update(state="closed", close_reason=closed["why"])
     reveal = next((e for e in events if e["type"] == "reveal"), None)
     if reveal:
+        if closed:
+            raise ValueError("未完成评审已关闭，不能登记联合答复")
         replies = reveal["replies"]
         if set(replies) != set(names) or {n: fingerprint(r) for n, r in replies.items()} != commits:
             raise ValueError("联合评审内容与已固定的预测不一致")
@@ -131,11 +148,12 @@ def inspect(view: dict, events: list[dict]) -> dict | None:
 
 def verdict(row: dict, outcome: str) -> str:
     """Keep the same decision semantics for a preview and a reviewed observation."""
-    if row["abstain"]:
+    active = len(row["forecasts"]) - len(row["abstain"])
+    if active < 2:
         return "abstained"
     challenged = row["would_challenge"][outcome]
-    if len(challenged) == 2:
-        return "both_challenged"
+    if len(challenged) == active:
+        return "both_challenged" if len(row["forecasts"]) == 2 else "all_challenged"
     if challenged:
         return "distinguished"
     return "unresolved" if row["discriminating"] else "compatible"
@@ -154,6 +172,7 @@ def compare(view: dict, replies: dict) -> dict:
             for name in forecasts
         }
         abstain = [name for name, guess in allowed.items() if guess == outcomes.keys()]
+        active = {n: prediction for n, prediction in allowed.items() if n not in abstain}
         branches = {k: [name for name, a in allowed.items() if k not in a] for k in outcomes}
         row = checks[key] = {
             "forecasts": {
@@ -161,7 +180,15 @@ def compare(view: dict, replies: dict) -> dict:
             },
             "abstain": abstain,
             "would_challenge": branches,
-            "discriminating": [k for k, v in branches.items() if len(v) == 1 and not abstain],
+            "discriminating": [k for k, v in branches.items() if 0 < len(v) < len(active)],
+            "pairs": [
+                {
+                    "reviewers": [a, b],
+                    "discriminating": [k for k in outcomes if k in active[a] ^ active[b]],
+                    "disjoint": active[a].isdisjoint(active[b]),
+                }
+                for a, b in combinations(active, 2)
+            ],
         }
         if key in view["suspended"]:
             row["state"] = "stale"
@@ -176,9 +203,23 @@ def compare(view: dict, replies: dict) -> dict:
                 evidence=fact["revision"],
                 state=verdict(row, outcome),
             )
+            for pair in row["pairs"]:
+                missed = [n for n in pair["reviewers"] if n in challenged]
+                pair.update(
+                    challenged=missed,
+                    state=(
+                        "both_challenged"
+                        if len(missed) == 2
+                        else "distinguished"
+                        if missed
+                        else "unresolved"
+                        if pair["discriminating"]
+                        else "compatible"
+                    ),
+                )
         elif key in deferred:
             row["state"] = "deferred"
-        elif abstain:
+        elif len(active) < 2:
             row["state"] = "abstained"
         elif row["discriminating"]:
             row["state"] = "open"
@@ -188,9 +229,9 @@ def compare(view: dict, replies: dict) -> dict:
                 and not view["suspended"]
                 and not view["draft_changed"]
             ):
-                score = separation(allowed, outcomes)
+                score = separation(active, outcomes)
                 scores[key] = (
-                    bool(score["separates"]),
+                    len(score["separates"]),
                     score["exclusive_fraction"],
                     score["two_sided"],
                     -ready.index(key),
@@ -201,24 +242,26 @@ def compare(view: dict, replies: dict) -> dict:
 
 
 PREVIEW = {
-    "compatible": "双方均允许该结果",
-    "abstained": "存在弃权，无法比较双方",
-    "unresolved": "两份预测均允许，仍无法区分",
+    "compatible": "所有明确预测均允许该结果",
+    "abstained": "明确预测不足两份，无法比较",
+    "unresolved": "落在所有明确预测的交集，仍无法区分",
     "both_challenged": "两份预测都将遇到反例",
-    "distinguished": "可区分两份预测",
+    "all_challenged": "所有明确预测都将遇到反例",
+    "distinguished": "可区分部分或全部预测",
 }
 
 STATES = {
     "waiting": "待独立回复",
-    "closed": "已有观察，停止接收预测",
-    "revealed": "双方已揭示",
+    "closed": "评审未完成，已停止接收预测",
+    "revealed": "全部回复已揭示",
     "open": "存在可检验的分歧",
     "agree": "预测相同",
     "deferred": "等待前置条件",
-    "abstained": "存在弃权，无法比较双方",
+    "abstained": "明确预测不足两份，无法比较",
     "stale": "证据变化，暂停裁决",
-    "distinguished": "实测区分了两份预测",
+    "distinguished": "实测区分了不同预测",
     "both_challenged": "双方预测都遇到反例",
+    "all_challenged": "所有明确预测都遇到反例",
     "compatible": "共同预测与实测相容",
     "unresolved": "实测落在交集，分歧未决",
     "skipped": "未触发",
@@ -229,6 +272,8 @@ def describe(panel: dict, *, details=False) -> list[str]:
     lines = ["独立评审  " + " × ".join(panel["requests"]) + "  ·  " + STATES[panel["state"]]]
     if panel.get("draft_changed"):
         lines.append("草稿已修改，以下沿用已锁定版本。")
+    if reason := panel.get("close_reason"):
+        lines.append("结束原因  " + reason)
     if panel.get("timed_out"):
         lines.append("等待已到时，保留已固定的预测。后续可以继续收取。")
     if panel["previous_observations"]:
@@ -238,7 +283,7 @@ def describe(panel: dict, *, details=False) -> list[str]:
         if not panel["waiting"]:
             lines.append("承诺已齐，重新收取以校验并揭示。")
     if panel.get("probe"):
-        lines.append("优先核对双方分歧  " + panel["probe"])
+        lines.append("优先核对评审分歧  " + panel["probe"])
     for key, row in panel.get("checks", {}).items():
         predictions = "，".join(
             f"{name} {'弃权' if name in row['abstain'] else '/'.join(guess)}"
@@ -251,7 +296,7 @@ def describe(panel: dict, *, details=False) -> list[str]:
                 message += "  ·  遇到反例  " + ", ".join(row["challenged"])
         elif row["state"] == "open":
             message += "  ·  " + "，".join(
-                f"{k} 将挑战 {row['would_challenge'][k][0]}" for k in row["discriminating"]
+                f"{k} 将挑战 {', '.join(row['would_challenge'][k])}" for k in row["discriminating"]
             )
         lines.append(message)
     if details:

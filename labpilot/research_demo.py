@@ -9,6 +9,25 @@ from . import inquiry
 from .study import digest, parse_json
 
 FILES = ("plan.json", "result.json", "PROTOCOL.md", "NOTICE.md")
+PAPER_FILES = (
+    "NOTICE.md",
+    "notes.jsonl",
+    *(
+        "study/" + name
+        for name in ("plan.json", "discovery.json", "cells.csv", "effect.py", "prose.md")
+    ),
+    *(f"study/history/{number:06}.json" for number in range(1, 7)),
+    *(
+        "study/runs/3ae55fd483c05a51/" + name
+        for name in (
+            "experiment.py",
+            "input-01.csv",
+            "receipt.json",
+            "result.json",
+            "stderr.txt",
+        )
+    ),
+)
 PANEL_FILES = (
     "plan.json",
     "paired.csv",
@@ -22,6 +41,45 @@ def panel_root() -> Path:
     package = Path(__file__).resolve().parent
     installed = package / "panel_example"
     return installed if installed.is_dir() else package.parent / "examples" / "title-study"
+
+
+def paper_root() -> Path:
+    package = Path(__file__).resolve().parent
+    installed = package / "paper_example"
+    return installed if installed.is_dir() else package.parent / "examples" / "fourth-cell"
+
+
+def paper_demo(destination: Path | None = None) -> dict:
+    """Regenerate a linked manuscript from archived evidence. Never run example code."""
+    from .manuscript import check, generate
+
+    if destination is None:
+        with tempfile.TemporaryDirectory(prefix="labpilot-paper-") as td:
+            return paper_demo(Path(td) / "example")
+    root = paper_root()
+    destination.mkdir(parents=True, exist_ok=False)
+    for name in PAPER_FILES:
+        src, target = root / name, destination / name
+        if src.resolve() != src or not src.is_file():
+            raise ValueError("示例研究的材料缺失或被重定向")
+        target.parent.mkdir(exist_ok=True, parents=True)
+        with target.open("xb") as f:
+            f.write(src.read_bytes())
+    folder, out = destination / "study", destination / "manuscript"
+    view = inquiry.snapshot(folder)
+    if view["revision"] != "6207156e7b7d9a6ce8873ac9067f5bc153f36498a129a54d43c521a568970ff9":
+        raise ValueError("公开初稿的原始历史已变化")
+    generate(folder, out, title="摘要长度会改变重复标题的检索收益吗？", prose=folder / "prose.md")
+    report = check(folder, out)
+    if not report["ok"]:
+        raise ValueError(" ".join(report["issues"]))
+    return {
+        **view,
+        "mode": "archived_paper",
+        "check": report,
+        "manuscript": "manuscript/paper.md",
+        "evidence": "manuscript/evidence.json",
+    }
 
 
 def panel_demo(destination: Path | None = None) -> dict:

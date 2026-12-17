@@ -134,6 +134,10 @@ def skill_files(client: str, *, portable: bool) -> dict[str, bytes]:
         files["scripts/labpilot/panel_example/" + name] = (
             research_demo.panel_root() / name
         ).read_bytes()
+    for name in research_demo.PAPER_FILES:
+        files["scripts/labpilot/paper_example/" + name] = (
+            research_demo.paper_root() / name
+        ).read_bytes()
     data = example_root()
     for name in (
         "NOTICE.md",
@@ -195,7 +199,9 @@ def install(project: Path, client: str, *, portable: bool = False, upgrade: bool
         use = "用 $labpilot" if client == "codex" else "/labpilot"
         return (
             f"已安装到 {target}{note}。只需 Python 3.10+，无需配置 MCP。\n"
-            f"在该项目新会话试试  {use} 我有一项改动，帮我找出最能推翻它的对照。先不训练。\n"
+            f"在该项目新会话试试  {use} 先看我的研究想法和已有证据，找一个值得补的对照。先不训练。\n"
             f"检查本机入口  python -I -X utf8 {skill_path(client).as_posix()}/scripts/run.py --help"
         )
-    return f"已就绪 {target}{note}。新会话中使用技能，确保 labpilot 在项目环境可用，或连接只读 MCP。"
+    return (
+        f"已就绪 {target}{note}。新会话中使用技能，确保 labpilot 在项目环境可用，或连接只读 MCP。"
+    )

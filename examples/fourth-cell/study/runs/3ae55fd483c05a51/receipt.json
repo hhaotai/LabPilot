@@ -1,0 +1,39 @@
+{
+  "schema": "labpilot.run/1",
+  "experiment": "contrast",
+  "protocol": "9bc328e31ab33df206513eb04670d57ce1b366b0f4529737377296634f3f9a43",
+  "starting_revision": "73447f1ce60a19826f5d3d4d1195022dc14d6ec4cc5d91b148ee915075c6647f",
+  "parents": {
+    "full": "aa822b2f2653df27b8939f631681036be4d7b3e999d43dcb8d09273b36dbee7a",
+    "truncated": "73447f1ce60a19826f5d3d4d1195022dc14d6ec4cc5d91b148ee915075c6647f"
+  },
+  "files": [
+    {
+      "name": "effect.py",
+      "sha256": "a19138a7073a771d0af29e938a9deffeeedc08ed197f13371c308fed4e53a911",
+      "original": "effect.py",
+      "copy": "runs/3ae55fd483c05a51/experiment.py"
+    },
+    {
+      "name": "cells.csv",
+      "sha256": "a235966e4013c76111e5637453d6ee6d7f53efa756ef04a851bf449ce5b25cda",
+      "original": "cells.csv",
+      "copy": "runs/3ae55fd483c05a51/input-01.csv"
+    }
+  ],
+  "runtime": {
+    "python": "3.12.16",
+    "system": "Windows",
+    "labpilot": "0.5.0"
+  },
+  "timeout_seconds": 60,
+  "output": "result.json",
+  "id": "3ae55fd483c05a51",
+  "status": "success",
+  "exit_code": 0,
+  "elapsed_seconds": 0.094,
+  "output_sha256": "6e5c42e1f8730e55e38f249a00c94ad549d41a273660b1e953ec0db539044194",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outcome": "flat",
+  "value": 5
+}

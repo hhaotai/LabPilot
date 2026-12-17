@@ -51,6 +51,13 @@ def serve_inquiry(folder: Path, protocol: str) -> None:
         return result
 
     @mcp.tool(annotations=hints)
+    def labpilot_paper_status() -> dict:
+        """Recheck this inquiry and list missing evidence before writing a manuscript."""
+        from .manuscript import ready
+
+        return ready(current())
+
+    @mcp.tool(annotations=hints)
     def labpilot_what_if(experiment: str, outcome: str) -> dict:
         """Preview a pending outcome or correction with dependent observations withdrawn.
 

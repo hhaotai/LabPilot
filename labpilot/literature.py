@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from .sources import MAX_BYTES
@@ -146,6 +146,7 @@ class Paper:
     title: str
     text: str
     location: str = ""
+    metadata: dict | None = field(default=None, compare=False, repr=False)
 
     def additions(self, original: list[str]) -> list[str]:
         """A deliberately simple feedback rule, evaluated separately in the case study."""
@@ -229,7 +230,7 @@ def papers_from(path: Path) -> Iterable[Paper]:
                     abstract = row.get("text", row.get("abstract", ""))
                     if not isinstance(abstract, str):
                         raise TypeError("text 或 abstract 需为文本")
-                    yield Paper(key, title, abstract, f"{name}#L{i}")
+                    yield Paper(key, title, abstract, f"{name}#L{i}", row)
         else:
             raise ValueError("文献文件支持 .jsonl、.md 或 .txt")
 

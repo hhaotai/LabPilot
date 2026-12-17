@@ -1,0 +1,39 @@
+{
+  "revision": "1b994d6f78cf9cec67237aa4fb99256bf35dcb64cc2402f6f9763c4b8559d0b9",
+  "body": {
+    "schema": "labpilot.inquiry/1",
+    "type": "observation",
+    "number": 5,
+    "at": "2026-12-17T11:56:08+00:00",
+    "parent": "ef2f51f1bbd34964a17c6cbda96b1e72897b90ce9259e896a0e727c92ed6026f",
+    "experiment": "contrast",
+    "outcome": "flat",
+    "evidence": {
+      "source": {
+        "label": "contrast",
+        "path": "runs/3ae55fd483c05a51/result.json",
+        "pointer": "/delta"
+      },
+      "line": 11,
+      "file_sha256": "6e5c42e1f8730e55e38f249a00c94ad549d41a273660b1e953ec0db539044194",
+      "value": 5,
+      "signature": "6246767c75fc5c16ee4f834fcc8d71af2b8f0b2604e106fafcd650c45c31c93a"
+    },
+    "parents": {
+      "full": "aa822b2f2653df27b8939f631681036be4d7b3e999d43dcb8d09273b36dbee7a",
+      "truncated": "73447f1ce60a19826f5d3d4d1195022dc14d6ec4cc5d91b148ee915075c6647f"
+    },
+    "method": "rule",
+    "why": "根据已保存的读数规则判定",
+    "before": [
+      "amplify",
+      "limited",
+      "dilute"
+    ],
+    "after": [
+      "limited"
+    ],
+    "next": null,
+    "run_id": "3ae55fd483c05a51"
+  }
+}

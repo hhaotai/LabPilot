@@ -1,2 +1,4 @@
 * text=auto eol=lf
 *.cmd text eol=crlf
+# A run receipt hashes the exact bytes originally produced, including platform newlines.
+examples/fourth-cell/study/runs/** -text whitespace=cr-at-eol

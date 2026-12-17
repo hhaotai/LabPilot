@@ -84,7 +84,16 @@ def _history(folder: Path) -> list[dict]:
             or body.get("schema") != SCHEMA
             or body.get("parent") != (events[-1]["revision"] if events else None)
             or body.get("type")
-            not in ("plan", "observation", "conclusion", "panel", "commit", "reveal")
+            not in (
+                "plan",
+                "observation",
+                "conclusion",
+                "panel",
+                "commit",
+                "reveal",
+                "run",
+                "close_panel",
+            )
             or body.get("number") != i
             or event.get("revision") != fingerprint(body)
         ):
@@ -157,6 +166,9 @@ def _summary(event: dict) -> dict:
         "reviewers",
         "reviewer",
         "digest",
+        "run_id",
+        "status",
+        "receipt_sha256",
     )
     result = {k: event[k] for k in keys if k in event}
     if event["type"] == "plan":
@@ -249,7 +261,24 @@ def _classify(rule: dict, value, outcomes: dict) -> str:
     return value
 
 
-def _review(folder: Path, plan: dict, events: list[dict]) -> tuple[dict, dict]:
+def selector_for(rule: dict, experiment: str, path: str | None = None) -> dict:
+    return {
+        "label": experiment,
+        "path": path or rule["path"],
+        **{k: rule[k] for k in ("pointer", "candidate", "reference", "expected") if k in rule},
+    }
+
+
+def _bound_run(folder, events, run_id, experiment, test, protocol, parents):
+    from .execution import binding
+
+    rows = [e for e in events if e["type"] == "run" and e["run_id"] == run_id]
+    if len(rows) != 1:
+        raise ValueError("本方案没有对应的运行记录")
+    return binding(folder, rows[0], experiment, test, protocol, parents)
+
+
+def _review(folder: Path, plan: dict, events: list[dict], protocol: str) -> tuple[dict, dict]:
     """Only reviewed, live observations participate in the current explanation set."""
     latest = {}
     for event in events:
@@ -273,7 +302,16 @@ def _review(folder: Path, plan: dict, events: list[dict]) -> tuple[dict, dict]:
             "revision": event["revision"],
         }
         try:
+            if "run_id" in event or test.get("read", {}).get("path") == "@run":
+                run = _bound_run(
+                    folder, events, event.get("run_id"), name, test, protocol, event["parents"]
+                )
+                if prior["source"] != selector_for(test["read"], name, run["path"]):
+                    raise ValueError("运行结果与证据位置不一致")
+                info["run"] = run
             current = _fact(folder, prior["source"], reader)
+            if "run" in info and info["run"]["output_sha256"] != current["file_sha256"]:
+                raise ValueError("复核时运行输出已变化")
         except (ValueError, TypeError, OSError) as e:
             facts[name] = {**info, "state": "unavailable", "reason": str(e)}
             continue
@@ -334,7 +372,7 @@ def snapshot(folder: Path, *, draft=False) -> dict:
         edited = fingerprint(_load(folder / "plan.json")) != fingerprint(plan)
     except (OSError, ValueError, TypeError):
         edited = True
-    active, facts = _review(folder, plan, events[head["number"] :])
+    active, facts = _review(folder, plan, events[head["number"] :], head["revision"])
     decision = decide(plan, active)
     suspended = [k for k in facts if k not in active]
     conclusion = None
@@ -376,7 +414,7 @@ def _writable(folder: Path):
 def review_panel(
     folder: Path, reviewers: list[str] | None = None, *, collect=False, protocol_id=None
 ) -> dict:
-    """Queue once per locked design. Commit the first answer before sharing the second."""
+    """Queue once per locked design. Commit all answers before sharing any."""
     folder = folder.resolve(strict=True)
     if not reviewers and not collect:
         view = snapshot(folder)
@@ -389,11 +427,14 @@ def review_panel(
         raise ValueError("等待期间方案已修订，停止收取旧预测")
     review = current.get("panel")
     if reviewers:
-        if len(reviewers) != 2 or len(set(reviewers)) != 2:
-            raise ValueError("需要两个不同的评审标识符")
+        panel.check_names(reviewers)
+        if review and review["state"] == "closed":
+            raise ValueError("该方案的评审已结束，不能重新收取事前预测")
         if review and list(review["requests"]) != reviewers:
             raise ValueError("该方案已指定评审，不能替换身份")
-        if current["facts"]:
+        if current["facts"] or any(
+            e["type"] == "run" for e in events[current["protocol_number"] :]
+        ):
             raise ValueError("当前方案已有观察，不能补登事前预测")
         panel.deliver(folder, plan, protocol, reviewers)
         if not review:
@@ -402,7 +443,7 @@ def review_panel(
                 events,
                 "panel",
                 reviewers=reviewers,
-                previous_observations=any(e["type"] == "observation" for e in events),
+                previous_observations=any(e["type"] in ("observation", "run") for e in events),
             )
         return snapshot(folder)["panel"]
     if not review:
@@ -411,6 +452,8 @@ def review_panel(
         return review
     if current["facts"]:
         raise ValueError("已有观察，停止接收事前预测")
+    if review["state"] == "closed":
+        raise ValueError("这轮评审已结束，不能补登预测")
     replies = {}
     for name in review["requests"]:
         directory = panel.address(folder, protocol, name)
@@ -433,8 +476,18 @@ def review_panel(
             events = _history(folder)
             if events[-1]["revision"] != saved:
                 raise ValueError("研究历史已更新，请重新读取")
-    if len(replies) == 2:
+    if len(replies) == len(review["requests"]):
         _save(folder, events, "reveal", replies=replies)
+    return snapshot(folder)["panel"]
+
+
+def close_panel(folder: Path, reason: str) -> dict:
+    """End an incomplete panel without revealing partial opinions as a joint review."""
+    folder = folder.resolve(strict=True)
+    view, events = _writable(folder)
+    if view.get("panel", {}).get("state") != "waiting":
+        raise ValueError("只能结束还在等待回复的评审")
+    _save(folder, events, "close_panel", why=label(reason, "结束评审的原因", 1600))
     return snapshot(folder)["panel"]
 
 
@@ -475,6 +528,7 @@ def observe(
     source: str | None = None,
     quote: str | None = None,
     why: str | None = None,
+    run_id: str | None = None,
 ) -> str:
     folder = folder.resolve(strict=True)
     current, events = _writable(folder)
@@ -491,19 +545,28 @@ def observe(
         if key not in current["facts"] or key in current["suspended"]:
             raise ValueError(f"请先复核前置证据 {key}")
         parents[key] = current["facts"][key]["revision"]
+    bound = {}
+    if (run_id is not None) != (test.get("read", {}).get("path") == "@run"):
+        raise ValueError("仅 read.path 为 @run 时必须提供 --run 运行编号")
     if "read" in test:
         if any(v is not None for v in (outcome, source, quote)):
             raise ValueError("已约定读数规则。不能再手选结果或更换引用")
         rule = test["read"]
-        selector = {
-            "label": experiment,
-            **{
-                k: rule[k]
-                for k in ("path", "pointer", "candidate", "reference", "expected")
-                if k in rule
-            },
-        }
+        selector = selector_for(rule, experiment)
+        if run_id is not None:
+            bound = _bound_run(
+                folder,
+                events[current["protocol_number"] :],
+                run_id,
+                experiment,
+                test,
+                current["protocol"],
+                parents,
+            )
+            selector = selector_for(rule, experiment, bound["path"])
         fact = _fact(folder, selector, Reader({"project": folder}))
+        if bound and fact["file_sha256"] != bound["output_sha256"]:
+            raise ValueError("读数时运行输出已变化")
         outcome = _classify(rule, fact["value"], test["outcomes"])
         method = "rule"
         why = label(why or "根据已保存的读数规则判定", "because", 1600)
@@ -534,6 +597,7 @@ def observe(
         before=current["live"],
         after=after["live"],
         next=None if pending else after["next"],
+        **({"run_id": run_id} if bound else {}),
     )
 
 

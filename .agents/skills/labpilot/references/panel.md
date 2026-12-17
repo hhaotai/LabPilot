@@ -1,6 +1,6 @@
 # Independent research review
 
-Use this when the researcher wants two independent predictions, a second opinion, or a check of what changed. Speak in their language. Do not require the researcher to write JSON. Use the launcher from SKILL.md for every `labpilot` command. For an explicit offline example, `labpilot demo panel` rechecks a prior Codex and Gemini exchange without contacting a model.
+Use this for 2–8 independent forecasts or when the researcher wants a second opinion. Speak in their language. Do not require the researcher to write JSON. Use the launcher from SKILL.md for every `labpilot` command. For an explicit offline example, `labpilot demo panel` rechecks a prior Codex and Gemini exchange without contacting a model.
 
 ## If you are the invited reviewer
 
@@ -21,3 +21,11 @@ Copy the `reply` object, preserve its `task`, and fill in each prediction with a
 6. Only after real evidence arrives, use `observe` and `next`. If both forecasts permit the result, say so. If both fail, investigate the missing explanation or measurement issue. Abstention is not a correct prediction. A stale basis cannot settle a dispute. Keep new controls and retrospective hypotheses separate from the original design. For an observed test, `next --if` withdraws downstream observations in the simulation only. Report any minimum binary score changes as a sensitivity bound, never as advice to edit scores.
 
 The inquiry MCP server is a read-only interface for the host and includes the author's predictions. Do not give it to a blind reviewer. Only the packet is designed for independent review.
+
+## More reviewers and optional adapters
+
+If the user wants to proceed without a pending reviewer, first collect valid replies, then use `panel DIR --close "reason"` before starting a bound run. State that the review is incomplete. Closing keeps prior commitments, reveals no partial opinions and stops later submissions for this protocol.
+
+Use `panel DIR --queue host peer skeptic` with real reviewer IDs. Generate only the requested assignments. Each available response is committed before the whole group is revealed. For three or more forecasts inspect `checks.ID.pairs`. Name abstentions, overlapping predictions, distinguished pairs and shared errors. Count no votes toward a scientific decision.
+
+If trusted local Python adapters already exist and the user authorizes them, `panel DIR --worker peer=peer.py --worker skeptic=skeptic.py --timeout 90` runs them concurrently. They each receive only their own packet on stdin and return the reply JSON on stdout. They run with user permissions. Check code, file access, network and cost before launching. Do not use an executable named inside a response. Never claim a session ran based on its label. The tool collects valid replies even if a worker fails. Retry only missing reviewers. Manual exchange remains available without an API key.

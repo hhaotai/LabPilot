@@ -21,6 +21,8 @@
 
 ## ARIS
 
+**从检索到论文。** 参考 ARIS 的 [novelty-check](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/cc50a8d9471dc39dbda1c6487ffcb65deeda3e96/skills/novelty-check/SKILL.md) 和 [paper-claim-audit](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/cc50a8d9471dc39dbda1c6487ffcb65deeda3e96/skills/paper-claim-audit/SKILL.md)，先寻找足以否定新颖性的近邻工作，再检查主张的依据。LabPilot 自行实现[缺失组合搜索](../labpilot/discovery.py)、[带运行收据的证据](../labpilot/execution.py)及[稿件绑定与复核](../labpilot/manuscript.py)。这些命令只需 Python 标准库。可从[公开草稿](../examples/fourth-cell/manuscript/paper.md)的数字直接回到原始观测。
+
 **直接调用上游工具，另有设计借鉴。** [Research Wiki](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/cc50a8d9471dc39dbda1c6487ffcb65deeda3e96/tools/research_wiki.py#L1586-L1659) 负责团队可读的实验页、结论页和支持关系。LabPilot [导出指定修订并回读相关反证](../labpilot/aris.py)。
 
 ```bash

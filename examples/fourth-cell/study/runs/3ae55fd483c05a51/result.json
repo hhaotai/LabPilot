@@ -1,0 +1,21 @@
+{
+  "n": 1000,
+  "hits": {
+    "original": 483,
+    "boost": 489,
+    "short": 448,
+    "short_boost": 459
+  },
+  "full_change": 6,
+  "short_change": 11,
+  "delta": 5,
+  "halves": [
+    6,
+    -1
+  ],
+  "per_query_interaction": {
+    "-1": 42,
+    "0": 911,
+    "1": 47
+  }
+}
