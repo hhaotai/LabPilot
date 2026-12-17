@@ -1,0 +1,211 @@
+{
+  "topic": "标题与摘要对论文检索的影响",
+  "candidates": [
+    {
+      "id": "gap1",
+      "kind": "interaction",
+      "cell": {
+        "stratum": "BEIR SCIDOCS 的相同查询、BM25 与 Hit@10 口径",
+        "axes": [
+          "标题出现次数",
+          "摘要范围"
+        ],
+        "missing": {
+          "摘要范围": "前 36 词",
+          "标题出现次数": "三次"
+        },
+        "known": [
+          {
+            "settings": {
+              "摘要范围": "完整",
+              "标题出现次数": "一次"
+            },
+            "notes": [
+              3
+            ]
+          },
+          {
+            "settings": {
+              "摘要范围": "完整",
+              "标题出现次数": "三次"
+            },
+            "notes": [
+              4
+            ]
+          },
+          {
+            "settings": {
+              "摘要范围": "前 36 词",
+              "标题出现次数": "一次"
+            },
+            "notes": [
+              5
+            ]
+          }
+        ],
+        "notes": [
+          3,
+          4,
+          5
+        ]
+      },
+      "focus": "标题出现次数",
+      "question": "在「BEIR SCIDOCS 的相同查询、BM25 与 Hit@10 口径」中，摘要范围 从 完整 改为 前 36 词 后，标题出现次数 从 一次 改为 三次 对 命中条数 的影响会改变吗？",
+      "basis": "同一条件下已有三个组合，所选笔记未覆盖第四个。核实其余条件和样本确实可比。",
+      "contrast": "补测「摘要范围=前 36 词，标题出现次数=三次」。在 摘要范围=前 36 词 时计算 标题出现次数 由 一次 到 三次 的差，再减去 摘要范围=完整 下的相同差。",
+      "counterexample": "两次差值相距不超过 10，不足以支持实际影响随 摘要范围 改变。"
+    },
+    {
+      "id": "direct",
+      "kind": "direct",
+      "question": "研究「标题与摘要对论文检索的影响」时，重复标题 相比 保留单次标题 在 命中条数 上的改善能超过 10 吗？",
+      "basis": "先检查相对于当前做法的实际增益，再讨论原因。",
+      "contrast": "固定样本、评分器、预算与随机性，配对比较「重复标题」和「保留单次标题」。",
+      "counterexample": "主指标改善不超过 10，或实际测量条件不同。"
+    }
+  ],
+  "selected": "gap1",
+  "coverage": "仅对所选笔记检查缺项。新颖性仍需查阅相关论文、代码与未发表结果。",
+  "notes": [
+    {
+      "index": 1,
+      "source": "https://aclanthology.org/2020.acl-main.207/",
+      "locator": "ACL Anthology，Abstract，介绍 SciDocs 的句子",
+      "finding": "Cohan 等提出 SciDocs，覆盖引用预测、文档分类和推荐等七项文档级任务。",
+      "gap": "这里只研究其中的引文检索设置，不能推断其他任务的表现。"
+    },
+    {
+      "index": 2,
+      "source": "https://arxiv.org/abs/2104.08663v4",
+      "locator": "arXiv v4，Abstract，数据集范围和 BM25 结论",
+      "finding": "Thakur 等在 BEIR 的 18 个数据集上比较检索系统，报告 BM25 是稳健的基线。",
+      "gap": "这一汇总结果无法直接回答单个语料上标题重复与摘要长度如何共同影响排名。"
+    },
+    {
+      "index": 3,
+      "source": "https://github.com/hhaotai/LabPilot/blob/95f973ff4ed8542884113e7e4827ace80b665c0b/examples/title-study/paired.csv",
+      "locator": "paired.csv 的 original 列，全部 1000 条查询",
+      "finding": "标题出现一次、摘要取完整时命中 483 条查询。",
+      "gap": "该列本身无法估计两因素的交互差。"
+    },
+    {
+      "index": 4,
+      "source": "https://github.com/hhaotai/LabPilot/blob/95f973ff4ed8542884113e7e4827ace80b665c0b/examples/title-study/paired.csv",
+      "locator": "paired.csv 的 boost 列，全部 1000 条查询",
+      "finding": "标题出现三次、摘要取完整时命中 489 条查询。",
+      "gap": "该列本身无法估计两因素的交互差。"
+    },
+    {
+      "index": 5,
+      "source": "https://github.com/hhaotai/LabPilot/blob/95f973ff4ed8542884113e7e4827ace80b665c0b/examples/title-study/paired.csv",
+      "locator": "paired.csv 的 short 列，全部 1000 条查询",
+      "finding": "标题出现一次、摘要取前 36 词时命中 448 条查询。",
+      "gap": "该列本身无法估计两因素的交互差。"
+    }
+  ],
+  "notes_sha256": "3f2bd8930b4bae553ab039e86a2003f59cfd93f9240880f4b2fb986d88ce9f2b",
+  "draft": {
+    "question": "在「BEIR SCIDOCS 的相同查询、BM25 与 Hit@10 口径」中，摘要范围 从 完整 改为 前 36 词 后，标题出现次数 从 一次 改为 三次 对 命中条数 的影响会改变吗？",
+    "decision": "按固定门槛决定是否在独立样本中复查，把实际差异与机制解释分开。",
+    "scope": "BEIR SCIDOCS 的相同查询、BM25 与 Hit@10 口径",
+    "origin": "选题建议 gap1。同一条件下已有三个组合，所选笔记未覆盖第四个。核实其余条件和样本确实可比。 指标为 命中条数。固定方案前核对样本、度量方向、比较顺序和实际差异门槛。",
+    "prior_work": [
+      {
+        "source": "https://aclanthology.org/2020.acl-main.207/",
+        "title": "SPECTER: Document-level Representation Learning using Citation-informed Transformers",
+        "locator": "ACL Anthology，Abstract，介绍 SciDocs 的句子",
+        "finding": "Cohan 等提出 SciDocs，覆盖引用预测、文档分类和推荐等七项文档级任务。",
+        "gap": "这里只研究其中的引文检索设置，不能推断其他任务的表现。",
+        "authors": [
+          "Arman Cohan",
+          "Sergey Feldman",
+          "Iz Beltagy",
+          "Doug Downey",
+          "Daniel Weld"
+        ],
+        "year": 2020,
+        "doi": "10.18653/v1/2020.acl-main.207"
+      },
+      {
+        "source": "https://arxiv.org/abs/2104.08663v4",
+        "title": "BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
+        "locator": "arXiv v4，Abstract，数据集范围和 BM25 结论",
+        "finding": "Thakur 等在 BEIR 的 18 个数据集上比较检索系统，报告 BM25 是稳健的基线。",
+        "gap": "这一汇总结果无法直接回答单个语料上标题重复与摘要长度如何共同影响排名。",
+        "authors": [
+          "Nandan Thakur",
+          "Nils Reimers",
+          "Andreas Rücklé",
+          "Abhishek Srivastava",
+          "Iryna Gurevych"
+        ],
+        "year": 2021,
+        "doi": "10.48550/arXiv.2104.08663"
+      },
+      {
+        "source": "https://github.com/hhaotai/LabPilot/blob/95f973ff4ed8542884113e7e4827ace80b665c0b/examples/title-study/paired.csv",
+        "locator": "paired.csv 的 original 列，全部 1000 条查询",
+        "finding": "标题出现一次、摘要取完整时命中 483 条查询。",
+        "gap": "该列本身无法估计两因素的交互差。",
+        "stratum": "BEIR SCIDOCS 的相同查询、BM25 与 Hit@10 口径",
+        "factors": {
+          "标题出现次数": "一次",
+          "摘要范围": "完整"
+        }
+      },
+      {
+        "source": "https://github.com/hhaotai/LabPilot/blob/95f973ff4ed8542884113e7e4827ace80b665c0b/examples/title-study/paired.csv",
+        "locator": "paired.csv 的 boost 列，全部 1000 条查询",
+        "finding": "标题出现三次、摘要取完整时命中 489 条查询。",
+        "gap": "该列本身无法估计两因素的交互差。",
+        "stratum": "BEIR SCIDOCS 的相同查询、BM25 与 Hit@10 口径",
+        "factors": {
+          "标题出现次数": "三次",
+          "摘要范围": "完整"
+        }
+      },
+      {
+        "source": "https://github.com/hhaotai/LabPilot/blob/95f973ff4ed8542884113e7e4827ace80b665c0b/examples/title-study/paired.csv",
+        "locator": "paired.csv 的 short 列，全部 1000 条查询",
+        "finding": "标题出现一次、摘要取前 36 词时命中 448 条查询。",
+        "gap": "该列本身无法估计两因素的交互差。",
+        "stratum": "BEIR SCIDOCS 的相同查询、BM25 与 Hit@10 口径",
+        "factors": {
+          "标题出现次数": "一次",
+          "摘要范围": "前 36 词"
+        }
+      }
+    ],
+    "hypotheses": {
+      "positive": "第二个条件下的变化量更大，差中之差超过 10。",
+      "limited": "两个变化量相差不超过 10。",
+      "negative": "第二个条件下的变化量更小，差中之差低于 −10。"
+    },
+    "experiments": {
+      "contrast": {
+        "action": "补测「摘要范围=前 36 词，标题出现次数=三次」。在 摘要范围=前 36 词 时计算 标题出现次数 由 一次 到 三次 的差，再减去 摘要范围=完整 下的相同差。 以 命中条数 为单位，报告有符号差值，正值表示增加。",
+        "mode": "analyze",
+        "required": true,
+        "outcomes": {
+          "up": "大于 10",
+          "flat": "绝对值不超过 10",
+          "down": "小于 −10"
+        },
+        "predicts": {
+          "positive": "up",
+          "limited": "flat",
+          "negative": "down"
+        },
+        "read": {
+          "path": "result.json",
+          "pointer": "/delta",
+          "low": -10,
+          "high": 10,
+          "below": "down",
+          "between": "flat",
+          "above": "up"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "question": "把摘要截到前 36 词后，重复标题对论文检索的作用会改变吗？",
+  "decision": "仅当重复标题带来的净变化在两种摘要范围之间相差超过 10 条，才优先在独立语料复查交互。这里的门槛表示实际差异。",
+  "scope": "在 BEIR SCIDOCS 的 25,657 篇候选论文中检索 1,000 个英文标题。沿用 SQLite FTS5 BM25 和原分词。每个查询以 OR 匹配，排除自身，按文档 ID 打破同分。前十包含任一正标注即为命中。按查询 ID 配对，正值表示命中数增加。",
+  "origin": "这是一项探索性补测。已知完整摘要下重复标题净增 6 条，单次标题下截短摘要净减 35 条。LabPilot 从三组已知配置中找到缺失组合，评分前固定交互差、方向和门槛。没有引入新测试集。",
+  "prior_work": [
+    {
+      "source": "https://aclanthology.org/2020.acl-main.207/",
+      "title": "SPECTER: Document-level Representation Learning using Citation-informed Transformers",
+      "locator": "ACL Anthology，Abstract，介绍 SciDocs 的句子",
+      "finding": "Cohan 等提出 SciDocs，覆盖引用预测、文档分类和推荐等七项文档级任务。",
+      "gap": "这里只研究其中的引文检索设置，不能推断其他任务的表现。",
+      "authors": [
+        "Arman Cohan",
+        "Sergey Feldman",
+        "Iz Beltagy",
+        "Doug Downey",
+        "Daniel Weld"
+      ],
+      "year": 2020,
+      "doi": "10.18653/v1/2020.acl-main.207"
+    },
+    {
+      "source": "https://arxiv.org/abs/2104.08663v4",
+      "title": "BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
+      "locator": "arXiv v4，Abstract，数据集范围和 BM25 结论",
+      "finding": "Thakur 等在 BEIR 的 18 个数据集上比较检索系统，报告 BM25 是稳健的基线。",
+      "gap": "这一汇总结果无法直接回答单个语料上标题重复与摘要长度如何共同影响排名。",
+      "authors": [
+        "Nandan Thakur",
+        "Nils Reimers",
+        "Andreas Rücklé",
+        "Abhishek Srivastava",
+        "Iryna Gurevych"
+      ],
+      "year": 2021,
+      "doi": "10.48550/arXiv.2104.08663"
+    },
+    {
+      "source": "https://github.com/hhaotai/LabPilot/blob/95f973ff4ed8542884113e7e4827ace80b665c0b/examples/title-study/paired.csv",
+      "locator": "paired.csv 的 original 列，全部 1000 条查询",
+      "finding": "标题出现一次、摘要取完整时命中 483 条查询。",
+      "gap": "该列本身无法估计两因素的交互差。",
+      "stratum": "BEIR SCIDOCS 的相同查询、BM25 与 Hit@10 口径",
+      "factors": {
+        "标题出现次数": "一次",
+        "摘要范围": "完整"
+      }
+    },
+    {
+      "source": "https://github.com/hhaotai/LabPilot/blob/95f973ff4ed8542884113e7e4827ace80b665c0b/examples/title-study/paired.csv",
+      "locator": "paired.csv 的 boost 列，全部 1000 条查询",
+      "finding": "标题出现三次、摘要取完整时命中 489 条查询。",
+      "gap": "该列本身无法估计两因素的交互差。",
+      "stratum": "BEIR SCIDOCS 的相同查询、BM25 与 Hit@10 口径",
+      "factors": {
+        "标题出现次数": "三次",
+        "摘要范围": "完整"
+      }
+    },
+    {
+      "source": "https://github.com/hhaotai/LabPilot/blob/95f973ff4ed8542884113e7e4827ace80b665c0b/examples/title-study/paired.csv",
+      "locator": "paired.csv 的 short 列，全部 1000 条查询",
+      "finding": "标题出现一次、摘要取前 36 词时命中 448 条查询。",
+      "gap": "该列本身无法估计两因素的交互差。",
+      "stratum": "BEIR SCIDOCS 的相同查询、BM25 与 Hit@10 口径",
+      "factors": {
+        "标题出现次数": "一次",
+        "摘要范围": "前 36 词"
+      }
+    }
+  ],
+  "hypotheses": {
+    "amplify": "若截短摘要后重复标题能补偿缺失的主题信息，短摘要上的净增应比完整摘要多超过 10 条。",
+    "limited": "若重复标题的实际作用对摘要范围不太敏感，两组净变化相差至多 10 条。",
+    "dilute": "若摘要变短后标题原本就占更大比重，继续重复可能挤压摘要线索，净变化应比完整摘要少超过 10 条。"
+  },
+  "experiments": {
+    "full": {
+      "mode": "analyze",
+      "required": true,
+      "action": "复核已知的完整摘要对照，将标题出现三次与出现一次的命中数相减。",
+      "outcomes": {
+        "gain": "净增为正",
+        "other": "净增为零或负"
+      },
+      "predicts": {
+        "amplify": "*",
+        "limited": "*",
+        "dilute": "*"
+      },
+      "read": {
+        "path": "cells.csv",
+        "candidate": "boost",
+        "reference": "original",
+        "expected": 1000,
+        "threshold": 0,
+        "above": "gain",
+        "otherwise": "other"
+      }
+    },
+    "truncated": {
+      "mode": "analyze",
+      "required": true,
+      "action": "保留摘要前 36 个英文分词，比较标题出现三次与一次的命中数，记录新增和丢失。",
+      "outcomes": {
+        "gain": "净增为正",
+        "other": "净增为零或负"
+      },
+      "predicts": {
+        "amplify": "*",
+        "limited": "*",
+        "dilute": "*"
+      },
+      "read": {
+        "path": "cells.csv",
+        "candidate": "short_boost",
+        "reference": "short",
+        "expected": 1000,
+        "threshold": 0,
+        "above": "gain",
+        "otherwise": "other"
+      }
+    },
+    "contrast": {
+      "action": "以短摘要下的配对净变化减去完整摘要下的配对净变化，得到交互差 D。用 effect.py 复算。",
+      "mode": "run",
+      "required": true,
+      "outcomes": {
+        "up": "大于 10",
+        "flat": "绝对值不超过 10",
+        "down": "小于 −10"
+      },
+      "predicts": {
+        "amplify": "up",
+        "limited": "flat",
+        "dilute": "down"
+      },
+      "read": {
+        "path": "@run",
+        "pointer": "/delta",
+        "low": -10,
+        "high": 10,
+        "below": "down",
+        "between": "flat",
+        "above": "up"
+      },
+      "requires": [
+        "full",
+        "truncated"
+      ]
+    }
+  }
+}
