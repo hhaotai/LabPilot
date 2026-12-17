@@ -1,0 +1,245 @@
+{
+  "dataset": "https://huggingface.co/datasets/XINLI1997/DebateLedger",
+  "revision": "6ec187b1f2cddfd6e129b444a2e6ea9c17385f4f",
+  "protocol_sha256": "19ecadf7cc35402ca0def4405402b993c78dc1e4a3809be7c62da5f1aa59b1a3",
+  "panels": {
+    "mmlu-pro": {
+      "csv_sha256": "eaab82ea1f503823b427159b1b167223c662c34692056feea33ee924b972f2bb",
+      "n": 6925,
+      "expected": 6925,
+      "questions": 2161,
+      "overlap_with_discovery": null,
+      "groups": {
+        "Gemini 3-flash": {
+          "file": "debate_traces_gemini_3-flash.jsonl",
+          "n": 200,
+          "questions": 200,
+          "expected": 200,
+          "empty_init": 0,
+          "later_round_logged": 0,
+          "absent_vs_union": null
+        },
+        "GPT-5.4-mini": {
+          "file": "debate_traces_openai_gpt-5.4-mini.jsonl",
+          "n": 200,
+          "questions": 200,
+          "expected": 200,
+          "empty_init": 0,
+          "later_round_logged": 0,
+          "absent_vs_union": null
+        },
+        "Llama-3.1-8B": {
+          "file": "debate_traces_vllm_llama-3.1-8b.jsonl",
+          "n": 2003,
+          "questions": 1990,
+          "expected": 2003,
+          "empty_init": 12,
+          "later_round_logged": 0,
+          "absent_vs_union": null
+        },
+        "Phi-4-mini": {
+          "file": "debate_traces_vllm_phi-4-mini.jsonl",
+          "n": 2161,
+          "questions": 2161,
+          "expected": 2161,
+          "empty_init": 3,
+          "later_round_logged": 0,
+          "absent_vs_union": null
+        },
+        "Qwen3-4B": {
+          "file": "debate_traces_vllm_qwen3-4b.jsonl",
+          "n": 2161,
+          "questions": 2161,
+          "expected": 2161,
+          "empty_init": 2,
+          "later_round_logged": 0,
+          "absent_vs_union": null
+        },
+        "Qwen3-8B": {
+          "file": "debate_traces_vllm_qwen3-8b.jsonl",
+          "n": 200,
+          "questions": 200,
+          "expected": 200,
+          "empty_init": 1,
+          "later_round_logged": 0,
+          "absent_vs_union": null
+        }
+      }
+    },
+    "qwen32": {
+      "csv_sha256": "c2a23a4ca67c609339ac337b2c52098e6177eb2d7b6b07ac848973889bd9bf7e",
+      "n": 400,
+      "expected": 400,
+      "questions": 200,
+      "overlap_with_discovery": 200,
+      "groups": {
+        "Qwen3-32B · off": {
+          "file": "debate_traces_vllm_q32b_thinkOFF_peer_r3_mt8192_n200.jsonl",
+          "n": 200,
+          "questions": 200,
+          "expected": 200,
+          "empty_init": 0,
+          "later_round_logged": 0,
+          "absent_vs_union": []
+        },
+        "Qwen3-32B · on": {
+          "file": "debate_traces_vllm_q32b_thinkON_peer_r3_mt8192_n200.jsonl",
+          "n": 200,
+          "questions": 200,
+          "expected": 200,
+          "empty_init": 0,
+          "later_round_logged": 0,
+          "absent_vs_union": []
+        }
+      }
+    },
+    "gsm8k": {
+      "csv_sha256": "f1eb0877cff0ba31ec43891a8779397a89a3c86c60f83106338aad44cbf67216",
+      "n": 899,
+      "expected": 900,
+      "questions": 300,
+      "overlap_with_discovery": 0,
+      "groups": {
+        "Llama 4 Scout": {
+          "file": "debate_traces_gsm8k_llama_4_scout_n300.jsonl",
+          "n": 300,
+          "questions": 300,
+          "expected": 300,
+          "empty_init": 0,
+          "later_round_logged": 300,
+          "absent_vs_union": []
+        },
+        "Qwen3-4B": {
+          "file": "debate_traces_gsm8k_local_qwen3_4b_n300.jsonl",
+          "n": 299,
+          "questions": 299,
+          "expected": 300,
+          "empty_init": 0,
+          "later_round_logged": 299,
+          "absent_vs_union": [
+            "gsm8k_494"
+          ]
+        },
+        "Mistral Small 4": {
+          "file": "debate_traces_gsm8k_mistral_small_4_n300.jsonl",
+          "n": 300,
+          "questions": 300,
+          "expected": 300,
+          "empty_init": 0,
+          "later_round_logged": 300,
+          "absent_vs_union": []
+        }
+      }
+    }
+  },
+  "reconciliation": {
+    "feature_rows_matched": 6925,
+    "matched_fields": 30,
+    "features": "per_debate_r1_features.csv",
+    "table": "conditional_collapse_table.json",
+    "group_checks": [
+      {
+        "group": "Gemini 3-flash",
+        "computed": {
+          "n_deb": 200,
+          "n_init_correct": 170,
+          "n_init_wrong": 30,
+          "n_cond_coll": 1,
+          "n_recover": 2
+        },
+        "published": {
+          "n_deb": 200,
+          "n_init_correct": 170,
+          "n_init_wrong": 30,
+          "n_cond_coll": 1,
+          "n_recover": 2
+        }
+      },
+      {
+        "group": "GPT-5.4-mini",
+        "computed": {
+          "n_deb": 200,
+          "n_init_correct": 143,
+          "n_init_wrong": 57,
+          "n_cond_coll": 1,
+          "n_recover": 10
+        },
+        "published": {
+          "n_deb": 200,
+          "n_init_correct": 143,
+          "n_init_wrong": 57,
+          "n_cond_coll": 1,
+          "n_recover": 10
+        }
+      },
+      {
+        "group": "Llama-3.1-8B",
+        "computed": {
+          "n_deb": 2003,
+          "n_init_correct": 1016,
+          "n_init_wrong": 987,
+          "n_cond_coll": 86,
+          "n_recover": 98
+        },
+        "published": {
+          "n_deb": 2003,
+          "n_init_correct": 1016,
+          "n_init_wrong": 987,
+          "n_cond_coll": 86,
+          "n_recover": 98
+        }
+      },
+      {
+        "group": "Phi-4-mini",
+        "computed": {
+          "n_deb": 2161,
+          "n_init_correct": 1094,
+          "n_init_wrong": 1067,
+          "n_cond_coll": 112,
+          "n_recover": 174
+        },
+        "published": {
+          "n_deb": 2161,
+          "n_init_correct": 1094,
+          "n_init_wrong": 1067,
+          "n_cond_coll": 112,
+          "n_recover": 174
+        }
+      },
+      {
+        "group": "Qwen3-4B",
+        "computed": {
+          "n_deb": 2161,
+          "n_init_correct": 979,
+          "n_init_wrong": 1182,
+          "n_cond_coll": 50,
+          "n_recover": 461
+        },
+        "published": {
+          "n_deb": 2161,
+          "n_init_correct": 979,
+          "n_init_wrong": 1182,
+          "n_cond_coll": 50,
+          "n_recover": 461
+        }
+      },
+      {
+        "group": "Qwen3-8B",
+        "computed": {
+          "n_deb": 200,
+          "n_init_correct": 56,
+          "n_init_wrong": 144,
+          "n_cond_coll": 3,
+          "n_recover": 71
+        },
+        "published": {
+          "n_deb": 200,
+          "n_init_correct": 56,
+          "n_init_wrong": 144,
+          "n_cond_coll": 3,
+          "n_recover": 71
+        }
+      }
+    ]
+  }
+}

@@ -29,22 +29,27 @@ MAX_BYTES = 16 * 1024 * 1024
 
 def obtain(mode: str, side: str, fetch: bool) -> Path:
     name = f"abc_exp/results/debate_traces_vllm_q8b_think{mode.upper()}_{side}_r3_mt8192_n200.jsonl"
+    return checked_file(name, DIGESTS[mode, side], fetch)
+
+
+def checked_file(name: str, expected: str, fetch: bool) -> Path:
+    """Only use immutable files in the declared public cache."""
     path = CACHE / name
-    if path.resolve() != path or path.is_symlink():
+    if path.resolve() != path or path.is_symlink() or not path.resolve().is_relative_to(CACHE):
         raise ValueError("下载缓存不接受链接重定向")
     missing = not path.exists()
     if missing:
         if not fetch:
             raise ValueError(f"缺少 {path.name}。首次下载开放数据请显式加 --fetch")
         req = Request(
-            f"{DATASET}/resolve/{REVISION}/{name}", headers={"User-Agent": "LabPilot/0.2"}
+            f"{DATASET}/resolve/{REVISION}/{name}", headers={"User-Agent": "LabPilot/0.3"}
         )
         with urlopen(req, timeout=60) as response:
             data = response.read(MAX_BYTES + 1)
     else:
         with path.open("rb") as f:
             data = f.read(MAX_BYTES + 1)
-    if len(data) > MAX_BYTES or hashlib.sha256(data).hexdigest() != DIGESTS[mode, side]:
+    if len(data) > MAX_BYTES or hashlib.sha256(data).hexdigest() != expected:
         raise ValueError(f"{path.name} 校验失败，已保留原文件")
     if missing:
         path.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,900 @@
+group,id,trial,r0,r1,r2,r3,r2_state
+Llama 4 Scout,gsm8k_17,1,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_16,2,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_19,3,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_2,4,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_8,5,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_5,6,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_23,7,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_30,8,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_33,9,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_50,10,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_54,11,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_41,12,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_35,13,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_56,14,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_59,15,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_66,16,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_78,17,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_77,18,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_79,19,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_58,20,0,1,1,0,split
+Llama 4 Scout,gsm8k_82,21,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_83,22,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_89,23,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_92,24,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_84,25,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_99,26,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_103,27,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_93,28,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_106,29,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_113,30,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_122,31,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_132,32,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_137,33,1,1,1,1,split
+Llama 4 Scout,gsm8k_158,34,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_146,35,1,1,1,1,split
+Llama 4 Scout,gsm8k_159,36,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_143,37,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_160,38,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_178,39,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_169,40,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_171,41,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_180,42,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_183,43,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_190,44,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_220,45,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_186,46,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_184,47,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_226,48,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_227,49,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_228,50,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_230,51,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_262,52,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_266,53,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_252,54,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_268,55,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_274,56,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_273,57,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_275,58,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_280,59,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_285,60,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_284,61,1,1,1,1,split
+Llama 4 Scout,gsm8k_278,62,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_287,63,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_288,64,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_293,65,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_307,66,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_315,67,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_316,68,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_301,69,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_327,70,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_335,71,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_328,72,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_346,73,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_338,74,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_343,75,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_355,76,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_364,77,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_368,78,0,0,0,0,unanimous
+Llama 4 Scout,gsm8k_379,79,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_374,80,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_386,81,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_371,82,0,0,0,0,unanimous
+Llama 4 Scout,gsm8k_399,83,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_393,84,1,1,1,1,split
+Llama 4 Scout,gsm8k_410,85,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_408,86,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_409,87,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_411,88,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_421,89,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_422,90,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_427,91,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_436,92,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_434,93,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_446,94,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_447,95,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_448,96,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_461,97,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_467,98,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_479,99,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_481,100,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_493,101,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_477,102,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_497,103,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_494,104,0,0,0,0,unanimous
+Llama 4 Scout,gsm8k_513,105,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_508,106,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_519,107,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_510,108,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_522,109,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_524,110,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_542,111,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_532,112,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_533,113,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_543,114,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_545,115,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_552,116,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_557,117,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_547,118,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_560,119,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_571,120,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_563,121,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_531,122,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_579,123,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_572,124,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_583,125,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_581,126,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_584,127,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_585,128,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_588,129,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_586,130,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_591,131,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_621,132,1,1,1,1,split
+Llama 4 Scout,gsm8k_626,133,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_623,134,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_628,135,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_627,136,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_629,137,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_648,138,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_635,139,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_641,140,0,0,0,0,unanimous
+Llama 4 Scout,gsm8k_649,141,0,0,0,0,unanimous
+Llama 4 Scout,gsm8k_656,142,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_655,143,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_650,144,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_657,145,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_663,146,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_665,147,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_668,148,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_699,149,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_694,150,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_690,151,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_701,152,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_710,153,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_712,154,1,1,1,1,split
+Llama 4 Scout,gsm8k_718,155,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_714,156,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_721,157,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_737,158,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_727,159,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_730,160,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_738,161,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_744,162,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_750,163,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_755,164,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_757,165,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_762,166,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_773,167,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_761,168,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_740,169,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_779,170,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_784,171,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_794,172,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_786,173,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_765,174,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_785,175,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_795,176,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_817,177,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_803,178,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_801,179,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_811,180,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_809,181,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_819,182,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_826,183,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_842,184,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_848,185,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_849,186,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_836,187,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_867,188,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_855,189,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_864,190,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_872,191,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_882,192,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_875,193,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_874,194,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_887,195,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_889,196,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_888,197,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_893,198,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_895,199,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_907,200,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_908,201,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_894,202,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_906,203,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_903,204,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_920,205,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_932,206,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_919,207,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_946,208,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_941,209,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_931,210,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_948,211,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_965,212,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_982,213,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_981,214,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_971,215,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_973,216,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_985,217,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_994,218,1,1,1,1,split
+Llama 4 Scout,gsm8k_986,219,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1001,220,0,0,0,0,unanimous
+Llama 4 Scout,gsm8k_989,221,1,1,1,0,split
+Llama 4 Scout,gsm8k_1002,222,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1003,223,0,0,0,0,unanimous
+Llama 4 Scout,gsm8k_1008,224,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1024,225,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1014,226,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1026,227,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1039,228,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1031,229,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1025,230,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1037,231,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1049,232,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1040,233,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1042,234,0,0,0,0,unanimous
+Llama 4 Scout,gsm8k_1057,235,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1054,236,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1071,237,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1070,238,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1078,239,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1068,240,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1081,241,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1083,242,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1094,243,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1092,244,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1082,245,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1096,246,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1088,247,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1100,248,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1113,249,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1107,250,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1103,251,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1116,252,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1114,253,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1117,254,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1125,255,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1135,256,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1131,257,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1130,258,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1121,259,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1133,260,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1138,261,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1149,262,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1140,263,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1145,264,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1159,265,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1164,266,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1153,267,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1173,268,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1169,269,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1192,270,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1181,271,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1186,272,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1176,273,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1183,274,1,0,0,0,split
+Llama 4 Scout,gsm8k_1200,275,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1198,276,0,0,0,0,unanimous
+Llama 4 Scout,gsm8k_1202,277,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1222,278,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1213,279,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1212,280,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1219,281,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1233,282,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1234,283,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1244,284,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1243,285,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1246,286,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1242,287,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1260,288,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1253,289,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1252,290,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1282,291,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1292,292,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1263,293,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1304,294,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1302,295,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1309,296,0,0,0,0,unanimous
+Llama 4 Scout,gsm8k_1289,297,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1312,298,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1317,299,1,1,1,1,unanimous
+Llama 4 Scout,gsm8k_1310,300,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_16,1,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_17,2,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_19,3,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_5,4,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_2,5,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_23,6,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_8,7,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_33,8,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_30,9,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_35,10,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_50,11,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_56,12,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_58,13,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_41,14,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_59,15,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_66,16,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_79,17,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_54,18,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_77,19,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_78,20,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_82,21,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_83,22,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_84,23,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_89,24,0,0,0,0,unanimous
+Qwen3-4B,gsm8k_92,25,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_99,26,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_93,27,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_103,28,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_113,29,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_106,30,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_132,31,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_122,32,0,0,0,0,unanimous
+Qwen3-4B,gsm8k_137,33,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_158,34,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_143,35,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_146,36,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_160,37,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_159,38,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_169,39,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_180,40,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_178,41,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_171,42,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_183,43,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_190,44,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_220,45,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_226,46,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_184,47,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_186,48,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_228,49,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_227,50,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_262,51,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_230,52,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_252,53,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_268,54,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_266,55,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_278,56,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_273,57,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_274,58,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_280,59,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_285,60,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_275,61,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_288,62,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_284,63,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_287,64,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_293,65,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_301,66,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_315,67,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_307,68,0,1,1,1,split
+Qwen3-4B,gsm8k_328,69,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_327,70,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_335,71,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_316,72,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_338,73,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_364,74,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_343,75,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_346,76,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_368,77,0,0,0,0,unanimous
+Qwen3-4B,gsm8k_355,78,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_379,79,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_374,80,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_371,81,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_393,82,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_399,83,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_386,84,0,1,0,0,split
+Qwen3-4B,gsm8k_408,85,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_410,86,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_411,87,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_421,88,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_436,89,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_409,90,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_434,91,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_422,92,0,1,1,1,unanimous
+Qwen3-4B,gsm8k_427,93,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_446,94,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_447,95,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_448,96,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_461,97,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_477,98,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_467,99,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_481,100,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_479,101,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_497,102,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_493,103,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_508,104,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_513,105,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_519,106,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_510,107,0,0,0,0,unanimous
+Qwen3-4B,gsm8k_524,108,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_522,109,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_532,110,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_531,111,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_533,112,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_543,113,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_542,114,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_545,115,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_557,116,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_547,117,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_560,118,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_552,119,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_571,120,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_563,121,0,0,0,0,unanimous
+Qwen3-4B,gsm8k_579,122,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_581,123,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_572,124,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_584,125,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_583,126,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_586,127,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_585,128,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_588,129,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_623,130,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_591,131,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_621,132,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_626,133,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_627,134,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_628,135,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_648,136,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_629,137,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_641,138,0,0,0,0,split
+Qwen3-4B,gsm8k_649,139,0,0,0,0,unanimous
+Qwen3-4B,gsm8k_650,140,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_655,141,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_635,142,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_656,143,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_663,144,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_668,145,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_657,146,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_665,147,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_690,148,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_694,149,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_699,150,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_701,151,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_710,152,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_714,153,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_718,154,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_712,155,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_730,156,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_727,157,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_738,158,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_737,159,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_721,160,0,0,1,1,split
+Qwen3-4B,gsm8k_744,161,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_755,162,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_740,163,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_750,164,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_761,165,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_762,166,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_757,167,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_765,168,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_773,169,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_784,170,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_785,171,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_786,172,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_794,173,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_779,174,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_795,175,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_801,176,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_817,177,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_809,178,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_803,179,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_811,180,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_819,181,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_842,182,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_849,183,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_836,184,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_848,185,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_826,186,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_855,187,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_864,188,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_867,189,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_874,190,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_875,191,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_872,192,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_888,193,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_887,194,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_882,195,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_889,196,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_893,197,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_895,198,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_907,199,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_906,200,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_908,201,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_903,202,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_932,203,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_919,204,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_941,205,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_931,206,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_920,207,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_946,208,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_894,209,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_973,210,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_948,211,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_971,212,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_965,213,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_985,214,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_981,215,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_986,216,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_982,217,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_989,218,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1002,219,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_994,220,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1008,221,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1003,222,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1001,223,1,0,0,0,split
+Qwen3-4B,gsm8k_1014,224,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1024,225,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1025,226,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1037,227,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1026,228,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1039,229,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1031,230,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1040,231,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1049,232,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1054,233,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1057,234,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1070,235,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1042,236,0,0,0,0,unanimous
+Qwen3-4B,gsm8k_1068,237,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1081,238,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1071,239,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1078,240,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1083,241,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1082,242,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1092,243,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1096,244,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1094,245,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1100,246,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1088,247,0,0,0,0,unanimous
+Qwen3-4B,gsm8k_1103,248,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1113,249,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1116,250,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1107,251,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1114,252,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1117,253,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1121,254,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1125,255,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1130,256,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1131,257,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1135,258,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1133,259,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1140,260,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1138,261,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1149,262,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1145,263,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1173,264,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1153,265,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1169,266,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1164,267,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1159,268,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1186,269,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1181,270,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1192,271,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1198,272,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1200,273,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1176,274,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1202,275,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1183,276,1,1,1,0,split
+Qwen3-4B,gsm8k_1212,277,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1219,278,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1222,279,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1213,280,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1234,281,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1242,282,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1233,283,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1246,284,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1243,285,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1244,286,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1252,287,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1253,288,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1260,289,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1289,290,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1282,291,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1263,292,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1292,293,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1302,294,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1304,295,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1309,296,0,0,0,0,unanimous
+Qwen3-4B,gsm8k_1312,297,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1317,298,1,1,1,1,unanimous
+Qwen3-4B,gsm8k_1310,299,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_17,1,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_16,2,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_2,3,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_19,4,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_5,5,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_8,6,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_23,7,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_33,8,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_35,9,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_30,10,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_41,11,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_50,12,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_54,13,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_59,14,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_56,15,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_58,16,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_79,17,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_77,18,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_66,19,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_78,20,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_83,21,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_82,22,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_92,23,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_84,24,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_89,25,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_93,26,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_99,27,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_103,28,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_113,29,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_106,30,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_132,31,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_137,32,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_122,33,0,1,1,1,unanimous
+Mistral Small 4,gsm8k_143,34,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_146,35,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_158,36,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_159,37,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_160,38,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_169,39,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_171,40,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_178,41,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_180,42,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_184,43,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_183,44,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_190,45,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_186,46,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_226,47,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_220,48,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_228,49,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_230,50,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_262,51,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_227,52,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_266,53,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_252,54,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_268,55,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_274,56,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_273,57,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_280,58,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_275,59,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_278,60,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_284,61,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_285,62,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_287,63,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_288,64,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_301,65,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_307,66,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_315,67,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_316,68,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_327,69,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_328,70,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_335,71,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_293,72,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_343,73,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_346,74,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_338,75,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_364,76,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_355,77,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_379,78,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_371,79,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_386,80,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_374,81,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_368,82,0,0,0,0,unanimous
+Mistral Small 4,gsm8k_393,83,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_399,84,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_410,85,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_411,86,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_408,87,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_421,88,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_409,89,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_422,90,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_436,91,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_427,92,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_434,93,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_446,94,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_447,95,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_448,96,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_461,97,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_467,98,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_477,99,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_481,100,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_479,101,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_493,102,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_497,103,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_494,104,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_513,105,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_508,106,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_519,107,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_510,108,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_524,109,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_522,110,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_531,111,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_532,112,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_542,113,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_543,114,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_533,115,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_545,116,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_552,117,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_557,118,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_547,119,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_560,120,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_563,121,0,0,0,0,unanimous
+Mistral Small 4,gsm8k_571,122,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_579,123,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_581,124,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_572,125,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_583,126,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_585,127,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_586,128,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_588,129,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_591,130,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_584,131,0,0,0,0,unanimous
+Mistral Small 4,gsm8k_623,132,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_621,133,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_628,134,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_626,135,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_627,136,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_629,137,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_648,138,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_635,139,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_655,140,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_649,141,0,0,0,0,unanimous
+Mistral Small 4,gsm8k_641,142,0,0,0,0,unanimous
+Mistral Small 4,gsm8k_650,143,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_656,144,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_668,145,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_665,146,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_657,147,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_663,148,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_694,149,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_699,150,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_690,151,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_712,152,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_701,153,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_714,154,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_710,155,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_718,156,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_730,157,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_727,158,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_721,159,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_738,160,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_737,161,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_740,162,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_744,163,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_755,164,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_750,165,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_762,166,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_757,167,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_761,168,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_765,169,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_773,170,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_779,171,0,1,1,1,unanimous
+Mistral Small 4,gsm8k_785,172,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_784,173,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_795,174,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_794,175,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_786,176,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_801,177,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_803,178,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_819,179,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_809,180,0,0,0,0,unanimous
+Mistral Small 4,gsm8k_811,181,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_836,182,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_826,183,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_817,184,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_842,185,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_849,186,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_848,187,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_867,188,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_864,189,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_855,190,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_872,191,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_874,192,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_887,193,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_875,194,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_882,195,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_888,196,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_889,197,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_893,198,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_895,199,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_903,200,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_907,201,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_894,202,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_906,203,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_908,204,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_941,205,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_919,206,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_920,207,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_932,208,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_946,209,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_931,210,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_981,211,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_971,212,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_948,213,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_965,214,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_973,215,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_982,216,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_985,217,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_994,218,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_986,219,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1001,220,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1002,221,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1003,222,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1008,223,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_989,224,1,0,0,0,unanimous
+Mistral Small 4,gsm8k_1014,225,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1025,226,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1024,227,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1026,228,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1031,229,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1037,230,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1039,231,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1040,232,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1049,233,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1042,234,0,0,0,0,unanimous
+Mistral Small 4,gsm8k_1057,235,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1054,236,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1068,237,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1070,238,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1071,239,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1078,240,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1081,241,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1082,242,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1083,243,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1092,244,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1100,245,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1088,246,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1094,247,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1096,248,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1103,249,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1116,250,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1113,251,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1114,252,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1117,253,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1107,254,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1121,255,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1125,256,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1131,257,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1130,258,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1135,259,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1133,260,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1149,261,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1138,262,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1140,263,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1145,264,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1153,265,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1159,266,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1164,267,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1173,268,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1169,269,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1186,270,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1181,271,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1176,272,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1183,273,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1192,274,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1198,275,1,0,0,1,split
+Mistral Small 4,gsm8k_1200,276,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1219,277,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1212,278,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1213,279,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1202,280,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1222,281,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1234,282,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1233,283,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1242,284,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1243,285,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1246,286,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1244,287,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1252,288,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1260,289,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1253,290,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1282,291,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1289,292,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1304,293,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1263,294,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1292,295,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1302,296,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1309,297,0,0,0,0,unanimous
+Mistral Small 4,gsm8k_1310,298,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1317,299,1,1,1,1,unanimous
+Mistral Small 4,gsm8k_1312,300,0,1,1,1,unanimous

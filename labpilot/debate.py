@@ -22,6 +22,13 @@ LIMIT = (
 NEXT = "若要归因，先验证两臂逐槽复用了同一份初稿和相同预算，再比较只改变消息来源的对照。"
 
 
+def top_votes(choices: list[str | None]) -> list[str | None]:
+    """Ignore empty votes and keep the whole tie set in alphabetical order."""
+    counts = Counter(choice for choice in choices if choice)
+    top = max(counts.values(), default=0)
+    return sorted(choice for choice, n in counts.items() if n == top) or [None]
+
+
 @dataclass(frozen=True, kw_only=True)
 class DebateItem(Item):
     protocol: dict
@@ -114,8 +121,7 @@ def _adapt(row: dict, line: int, measure: dict) -> DebateItem:
     if (stored == gold) != row["majority_correct"]:
         raise ValueError("日志投票与正误标记不符")
     # The trace's tie-break need not be the documented alphabetical rule.
-    counts = Counter(vote for vote in votes if vote is not None)
-    modes = sorted(v for v in counts if counts[v] == max(counts.values())) or [None]
+    modes = top_votes(votes)
     if stored not in modes:
         raise ValueError("日志投票不在末轮得票最多的候选中")
     return DebateItem(

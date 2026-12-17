@@ -1,0 +1,19 @@
+{
+  "revision": "6ec187b1f2cddfd6e129b444a2e6ea9c17385f4f",
+  "protocol_sha256": "19ecadf7cc35402ca0def4405402b993c78dc1e4a3809be7c62da5f1aa59b1a3",
+  "sha256": {
+    "debate_traces_gemini_3-flash.jsonl": "0872cf9e5526d233c75dd2119bc2002e5e2396e59664d1cae2e4b7b230650668",
+    "debate_traces_openai_gpt-5.4-mini.jsonl": "12119b3d200b7134947dd5880001c3ceb145fa5df0e5f5e79b2bcd40ed15833e",
+    "debate_traces_vllm_llama-3.1-8b.jsonl": "a2dc7a4fa933b019a88be301793c4bba035042335b92d3eb5f6c7a056f5394a5",
+    "debate_traces_vllm_phi-4-mini.jsonl": "c186f5489d5b2dadd10ea0a8a2a47802c872b6f18a7cdaf4dbb5aae3f2ee5477",
+    "debate_traces_vllm_qwen3-4b.jsonl": "768078e8538afc3fce16c2f7cbbfbc096b6e625276182280cd84dbff49eeef90",
+    "debate_traces_vllm_qwen3-8b.jsonl": "f2b5cd082eaf108bd1d2b76a61977e41c512ec86a40e2f951b9f4823de36607c",
+    "debate_traces_vllm_q32b_thinkOFF_peer_r3_mt8192_n200.jsonl": "069232bc655eb34bcf040ac6d58ff3d570750efe2234b41c7d1937c46a63c129",
+    "debate_traces_vllm_q32b_thinkON_peer_r3_mt8192_n200.jsonl": "be06779d50b0fea1ff579d3805db3e608eb0c0c6a1f7a89cebcb35df4b166482",
+    "debate_traces_gsm8k_llama_4_scout_n300.jsonl": "76be1d2db376acb0893583cafc34ea438f60d780fe2219b46253b2aa13d8e1f8",
+    "debate_traces_gsm8k_local_qwen3_4b_n300.jsonl": "bc012a87b912acc4e08f63673109cb6247121e1183e00e27c95e57990ab25893",
+    "debate_traces_gsm8k_mistral_small_4_n300.jsonl": "42e955be4a7ade498ed585ff346b658a18cdbb8428abc541037b2b398dfe01aa",
+    "conditional_collapse_table.json": "d6a11d548753d89b695d700e7f21755c414a5def11c2204acb7382192e9bbd21",
+    "per_debate_r1_features.csv": "ad204f1ab94298d3e019b7dbf8bc08953c948ea2bddd585d1037c1df6c9b5a09"
+  }
+}

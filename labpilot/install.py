@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import json
-import shutil
 import sys
+from importlib.metadata import distribution
 from importlib.util import find_spec
 from pathlib import Path
 
@@ -89,27 +89,80 @@ def _configure(project: Path, client: str, name: str, arguments: list[str], prev
     return f"已创建 {path}。仅在本机使用，配置含绝对路径。另开受信任的项目会话后加载。"
 
 
-def install(project: Path, client: str) -> str:
+def skill_path(client: str) -> Path:
+    if client not in ("codex", "claude"):
+        raise ValueError("请选择 codex 或 claude")
+    return Path(".agents" if client == "codex" else ".claude") / "skills" / "labpilot"
+
+
+def skill_files(client: str, *, portable: bool) -> dict[str, bytes]:
+    """Same project-only payload for the CLI installer and downloadable archives."""
+    package = Path(__file__).resolve().parent
+    src = package / "skill"
+    if not (src / "SKILL.md").is_file():
+        src = package.parent / ".agents" / "skills" / "labpilot"
+    files = {"SKILL.md": (src / "SKILL.md").read_bytes()}
+    if client == "codex":
+        files["agents/openai.yaml"] = (src / "agents/openai.yaml").read_bytes()
+    if not portable:
+        return files
+
+    from .rounds_study import example_root
+
+    files["scripts/run.py"] = (src / "scripts" / "run.py").read_bytes()
+    for module in sorted(package.glob("*.py")):
+        if module.is_symlink() or module.resolve().parent != package:
+            raise ValueError("不打包指向其他位置的模块")
+        files["scripts/labpilot/" + module.name] = module.read_bytes()
+    data = example_root()
+    for name in (
+        "NOTICE.md",
+        "draft.md",
+        "protocol.json",
+        "sources.json",
+        "data/receipt.json",
+        "data/mmlu-pro.csv",
+        "data/gsm8k.csv",
+        "data/qwen32.csv",
+    ):
+        files["scripts/labpilot/rounds_example/" + name] = (data / name).read_bytes()
+    for name in ("LICENSE", "LICENSES/EleutherAI-MIT.txt"):
+        if (package.parent / "pyproject.toml").is_file() and src.parent.name == "skills":
+            content = (package.parent / name).read_bytes()
+        else:
+            text = distribution("labpilot-research").read_text("licenses/" + name)
+            if not text:
+                raise ValueError(f"安装包缺少许可文件 {name}")
+            content = text.encode("utf-8")
+        files["scripts/" + name] = content
+    return files
+
+
+def install(project: Path, client: str, *, portable: bool = False) -> str:
     root = project.resolve(strict=True)
     if not root.is_dir():
         raise ValueError("请指定已有项目目录")
-    target = root / (".agents" if client == "codex" else ".claude") / "skills" / "labpilot"
+    target = root / skill_path(client)
     if target.resolve() != target:
         raise ValueError("技能目录不接受路径重定向")
-    src = Path(__file__).resolve().parent / "skill"
-    if not (src / "SKILL.md").is_file():
-        src = src.parents[1] / ".agents" / "skills" / "labpilot"
-    files = ["SKILL.md"] if client == "claude" else ["SKILL.md", "agents/openai.yaml"]
+    files = skill_files(client, portable=portable)
     for name in files:
         dest = target / name
         if dest.resolve() != dest or dest.is_symlink():
             raise ValueError("拒绝覆盖链接")
-        if dest.exists() and dest.read_bytes() != (src / name).read_bytes():
+        if dest.exists() and dest.read_bytes() != files[name]:
             raise ValueError(f"目标已有不同内容，已保留 {dest}")
     for name in files:
         dest = target / name
         if not dest.exists():
             dest.parent.mkdir(parents=True, exist_ok=True)
-            with (src / name).open("rb") as stream, dest.open("xb") as output:
-                shutil.copyfileobj(stream, output)
+            with dest.open("xb") as output:
+                output.write(files[name])
+    if portable:
+        use = "用 $labpilot" if client == "codex" else "/labpilot"
+        return (
+            f"已安装到 {target}。只需 Python 3.10+，无需配置 MCP。\n"
+            f"在该项目新会话试试  {use} 回放公开样例，三票一致就停会让哪个模型少答对？给出两个相反的例子。\n"
+            f"也可在项目根目录运行  python -I -X utf8 {skill_path(client).as_posix()}/scripts/run.py demo rounds"
+        )
     return f"已就绪 {target}。新会话中使用技能，确保 labpilot 在项目环境可用，或连接只读 MCP。"

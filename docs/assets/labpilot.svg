@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="250" viewBox="0 0 1120 250" role="img" aria-labelledby="title desc">
+<title id="title">LabPilot · 0.3.0 · mmlu_pro_10770</title>
+<desc id="desc">Qwen3-4B wrong, wrong, wrong, correct. Phi-4-mini wrong, wrong, correct, wrong.</desc>
+<defs><linearGradient id="bg" x2="100%" y2="54%"><stop stop-color="#081727"/><stop offset="1" stop-color="#102F3B"/></linearGradient>
+<pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#9ED8D4" opacity=".13"/></pattern></defs>
+<rect width="1120" height="250" rx="20" fill="url(#bg)"/>
+<rect x="475" y="0" width="645" height="250" rx="20" fill="url(#grid)"/>
+<path d="M473 38V212" stroke="#305263" stroke-width="1.2"/>
+<g transform="translate(49 65)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M22 6H51M28 6V29L6 66Q2 75 13 75H60Q70 75 66 66L53 43" fill="none" stroke="#F1F8FA" stroke-width="5.5"/>
+<path d="M45 6V25" stroke="#F1F8FA" stroke-width="5.5"/>
+<path d="M22 56L35 45L43 49L65 25" fill="none" stroke="#63EAD0" stroke-width="4.5"/>
+<circle cx="65" cy="25" r="6.5" fill="#63EAD0"/><circle cx="22" cy="56" r="4" fill="#63EAD0"/></g>
+<text x="139" y="136" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-weight="700" font-size="80" letter-spacing="-3.6" fill="#F6FAFF">LabPilot</text>
+<text x="52" y="185" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-weight="400" font-size="22" letter-spacing="0" fill="#BCD1DD">Research evidence for coding agents</text>
+<text x="517" y="51" text-anchor="start" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" font-weight="600" font-size="16" letter-spacing="1.1" fill="#9AB8C8">MMLU PRO 10770</text>
+<text x="1070" y="51" text-anchor="end" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" font-weight="500" font-size="14" letter-spacing="1.5" fill="#65EAD0">QUESTION TRACE</text>
+<text x="719" y="88" text-anchor="middle" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" font-weight="600" font-size="16" letter-spacing="0" fill="#ADC8D4">Start</text>
+<text x="827" y="88" text-anchor="middle" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" font-weight="600" font-size="16" letter-spacing="0" fill="#ADC8D4">R1</text>
+<text x="935" y="88" text-anchor="middle" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" font-weight="600" font-size="16" letter-spacing="0" fill="#ADC8D4">R2</text>
+<text x="1043" y="88" text-anchor="middle" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" font-weight="600" font-size="16" letter-spacing="0" fill="#ADC8D4">R3</text>
+<text x="517" y="134" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-weight="600" font-size="22" letter-spacing="0" fill="#ECF6FC">Qwen3-4B</text>
+<path d="M719 127H1043" stroke="#567681" stroke-width="2"/>
+<circle cx="719" cy="127" r="16" fill="#FFAA87"/>
+<path transform="translate(719 127)" d="M-5 -5l10 10m0-10L-5 5" fill="none" stroke="#0D2636" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="827" cy="127" r="16" fill="#FFAA87"/>
+<path transform="translate(827 127)" d="M-5 -5l10 10m0-10L-5 5" fill="none" stroke="#0D2636" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="935" cy="127" r="16" fill="#FFAA87"/>
+<path transform="translate(935 127)" d="M-5 -5l10 10m0-10L-5 5" fill="none" stroke="#0D2636" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1043" cy="127" r="16" fill="#65EAD0"/>
+<path transform="translate(1043 127)" d="M-7 0l5 5 9-10" fill="none" stroke="#0D2636" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="517" y="197" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-weight="600" font-size="22" letter-spacing="0" fill="#ECF6FC">Phi-4-mini</text>
+<path d="M719 190H1043" stroke="#567681" stroke-width="2"/>
+<circle cx="719" cy="190" r="16" fill="#FFAA87"/>
+<path transform="translate(719 190)" d="M-5 -5l10 10m0-10L-5 5" fill="none" stroke="#0D2636" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="827" cy="190" r="16" fill="#FFAA87"/>
+<path transform="translate(827 190)" d="M-5 -5l10 10m0-10L-5 5" fill="none" stroke="#0D2636" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="935" cy="190" r="16" fill="#65EAD0"/>
+<path transform="translate(935 190)" d="M-7 0l5 5 9-10" fill="none" stroke="#0D2636" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1043" cy="190" r="16" fill="#FFAA87"/>
+<path transform="translate(1043 190)" d="M-5 -5l10 10m0-10L-5 5" fill="none" stroke="#0D2636" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

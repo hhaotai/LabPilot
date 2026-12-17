@@ -1,6 +1,82 @@
-# 接到现有 Agent
+# 把 LabPilot 装到研究项目里
 
-## 选一种入口
+先用项目级 Skill。它包含可读的 Python 代码、练习稿和公开样例。需要 Python 3.10+，离线复核无需模型密钥或 GPU。你使用的 Codex 或 Claude Code 仍按自己的账户和配置运行。
+
+## 下载后就能问
+
+| 客户端 | 下载 | 解压到项目根目录后应看到 | 在新会话输入 |
+|---|---|---|---|
+| Codex | [Codex ZIP](https://github.com/hhaotai/LabPilot/releases/download/v0.3.0/labpilot-codex-0.3.0.zip) | `.agents/skills/labpilot/SKILL.md` | `用 $labpilot 复核内置练习稿，给出改写和证据行号。` |
+| Claude Code | [Claude Code ZIP](https://github.com/hhaotai/LabPilot/releases/download/v0.3.0/labpilot-claude-0.3.0.zip) | `.claude/skills/labpilot/SKILL.md` | `/labpilot 复核内置练习稿，给出改写和证据行号。` |
+
+如果解压工具多套了一层文件夹，把里面的隐藏目录移到项目根目录。已有同名 Skill 时先比较版本，保留自己的改动。只在信任的项目使用。解压不会注册全局服务、修改现有 MCP 配置或启动训练。移除时只需删除自己安装的 `skills/labpilot` 子目录，已保存的研究资料独立保留。
+
+没有看到技能？从项目根目录运行对应命令。Windows 可以把 `python` 换成实际的解释器路径。
+
+```bash
+python -I -X utf8 .agents/skills/labpilot/scripts/run.py demo rounds
+```
+
+Claude Code 把路径开头的 `.agents` 换成 `.claude`。首段应显示[练习稿](../examples/rounds/draft.md)第 5、7 行的两处批注。以下示例里的 `labpilot` 均可用上面的 Python 启动方式替代。只读 MCP 需要额外安装依赖。
+
+## 让 Agent 代装
+
+把下面这段话发给已打开项目的 Codex 或 Claude Code。
+
+```text
+请在当前项目安装 https://github.com/hhaotai/LabPilot 的 v0.3.0 项目级 Skill。
+选用与你匹配的发布包，保留已有文件，不改全局设置。
+直接用包内脚本复核内置练习稿，给出改写与证据行号。先不读我的实验。
+```
+
+已有 [uv](https://docs.astral.sh/uv/) 和 Git 时，也能从研究项目根目录选择一条命令。首次安装需要联网，后续分析可以离线。命令会保留内容不同的同名文件。
+
+**Codex**
+
+```bash
+uvx --from git+https://github.com/hhaotai/LabPilot@v0.3.0 labpilot install-skill --portable
+```
+
+**Claude Code**
+
+```bash
+uvx --from git+https://github.com/hhaotai/LabPilot@v0.3.0 labpilot install-skill --portable --client claude
+```
+
+## 换成自己的数据
+
+把文件名换成你的实际路径。在第一次核对中，Agent 用自己的工具确定指标、单位、分母和实验条件，LabPilot 复核指定位置。需要下一次继续时再保存引用。
+
+> 用 $labpilot 看一下 paper.tex 里这条准确率能否从 results.json 得到。列出原句、字段、行号和分母。先不要改文稿或重跑。
+
+> 用 $labpilot 对比 A.csv 和 B.csv。哪些题只在一边答对？按任务组等权后结论会变吗？先确认两份结果能按题号配对。
+
+> 用 $labpilot 复核上次保存的结论。哪些引用还可以用？哪一处日志的变化会改变决定？
+
+[单个文稿数字](desk.md#只核对一个数字) · [三轮日志格式](../examples/rounds/README.md#使用自己的记录) · [评分与配对条件](methods.md)
+
+## 需要跨会话查询时接入 MCP
+
+在已激活的虚拟环境里安装可选的 MCP 支持。以下示例用一个新目录承载研究快照，不修改项目根目录的客户端设置。
+
+```bash
+python -m pip install "labpilot-research[mcp] @ git+https://github.com/hhaotai/LabPilot.git@v0.3.0"
+labpilot demo rounds --save-to artifacts/rounds
+labpilot install-skill artifacts/rounds
+labpilot desk artifacts/rounds/desk.json --roots artifacts/rounds/roots.json --against artifacts/rounds/baseline.json --connect codex
+```
+
+Claude Code 在第三行末尾加 `--client claude`，第四行末尾换为 `--connect claude`。在受信任的客户端中打开 `artifacts/rounds`。先调用 `labpilot_questions`，再用 `labpilot_claim` 查询选定的问题。
+
+| 问题 ID | 研究者想知道什么 | 复核时看什么 |
+|---|---|---|
+| `third-round` | 第三轮是否值得？ | 相邻轮次、留一组后方向、同题相反结果 |
+| `early-stop` | 第二轮三票相同就停，会损失什么？ | 分组变化、避免改错和错失纠正的具体行 |
+| `transfer` | 换模型或任务，还能沿用判断吗？ | 同题重叠、覆盖缺口与缺失题号 |
+
+每次查询都重读绑定证据。若某项引用发生冲突，先查原始记录再改写。演示数据和真实资料应分开绑定。`roots.json` 和连接配置含机器路径，保留在本地。客户端能看到返回的证据，请按项目的数据共享规则选取引用。
+
+## 其他工作流
 
 | 场景 | 入口 | 写入的位置 |
 |---|---|---|
@@ -12,7 +88,7 @@
 
 Skill 提供研究流程。MCP 提供结构化工具。二者可以单独使用。所有写入研究记录、导出 Wiki 的操作都由明确的 CLI 命令完成。没有常驻 HTTP 服务。
 
-## 让其他项目也能用
+## 绑定自己的两份逐题评测
 
 在本仓库创建或激活 Python 3.10+ 虚拟环境。只用 CLI 和 Skill 时，安装 `python -m pip install -e .` 即可。需要 MCP 时用以下命令。
 

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="430" viewBox="0 0 1120 430" role="img" aria-labelledby="title desc">
+<title id="title">Round-by-round corrections and regressions</title>
+<desc id="desc">Round 1 corrected 620 and lost 205, net +415. Round 2 corrected 263 and lost 137, net +126. Round 3 corrected 153 and lost 131, net +22.</desc>
+<rect x="1" y="1" width="1118" height="428" rx="19" stroke="#D3DFE4" stroke-width="2" fill="#F9FBFB"/>
+<text x="44" y="56" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-weight="700" font-size="33" letter-spacing="-0.8" fill="#11283D">What changed after each round?</text>
+<text x="44" y="91" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-weight="400" font-size="18" letter-spacing="0" fill="#4C6273">DebateLedger    /    MMLU-Pro    /    6,925 debates    /    6 models</text>
+<path d="M44 117H1075" stroke="#D6E1E6"/>
+<text x="369" y="154" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-weight="650" font-size="18" letter-spacing="0" fill="#BC4B32">Correct to wrong</text>
+<text x="411" y="154" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-weight="650" font-size="18" letter-spacing="0" fill="#087B71">Wrong to correct</text>
+<text x="1058" y="154" text-anchor="end" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-weight="650" font-size="18" letter-spacing="0" fill="#11283D">Net change</text>
+<path d="M390 169V378" stroke="#78919E" stroke-width="1.5"/>
+<text x="44" y="208" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-weight="600" font-size="22" letter-spacing="0" fill="#11283D">Round 1</text>
+<rect x="236.25" y="185" width="153.75" height="30" fill="#ED876C"/>
+<rect x="390" y="185" width="465.00" height="30" fill="#18A690"/>
+<text x="224.25" y="207" text-anchor="end" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" font-weight="650" font-size="21" letter-spacing="0" fill="#BC4B32">205</text>
+<text x="867.0" y="207" text-anchor="start" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" font-weight="650" font-size="21" letter-spacing="0" fill="#087B71">620</text>
+<text x="1058" y="209" text-anchor="end" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" font-weight="700" font-size="29" letter-spacing="0" fill="#11283D">+415</text>
+<path d="M44 236H1075" stroke="#E4EBEE"/>
+<text x="44" y="280" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-weight="600" font-size="22" letter-spacing="0" fill="#11283D">Round 2</text>
+<rect x="287.25" y="257" width="102.75" height="30" fill="#ED876C"/>
+<rect x="390" y="257" width="197.25" height="30" fill="#18A690"/>
+<text x="275.25" y="279" text-anchor="end" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" font-weight="650" font-size="21" letter-spacing="0" fill="#BC4B32">137</text>
+<text x="599.25" y="279" text-anchor="start" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" font-weight="650" font-size="21" letter-spacing="0" fill="#087B71">263</text>
+<text x="1058" y="281" text-anchor="end" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" font-weight="700" font-size="29" letter-spacing="0" fill="#11283D">+126</text>
+<path d="M44 308H1075" stroke="#E4EBEE"/>
+<text x="44" y="352" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-weight="600" font-size="22" letter-spacing="0" fill="#11283D">Round 3</text>
+<rect x="291.75" y="329" width="98.25" height="30" fill="#ED876C"/>
+<rect x="390" y="329" width="114.75" height="30" fill="#18A690"/>
+<text x="279.75" y="351" text-anchor="end" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" font-weight="650" font-size="21" letter-spacing="0" fill="#BC4B32">131</text>
+<text x="516.75" y="351" text-anchor="start" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" font-weight="650" font-size="21" letter-spacing="0" fill="#087B71">153</text>
+<text x="1058" y="353" text-anchor="end" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" font-weight="700" font-size="29" letter-spacing="0" fill="#11283D">+22</text>
+<text x="44" y="403" text-anchor="start" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-weight="400" font-size="17" letter-spacing="0" fill="#4C6273">Each row compares the same debates with the preceding vote. Round 1 starts from the initial vote.</text>
+</svg>

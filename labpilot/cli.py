@@ -20,6 +20,8 @@ from .engine import review, summarize
 from .evidence import collect, sample_refs
 from .memory import details, history, load_record, save
 from .render import ref_text, render
+from .rounds_view import add_command as add_rounds
+from .rounds_view import dispatch_rounds
 from .study import Study, validate
 
 
@@ -32,6 +34,7 @@ def parser() -> argparse.ArgumentParser:
     add_cite(sub)
     add_desk(sub)
     add_debate(sub)
+    add_rounds(sub)
 
     def command(name, help_text, *, study=False, json_output=True):
         c = sub.add_parser(name, help=help_text, description=help_text)
@@ -45,8 +48,8 @@ def parser() -> argparse.ArgumentParser:
     c.add_argument(
         "case",
         nargs="?",
-        choices=("verified", "votes"),
-        help="源码目录默认 verified，独立安装包默认演示构造的 votes 对照",
+        choices=("verified", "votes", "rounds"),
+        help="rounds 复算多轮讨论，verified 比较编程评测，votes 演示构造的投票对照",
     )
     c.add_argument("--save-to", type=Path, help="保留新的独立研究目录，供后续会话使用")
 
@@ -110,6 +113,11 @@ def parser() -> argparse.ArgumentParser:
     c = command("install-skill", "复制项目级技能，无需更改全局设置", json_output=False)
     c.add_argument("project", type=Path, nargs="?", default=Path.cwd())
     c.add_argument("--client", choices=("codex", "claude"), default="codex")
+    c.add_argument(
+        "--portable",
+        action="store_true",
+        help="一并复制标准库版 CLI 与公开样例，之后无需 pip 或 MCP",
+    )
     c = command(
         "connect", "为当前项目生成只读 MCP 配置，保留已有设置", study=True, json_output=False
     )
@@ -180,6 +188,8 @@ def dump(value: object) -> None:
 
 def dispatch(args: argparse.Namespace) -> int:
     cmd = args.command
+    if cmd == "rounds" or (cmd == "demo" and args.case == "rounds"):
+        return dispatch_rounds(args)
     if cmd == "cite":
         return dispatch_cite(args)
     if cmd == "desk":
@@ -217,7 +227,7 @@ def dispatch(args: argparse.Namespace) -> int:
     if cmd == "install-skill":
         from .install import install
 
-        print(install(args.project, args.client))
+        print(install(args.project, args.client, portable=args.portable))
         return 0
     if cmd == "connect":
         from .install import connection

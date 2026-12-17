@@ -22,18 +22,19 @@ def add_command(sub) -> None:
     p.add_argument("--json", action="store_true")
 
 
-def _single(args: argparse.Namespace) -> Desk:
-    draft, report = (path.resolve(strict=True) for path in (args.draft, args.report))
+def citation(draft: Path, report: Path, number: str, pointer: str, atol: float = 0) -> Desk:
+    """Bind one literal manuscript context to a single result field."""
+    draft, report = (path.resolve(strict=True) for path in (draft, report))
     if draft.samefile(report):
         raise ValueError("请分别提供文稿和结果文件")
     roots = {"paper": draft.parent, "logs": report.parent}
     sources = {
-        "text": {"root": "paper", "path": draft.name, "label": "文稿数字", "number": args.number},
+        "text": {"root": "paper", "path": draft.name, "label": "文稿数字", "number": number},
         "result": {
             "root": "logs",
             "path": report.name,
             "label": "结果字段",
-            "pointer": args.pointer,
+            "pointer": pointer,
         },
     }
     spec = {
@@ -45,11 +46,11 @@ def _single(args: argparse.Namespace) -> Desk:
                 "id": "citation",
                 "kind": "reconciliation",
                 "question": "文稿中的数字与选定结果一致吗？",
-                "finding": f"两处数字在指定的绝对容差 {args.atol:g} 内一致。",
+                "finding": f"两处数字在指定的绝对容差 {atol:g} 内一致。",
                 "limit": "该检查只覆盖指定数字，指标单位、样本范围和解释仍需核对。",
                 "next": "确认两处采用同一指标和分母后再引用。",
                 "refs": ["text", "result"],
-                "checks": [{"left": "text", "right": "result", "atol": args.atol}],
+                "checks": [{"left": "text", "right": "result", "atol": atol}],
             }
         ],
     }
@@ -77,7 +78,7 @@ def _save(desk: Desk, folder: Path) -> dict:
 
 
 def dispatch_cite(args: argparse.Namespace) -> int:
-    desk = _single(args)
+    desk = citation(args.draft, args.report, args.number, args.pointer, args.atol)
     result = desk.capture()
     if args.save_to and not result["needs_review"]:
         result = _save(desk, args.save_to)

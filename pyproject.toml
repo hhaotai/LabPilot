@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "labpilot-research"
-version = "0.2.0"
-description = "Revisit ML experiment claims against paired evidence and changed conditions."
+version = "0.3.0"
+description = "Trace research claims to logged evidence, replay decisions and identify counterexamples."
 readme = "README.md"
 requires-python = ">=3.10"
-license = "MIT"
+license = "MIT AND CC-BY-4.0"
 license-files = ["LICENSE", "LICENSES/EleutherAI-MIT.txt"]
 authors = [{ name = "hhaotai" }]
 dependencies = []
@@ -23,14 +23,20 @@ Repository = "https://github.com/hhaotai/LabPilot"
 labpilot = "labpilot.cli:main"
 
 [tool.setuptools]
-packages = ["labpilot", "labpilot.skill", "labpilot.skill.agents"]
+packages = [
+    "labpilot", "labpilot.skill", "labpilot.skill.agents", "labpilot.skill.scripts",
+    "labpilot.rounds_example", "labpilot.rounds_example.data",
+]
 
 [tool.setuptools.package-dir]
 "labpilot.skill" = ".agents/skills/labpilot"
+"labpilot.rounds_example" = "examples/rounds"
 
 [tool.setuptools.package-data]
 "labpilot.skill" = ["*.md"]
 "labpilot.skill.agents" = ["*.yaml"]
+"labpilot.rounds_example" = ["protocol.json", "sources.json", "NOTICE.md", "draft.md"]
+"labpilot.rounds_example.data" = ["receipt.json", "mmlu-pro.csv", "qwen32.csv", "gsm8k.csv"]
 
 [tool.ruff]
 line-length = 100

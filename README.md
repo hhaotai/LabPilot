@@ -1,107 +1,122 @@
-# LabPilot
+[![LabPilot · 同一道题，第三轮让 Qwen3-4B 从错变对，也让 Phi-4-mini 从对变错。查看逐题记录。](docs/assets/labpilot.svg)](examples/rounds/REPORT.md#证据回查)
 
-**让 Codex 接手上周的实验，知道今天还能相信哪一句话。**
+<p align="center">
+  <strong>实验重跑了，论文里哪句话需要改？</strong><br>
+  用 Codex 或 Claude Code 核对数字、追查反例。
+</p>
 
-[English](docs/english.md)　·　[核对自己的论文](docs/desk.md)　·　[接入 Codex / Claude Code](docs/clients.md)　·　[数据与判定方法](docs/methods.md)　·　[复用与架构](docs/architecture.md)
+<p align="center">
+  <a href="https://github.com/hhaotai/LabPilot/releases/download/v0.3.0/labpilot-codex-0.3.0.zip"><img src="docs/assets/codex.svg" width="142" alt="下载 Codex 项目级 Skill"></a>&nbsp;
+  <a href="https://github.com/hhaotai/LabPilot/releases/download/v0.3.0/labpilot-claude-0.3.0.zip"><img src="docs/assets/claude.svg" width="178" alt="下载 Claude Code 项目级 Skill"></a>
+</p>
 
-把一条研究判断连回实验日志、结果 JSON 和文稿中的原句。下次打开项目时，Agent 可以查到原来的数字、哪些依据变了，以及哪些结论需要先暂停引用。日常读代码、看差异和改文稿仍由 Codex 或 Claude Code 完成。
+<p align="center">
+  <a href="docs/english.md">English</a> ·
+  <a href="docs/clients.md">安装指南</a> ·
+  <a href="examples/rounds/REPORT.md">研究报告</a> ·
+  <a href="examples/rounds/README.md">复算</a> ·
+  <a href="docs/architecture.md">架构</a>
+</p>
 
-## 从一句写错的论文结果开始
+**把 ZIP 解压到项目根目录，新开会话。** 只需 Python 3.10+。分析样例无需额外 API Key 或 MCP 配置。[让 Agent 代装](docs/clients.md#让-agent-代装)
 
-> 三个 Agent 的初始选项完全相同，到底有 121 题，还是 124 题？
-
-在 [DebateLedger 的公开轨迹](examples/debate/README.md)中，开启思考时有 **124** 题的三个初始选项逐位一致。其中 101 题两边都对，20 题两边都错。把这两类相加得到 121，恰好漏掉最有研究价值的 3 题。两题只有讨论组答对，一题只有自行修订组答对。
-
-在仓库目录运行以下命令，核对[文稿第 7 行](examples/debate/notes.md#L7)和[复算第 232 行](examples/debate/results.json#L232)。第一条直接查一个数字，第二条按已保存的研究问题复核分母和胜负数。只用 Python 3.10+ 标准库。
-
-```bash
-python -m labpilot cite examples/debate/notes.md examples/debate/results.json --number "共有 {number} 题起始选项逐槽相同" --pointer /on/endpoints/r3_alpha/aligned/n
-python -m labpilot desk examples/debate/desk.json --only starting-point
+```text
+用 $labpilot 复核内置练习稿。
+哪两句需要改？给出证据行号和改写建议。
 ```
 
-改动文稿副本中的分母，LabPilot 会显示两处冲突的值和行号，暂缓引用受影响的解读。另一条关于分差方向的判断仍可单独核对。[从四份原始 JSONL 复算，定位得益、损失和破平票的题目](examples/debate/README.md#从公开记录复算)
+Claude Code 用 `/labpilot` 开头。有自己的数据？试试「用 `results.json` 核对 `paper.tex` 里报告的准确率。列出两边的分母和行号，先别重跑。」
 
-## 如果数据没变，结论还会变吗？
+## 两句实验结论，哪里写错了？
 
-> 上周 A 比 B 多解决了 7 个问题。现在我们更关注不同仓库的表现，报告里还能写“A 更好”吗？先别重跑。
+这份[练习稿](examples/rounds/draft.md)由 LabPilot 编写。下面是依据 [DebateLedger](https://huggingface.co/datasets/XINLI1997/DebateLedger) 公开记录给出的改写建议。
 
-**可以保留原来的数字。换成仓库等权后，领先方向反了。** 这两条公开提交使用相同版本的 mini-SWE-agent。对同一批 500 个 SWE-bench Verified 实例重新汇总，得到以下结果。
+```diff
+- 我们在 GSM8K 上实际分析了 900 场讨论。
++ 计划 900 场，实际分析 899 场。
 
-| 要回答的问题 | GPT 5.2 (high) · A | Claude 4.5 Sonnet (high) · B | A − B |
-|---|---:|---:|---:|
-| 随机取一个任务，解决率是多少？ | 72.80% | 71.40% | **+1.40 个百分点** |
-| 先等概率选仓库，再在仓库里随机取一题呢？ | 64.62% | 68.39% | **−3.76 个百分点** |
+- 第二轮三票一致就停止，每个模型都没有少答对。
++ 主实验多答对 9 场，Qwen3-4B 少答对 4 场。
+```
 
-进一步查下去，12 个仓库里，Django 有 231 题，seaborn 只有 2 题。暂时去掉 seaborn，仓库等权分差又变成 **+0.44**。打开 [A 的第 289 行](examples/verified/a.csv#L289) 和 [B 的第 289 行](examples/verified/b.csv#L289)，就能看到那道只有 B 解决的题。
+**第一句查分母。** [结果文件第 98 行](examples/rounds/data/receipt.json#L98)记录 899 场。Qwen3-4B 的日志比同任务另外两组少了 `gsm8k_494`，缺失原因未知。
 
-**下一步是确认结果要代表哪种任务分布。** 正式报告保留全部样本。这个事后挑选的案例用来说明结论对权重的依赖，无法证明哪个模型普遍更强。[来源、许可与复算方法](examples/verified/README.md)
+**第二句找反例。** 同样是 Qwen3-4B，第二轮都是三票一致。提前停止会让它[错失一次纠正](examples/rounds/data/mmlu-pro.csv#L4611)，也能让它[避免一次改错](examples/rounds/data/mmlu-pro.csv#L4706)。在这个模型的全部记录里，前者 8 场，后者 4 场。
 
-## 一分钟体验
+Agent 负责读文稿、选择要核对的字段和提出改写。LabPilot 重算结果、返回行号。练习稿预先指定了两处检查，覆盖范围仅限这两句。
 
-Python 3.10+。克隆后可以离线使用，无需 GPU、账号或模型 API。
+### 下周打开项目，还能用上周的结论吗？
+
+保存一次引用后，不用再把研究背景讲一遍。比如[这个两次会话的例子](docs/desk.md#下一次会话)，更新日志备注时，原数字仍可引用。准确率从 82.5% 变成 81.3% 时，LabPilot 暂停引用旧结论，指出文稿第 2 行和结果第 3 行的冲突。
+
+## 多跑一轮，真的更准吗？
+
+封面展示同一道 MMLU-Pro 题。第三轮让 [Qwen3-4B](examples/rounds/data/mmlu-pro.csv#L6524) 从错变对，却让 [Phi-4-mini](examples/rounds/data/mmlu-pro.csv#L4365) 把正确答案改错了。
+
+[![六模型的 6,925 场主实验。第一轮净增 415 场，第二轮净增 126 场，第三轮净增 22 场。](docs/assets/rounds.svg)](examples/rounds/REPORT.md)
+
+第三轮纠正 153 场，改错 131 场，整体正确率提高 **0.32 个百分点**。按题号聚类的近似 95% 区间为 −0.15 到 +0.79 个百分点。Qwen3-4B 单独净增 32 场，其余五个模型合计净减 10 场。
+
+### 第二轮全票一致，可以提前停止吗？
+
+> 三票完整且一致时保留第二轮答案，其他情况继续到第三轮。只看当前投票，决定时不读取正确答案。
+
+先回放六个模型的主实验，再按[已记录的规则](examples/rounds/protocol.json)检查另外五组日志。三行数据都与始终采用第三轮答案比较。
+
+| 数据 | 已读场次 | 可跳过的第三轮 | 避免改错 | 错失纠正 | 净变化 |
+|---|---:|---:|---:|---:|---:|
+| MMLU-Pro · 六模型 | 6,925 | **4,831** | 21 | 12 | **+9** |
+| MMLU-Pro · Qwen3-32B 两种模式 | 400 | 323 | 0 | 0 | 0 |
+| GSM8K · 三个模型 | 899 / 900 | 882 | 0 | 0 | 0 |
+
+**暂不建议给所有模型统一启用。** 主实验里可跳过 69.76% 的第三轮，分组效果却有差异。Qwen3-32B 的 200 道题与主实验重叠，GSM8K 还缺一场。离线回放无法测出真实延迟或费用降幅。
+
+[完整报告与逐题记录](examples/rounds/REPORT.md) · [6,925 条逐场记录与 30 个汇总字段的复算凭据](examples/rounds/data/receipt.json) · [数据与许可](examples/rounds/NOTICE.md)
+
+## 不装 Skill 也能跑
 
 ```bash
-git clone https://github.com/hhaotai/LabPilot.git
+git clone --depth 1 --branch v0.3.0 https://github.com/hhaotai/LabPilot.git
 cd LabPilot
-python -m labpilot demo
+python -X utf8 -m labpilot demo rounds
 ```
 
-Windows 也可用 `.\run.ps1 demo`。想把两次会话拆开看，在一个未使用的目录保存演示，然后让另一个会话读取它。
+这条命令从三份 CSV 重新计算 **8,224 场**讨论的结果。Python 标准库即可，Windows 也可以用 `.\run.ps1 demo rounds`。
+
+<details>
+<summary><strong>从作者发布的逐轮投票重新计算</strong></summary>
 
 ```bash
-python -m labpilot demo --save-to artifacts/verified
-python -m labpilot recall artifacts/verified/study.json
-python -m labpilot review artifacts/verified/study.json --weight macro --brief artifacts/verified/handoff.md
+python scripts/reproduce_rounds.py --fetch
+python scripts/render_rounds.py --check
 ```
 
-在 Codex 中打开本仓库，使用项目自带的 [Skill](.agents/skills/labpilot/SKILL.md)，可以这样和它说。
+第一条命令下载缺少的 13 份开放文件，验证 SHA-256，重建数据并与作者发布的两张表核对。第二条确认图表和报告仍与计算结果一致。已有缓存时可省略 `--fetch`。[方法、分母与缺失处理](examples/rounds/README.md)
 
-> $labpilot 接手 artifacts/verified 的研究。按仓库等权，之前的判断还能沿用吗？打开影响最大的两行原始记录。把观测、解释和下一步分开写。
+</details>
 
-还有三种可以当场演示的研究决策。
+<details>
+<summary><strong>保存这次分析，让下一次会话接着查</strong></summary>
 
-| 问题 | 命令 | 证据与行动 |
+```bash
+python -m labpilot demo rounds --save-to artifacts/rounds
+python -m labpilot desk artifacts/rounds/desk.json --roots artifacts/rounds/roots.json --against artifacts/rounds/baseline.json --only early-stop
+```
+
+打开 `review.md` 查看证据。`third-round`、`early-stop`、`transfer` 分别对应逐轮收益、早停反例和迁移边界。每个问题只重读自己的引用。已有目录会保留，请为下一次分析另选目录名。
+
+</details>
+
+## 带到你的研究里
+
+| 你手上的材料 | 可以直接问 Agent | 用法 |
 |---|---|---|
-| 原回答不动，为什么分数变了？ | `python -m labpilot demo votes` | 根据 [lm-eval #4678](https://github.com/EleutherAI/lm-evaluation-harness/issues/4678) 构造三题对照。先重现原计票，合并数字的逗号写法后，原本领先的一方变成平局 |
-| 评分补丁值得全面复评吗？ | `python -m labpilot mmlu-impact examples/mmlu/mmlu-review.csv --weight macro --within-group --tolerance-pp 0.4` | [公开 MMLU 调查](examples/mmlu/README.md) 的限定情形。若优先检查的三题都没有改变分差，就能在给定假设下停止。尚未取得这些题的模型回答 |
-| 一次改了数据和训练配置，需要补哪组实验？ | `python -m labpilot controls examples/controls/ledger.json` | [构造实验表](examples/controls/ledger.json) 中已有一组可复用对照。排除不同种子的记录，列出剩余缺口 |
+| 论文与实验日志 | 上周引用的数字，今天还对吗？ | [文稿对账与跨文件引用](docs/desk.md) |
+| 多轮投票记录 | 跳过一轮，会漏掉哪些纠正？ | [多轮 CSV 格式](examples/rounds/README.md#使用自己的记录) |
+| 两份逐题评测 | 从任务等权换成仓库等权，谁领先？ | [SWE-bench Verified · 500 题](examples/verified/README.md) |
+| lm-eval 回答和计票规则 | 只改评分，能否复用已有回答？ | [日志与评分复核](docs/methods.md) |
+| 多个验证实验 | 数据和训练配置同时变了，还缺哪个对照？ | [RD-Agent 与实验规划](docs/architecture.md#rd-agent) |
 
-## 让它接手自己的实验
+LabPilot 只核对明确绑定的证据。冲突出现时，受影响的判断会暂停引用。宿主 Agent 保留原生工具和审批流程。尚未测量 LabPilot 对通用 Agent 任务成功率的影响。
 
-已有研究项目时，在该项目的 Python 环境中直接安装固定版本即可。安装包不含榜单数据，默认演示采用构造的投票对照。
-
-```bash
-python -m pip install "labpilot-research[mcp] @ git+https://github.com/hhaotai/LabPilot.git@v0.2.0"
-labpilot install-skill .
-labpilot demo
-```
-
-**手上已有论文、台账和运行汇总**，用 [desk](docs/desk.md) 绑定原句和字段。在项目外单独保存声明和快照，源项目可以保持只读。Agent 按问题查询，每次重读该问题的证据。
-
-**手上有两份逐项评测**，可以用两份 CSV，都有唯一的 `id`、可选的 `group` 和一个高分更优的 0/1 指标。也可以直接读 lm-eval 的 `samples_*.jsonl`。详见[输入示例](docs/methods.md)。下面以两个各有 500 项的运行文件为例。
-
-```bash
-labpilot init runs/a.csv runs/b.csv --metric resolved --expected 500
-```
-
-先把 `study.json` 中的问题、对象和适用范围改成研究的真实约定。数据、提示词、训练代码和评分器可以用 `watch` 声明。然后保存初始观测，尝试按组等权复核。
-
-```bash
-labpilot record study.json
-labpilot review study.json --weight macro --json
-```
-
-LabPilot 会比较两次记录，指出受影响的观测、缺失的证据和最值得先做的检查。原始主张默认保留。另存修订需要说明原因。
-
-| 研究工作 | 分工 |
-|---|---|
-| 理解论文、读 Git 差异、提出假设、写代码 | 继续使用 Codex 或 Claude Code 的原生工具 |
-| 保存主张与证据，找出新旧结论分歧 | LabPilot 的本地研究记录、配对分析和可回查的 Markdown 交接单 |
-| 让不同助手读取同一份记录 | 可选的只读 stdio MCP 服务，支持项目级配置 |
-| 沿用团队已有记录 | 可接 [ARIS Research Wiki](docs/clients.md#aris) 与 [RD-Agent FTTrace](docs/architecture.md#rd-agent) 的验证集信息 |
-
-## 当前边界
-
-研究判断和需要核对的依据由研究者或 Agent 明确写入。程序能发现已声明字段、数字、来源和规则的变化，无法自动发现所有依赖或验证解释是否正确。二元评测、两因素对照和三轮讨论各有适用条件。这里提供可复查的研究案例，尚无原生 Agent 成功率提升的对照结果。
-
-代码按 [MIT](LICENSE) 发布。SWE-bench 示例 CSV 单独遵循 [CC BY-NC 4.0](examples/verified/LICENSE.txt)，不包含在 Python wheel 内。其他来源见 [THIRD_PARTY.md](THIRD_PARTY.md)。
+[Skill 与只读 MCP](docs/clients.md) · [研究记忆与 ARIS](docs/clients.md#aris) · [MIT 代码许可](LICENSE) · [第三方许可](THIRD_PARTY.md)

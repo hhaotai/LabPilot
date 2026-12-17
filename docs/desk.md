@@ -18,6 +18,48 @@ python -m labpilot cite examples/debate/notes.md examples/debate/results.json --
 labpilot desk desk.json --roots roots.json --against baseline.json
 ```
 
+## 下一次会话
+
+下面用一组构造数据展示保存引用后的行为。在空目录里准备两个 UTF-8 文件。使用便携版 Skill 时，可把下文的 `labpilot` 替换成[对应客户端的 Python 启动命令](clients.md#下载后就能问)。
+
+**paper.tex**
+
+```tex
+结果
+验证集准确率为 82.5\%。
+```
+
+**results.json**
+
+```json
+{
+  "val": {
+    "accuracy": 82.5
+  },
+  "note": "run A"
+}
+```
+
+让 Agent 先确认两边的单位都是百分数，再保存匹配的引用。
+
+```bash
+labpilot cite paper.tex results.json --number "验证集准确率为 {number}" --pointer /val/accuracy --save-to records
+```
+
+另一次会话可以直接问「接着检查 records 里的引用，论文里的数字还对吗？」。对应的只读命令如下。
+
+```bash
+labpilot desk records/desk.json --roots records/roots.json --against records/baseline.json
+```
+
+| 后来发生了什么 | 结果 | 如何处理 |
+|---|---|---|
+| 文件没有变化 | `stable` | 原数字和来源都还在 |
+| 只把 `note` 改为 `run A reviewed` | `moved` | 提示来源文件有更新。核对备注含义后可保留原引用 |
+| 把 `accuracy` 改为 81.3 | `conflict` | 文稿第 2 行仍为 82.5，日志第 3 行为 81.3。旧解读暂停引用，退出码为 2 |
+
+这组演示只绑定了一项指标。若重复实验前样本范围、指标定义或分母也可能改变，请把相关条件加入[声明](#怎么选择证据)。
+
 ## 用已有的研究问题接手
 
 在源码目录直接运行。例子中的[文稿](../examples/debate/notes.md)、[汇总](../examples/debate/results.json)和[声明](../examples/debate/desk.json)都已提供。

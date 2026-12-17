@@ -11,6 +11,9 @@ flowchart TD
     CLI --> Engine
     Paper["论文原句、实验台账、结果 JSON"] --> Desk["字段定位、数字对账、快照比较"]
     Trace["DebateLedger 原始轨迹"] --> Votes["逐题配对、第三轮计票、起始选项分层"]
+    Votes --> Rounds["同场逐轮比较、早停回放"]
+    Rounds --> Limits["分组反例、缺失界限、迁移复核"]
+    Limits --> Desk
     Votes --> Desk
     Desk --> Brief
     MCP --> Desk
@@ -28,11 +31,27 @@ flowchart TD
     Brief --> Agent
 ```
 
+## 一次真实分析经过哪些步骤
+
+以[多轮讨论研究](../examples/rounds/README.md)为例。研究者关心的是提前停止能否在每个组中保住正确数。主分析用于形成问题，另外五组用于检查已固定的规则。两者分别报告。
+
+| 阶段 | 具体工作 | 产物与实现 |
+|---|---|---|
+| 先写问题 | 指定停止信号、比较基线、何时撤回判断，记录已见数据 | [分析约定](../examples/rounds/protocol.json) · [公开提交](https://github.com/hhaotai/LabPilot/commit/e82c00eea38f5bdd2d6d5ff9ef81a4d8882c97df) |
+| 重建证据 | 固定数据修订与文件指纹，重算每个阶段的得票，保留重复运行，与上游两张表核对 | [适配器](../scripts/reproduce_rounds.py) · [核对记录](../examples/rounds/data/receipt.json) |
+| 回放决策 | 决策入口只接收第二轮三个选项，评分使用保留的分支结果。控制组始终采用第三轮 | [投票状态与配对计数](../labpilot/rounds.py) |
+| 挑战结论 | 检查不同分组、题号等权、共同题集、按题聚类的区间、迁移缺口与反例 | [分析与迁移判定](../labpilot/rounds_study.py) · [报告](../examples/rounds/REPORT.md) |
+| 交给下次会话 | 记录问题、分差、证据行和文件指纹。每次按问题复核引用，需要时由 Agent 修改文稿 | [研究记录](../labpilot/desk.py) · [只读 MCP](../labpilot/server.py) |
+
+让研究者能够复核结论的关键在于保留三层信息。**观测**记下这次确实看到了什么。**规则**决定何时停止或如何评分。**解释**限定这批观测能支持什么结论。更换规则后可以复用适用的观测。解释遇到反例时，需要回到原始行与分组范围。
+
+演示里的[练习稿](../examples/rounds/draft.md)预先绑定两项检查。数量检查调用通用的 [cite](../labpilot/cite.py)，模型结论检查找出早停正确数下降的组。真实文稿由宿主 Agent 选择语句与指标，LabPilot 回读这些证据。用户上传自有 CSV 时，需保证第二轮状态没有混入后续信息。
+
 ## 复用决策
 
 | 项目 | 用到了什么 | 当前状态 |
 |---|---|---|
-| [DebateLedger](../examples/debate/README.md) | 三轮多智能体记录、初始槽位、末轮投票与公布的字母序破平规则 | 直接读取四份开放 JSONL，独立重算两种计票方式，逐题定位起始选项、纠正和回退 |
+| [DebateLedger](../examples/rounds/README.md) | 逐轮多智能体记录、初始槽位、字母序破平规则与上游汇总 | 多轮分析重建 11 份日志并核对两张表。[同伴讨论与自修](../examples/debate/README.md)另用四份日志和两种计票方式 |
 | [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/cc50a8d9471dc39dbda1c6487ffcb65deeda3e96/tools/research_wiki.py#L1586-L1659) | 实验页、结论页、支持关系、撤回和反驳状态 | 通过上游 CLI 导出。读取绑定的结论页和图关系，保留原来源指纹 |
 | [EleutherAI lm-eval](https://github.com/EleutherAI/lm-evaluation-harness/blob/9da15d3c8b63e9558c30623c84eded26d27d6fb2/lm_eval/evaluator.py#L636-L667) | 逐题日志、目标与提示词指纹、实际回答、过滤器和指标 | 直接读 JSONL。额外支持限定的 GSM8K 投票重评，使用构造对照演示 |
 | [MMLU collision census](https://github.com/elisaul77/lmeval-mcq-collision-census/tree/fdc60cea27d70f09cec93d6aa59d1965bc64d0e8) | 受影响题号、学科规模和旧版文件指纹 | 计算两模型分差上界、先查顺序和有条件的停止点 |
