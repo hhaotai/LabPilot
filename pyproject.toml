@@ -28,6 +28,7 @@ packages = [
     "labpilot.rounds_example", "labpilot.rounds_example.data", "labpilot.scidocs_example",
     "labpilot.panel_example", "labpilot.panel_example.history",
     "labpilot.paper_example", "labpilot.paper_example.study", "labpilot.paper_example.study.history",
+    "labpilot.paper_example.study.runs",
 ]
 
 [tool.setuptools.package-dir]
@@ -47,7 +48,11 @@ packages = [
 "labpilot.panel_example" = ["plan.json", "paired.csv", "PROTOCOL.md", "NOTICE.md"]
 "labpilot.panel_example.history" = ["*.json"]
 "labpilot.paper_example" = ["NOTICE.md", "notes.jsonl"]
-"labpilot.paper_example.study" = ["plan.json", "discovery.json", "cells.csv", "prose.md", "runs/3ae55fd483c05a51/*"]
+"labpilot.paper_example.study" = ["plan.json", "discovery.json", "cells.csv", "prose.md"]
+"labpilot.paper_example.study.runs" = [
+    "3ae55fd483c05a51/experiment.py", "3ae55fd483c05a51/input-01.csv",
+    "3ae55fd483c05a51/receipt.json", "3ae55fd483c05a51/result.json", "3ae55fd483c05a51/stderr.txt",
+]
 "labpilot.paper_example.study.history" = ["*.json"]
 
 [tool.ruff]
