@@ -1,0 +1,65 @@
+{
+  "schema": "labpilot.rounds.protocol/1",
+  "id": "debateledger-stop-after-r2",
+  "dataset": "XINLI1997/DebateLedger",
+  "revision": "6ec187b1f2cddfd6e129b444a2e6ea9c17385f4f",
+  "question": "第二轮三个有效答案一致时提前停止，能在每个指定分组中保住三轮投票的正确数吗？",
+  "origin": "探索性二次分析。已查看六模型主实验，且已见推理模式实验的部分上游汇总。以下两组迁移日志在规则记录之后才读取逐场结果。无正式预注册。",
+  "stages": [
+    "initial",
+    "round1",
+    "round2",
+    "round3"
+  ],
+  "policy": "stop_if_three_valid_unanimous_at_r2",
+  "comparator": "always_read_round_3",
+  "endpoint": "round3_majority_alphabetical",
+  "tie": "同一轮内忽略缺失选项，最高票并列取字符串字典序最小的候选。无有效票记错。只用上游已解析答案，数值题不重解析模型原文。",
+  "rule": "只读第二轮已解析选项。三票完整且完全相同就采用第二轮多数票，其余采用第三轮多数票。严禁用正确标签、模型名称和第三轮信息作停止决定。",
+  "estimand": "每场等权。提前停止策略相对始终取第三轮的正确率差，单位为百分点。另列跳过第三轮的场次、避免改错与错失纠正。",
+  "counterevidence": "任一可用迁移分组的回放正确数下降，就撤回每个分组都不损失正确数的判断。若全部组均未下降，仅描述这些日志。数据不全时不宣称全部覆盖，不据结果调整规则。",
+  "uncertainty": "对同一数据集内相同题号整簇删除一次，报告删除一簇的 jackknife 标准误与正态近似 95% 区间。将模型及运行固定，不把重复题当独立样本。无波动时不报零宽区间。",
+  "secondary": [
+    "逐轮纠正和改错",
+    "第二轮至第三轮的逐模型差值与留一模型敏感性",
+    "共同题号子集与题号等权",
+    "原始投票同上游逐场表及分组表的核对"
+  ],
+  "exclusions": "既有记录均按场保留，不按题号静默去重。每份输入必须具备三个槽位、至少三轮、唯一物理行号、题号和可核对的正确答案。任一输入无完整所需结构则保留无法核对的清单及原因。第四轮只记录存在性，不作终点。",
+  "limits": "离线回放未观测干预后的采样、延迟、价格或 token 变化。相同题号的再分析不能当作独立新题。不同任务分开报告。",
+  "discovery": {
+    "id": "mmlu-pro",
+    "n": 6925,
+    "groups": [
+      "gemini_3-flash",
+      "openai_gpt-5.4-mini",
+      "vllm_llama-3.1-8b",
+      "vllm_phi-4-mini",
+      "vllm_qwen3-4b",
+      "vllm_qwen3-8b"
+    ]
+  },
+  "transfer": [
+    {
+      "id": "qwen32",
+      "benchmark": "MMLU-Pro",
+      "shift": "模型与思考模式迁移，另查与主实验的题号重叠",
+      "n_per_file": 200,
+      "files": [
+        "debate_traces_vllm_q32b_thinkOFF_peer_r3_mt8192_n200.jsonl",
+        "debate_traces_vllm_q32b_thinkON_peer_r3_mt8192_n200.jsonl"
+      ]
+    },
+    {
+      "id": "gsm8k",
+      "benchmark": "GSM8K",
+      "shift": "跨任务迁移。三份已发布的数值题扩展日志",
+      "n_per_file": 300,
+      "files": [
+        "debate_traces_gsm8k_llama_4_scout_n300.jsonl",
+        "debate_traces_gsm8k_local_qwen3_4b_n300.jsonl",
+        "debate_traces_gsm8k_mistral_small_4_n300.jsonl"
+      ]
+    }
+  ]
+}
