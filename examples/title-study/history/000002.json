@@ -1,0 +1,15 @@
+{
+  "revision": "34f4f91b49b6b3424a4a306679a1a4bb8a52f3a92423d06cb1f1abb50b0935b6",
+  "body": {
+    "schema": "labpilot.inquiry/1",
+    "type": "panel",
+    "number": 2,
+    "at": "2026-12-17T07:14:45+00:00",
+    "parent": "59e14acac196ef699e619fd1b6ed5dad7420eefdd5c46e0cbfffcb6c31fd0673",
+    "reviewers": [
+      "codex",
+      "gemini"
+    ],
+    "previous_observations": false
+  }
+}

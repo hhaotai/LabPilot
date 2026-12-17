@@ -1,0 +1,91 @@
+{
+  "question": "针对论文标题查询，应该改变 BM25 索引里的标题与摘要配比吗？",
+  "scope": "BEIR SCIDOCS，1000 条英文标题查询，25657 篇候选。SQLite FTS5 BM25，OR 查询，排除自身，ID 解平局。基线为标题一次加完整摘要。每个候选方案独立对比基线，按查询配对，以 Hit@10 净增条数分档。±10 条为探索性实用门槛，不是显著性检验。曾用同一数据研究扩词，本轮变体尚未评分。",
+  "decision": "仅当某变体净增超过 10 条，才在另一批数据复查该变体。此轮不改变默认检索方式。",
+  "origin": "Codex 提出的探索性复用，旧实验的基线命中数已知。各变体的预测和观察分开记录。",
+  "hypotheses": {
+    "focused": "标题最有用，完整摘要引入主题噪声，去掉或压低其权重可能改善命中。",
+    "coverage": "摘要贡献关键的召回词，缩短摘要可能漏检，重复标题收益有限。",
+    "balance": "摘要补足召回词，但标题相对权重不足，保留全文并强调标题可能更好。"
+  },
+  "experiments": {
+    "title": {
+      "action": "只索引候选论文标题，完全移除摘要。",
+      "mode": "analyze",
+      "outcomes": {
+        "gain": "净增超过 10 条",
+        "uncertain": "净增在 −10 到 +10 条之间，含两端",
+        "loss": "净减超过 10 条"
+      },
+      "required": true,
+      "predicts": {
+        "focused": "gain",
+        "coverage": "loss",
+        "balance": "loss"
+      },
+      "read": {
+        "path": "paired.csv",
+        "candidate": "title",
+        "reference": "original",
+        "expected": 1000,
+        "low": -10,
+        "high": 10,
+        "below": "loss",
+        "above": "gain",
+        "between": "uncertain"
+      }
+    },
+    "boost": {
+      "action": "把标题重复三次再接完整摘要，其余打分和长度归一化均不变。",
+      "mode": "analyze",
+      "outcomes": {
+        "gain": "净增超过 10 条",
+        "uncertain": "净增在 −10 到 +10 条之间，含两端",
+        "loss": "净减超过 10 条"
+      },
+      "required": true,
+      "predicts": {
+        "focused": "gain",
+        "coverage": "uncertain",
+        "balance": "gain"
+      },
+      "read": {
+        "path": "paired.csv",
+        "candidate": "boost",
+        "reference": "original",
+        "expected": 1000,
+        "low": -10,
+        "high": 10,
+        "below": "loss",
+        "above": "gain",
+        "between": "uncertain"
+      }
+    },
+    "short": {
+      "action": "标题只出现一次，后接摘要的前 36 个英文分词（少于 36 则全部）。",
+      "mode": "analyze",
+      "outcomes": {
+        "gain": "净增超过 10 条",
+        "uncertain": "净增在 −10 到 +10 条之间，含两端",
+        "loss": "净减超过 10 条"
+      },
+      "required": true,
+      "predicts": {
+        "focused": "gain",
+        "coverage": "loss",
+        "balance": "uncertain"
+      },
+      "read": {
+        "path": "paired.csv",
+        "candidate": "short",
+        "reference": "original",
+        "expected": 1000,
+        "low": -10,
+        "high": 10,
+        "below": "loss",
+        "above": "gain",
+        "between": "uncertain"
+      }
+    }
+  }
+}

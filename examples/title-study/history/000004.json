@@ -1,0 +1,12 @@
+{
+  "revision": "15023f9ef4ccd51839e65289425ac247ce61d636483fd061a4e5293c84fed51b",
+  "body": {
+    "schema": "labpilot.inquiry/1",
+    "type": "commit",
+    "number": 4,
+    "at": "2026-12-17T07:35:42+00:00",
+    "parent": "d8fa569b5d62f86702567b83d6fb9744cd5592d63ec3def95cee169c7db08fa7",
+    "reviewer": "gemini",
+    "digest": "e685b5128f8c3ee8921330e79cf1eb906fde780fd7d1213886f638beb6421bb8"
+  }
+}
